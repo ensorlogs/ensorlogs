@@ -402,7 +402,6 @@ export const projects: Project[] = [
       en: "Commercial website for the Cap Cana project.",
     },
     stack: ["WordPress"],
-    url: "https://captopic.com/",
     detail: {
       es: {
         context:
