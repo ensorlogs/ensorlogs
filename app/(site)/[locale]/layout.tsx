@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Press_Start_2P, VT323 } from "next/font/google";
 import { NextIntlClientProvider, hasLocale } from "next-intl";
+import { Analytics } from "@vercel/analytics/next";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { routing } from "@/i18n/routing";
 import Header from "@/components/site/Header";
@@ -189,6 +191,8 @@ export default async function LocaleLayout({
           </main>
           <Footer />
           <ChatWidget />
+          <Analytics />
+          <SpeedInsights />
         </NextIntlClientProvider>
       </body>
     </html>
