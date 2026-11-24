@@ -123,15 +123,45 @@ export default async function LocaleLayout({
               "@context": "https://schema.org",
               "@graph": [
                 {
+                  "@type": "WebSite",
+                  "@id": "https://ensorlogs.com/#website",
+                  url: "https://ensorlogs.com/",
+                  name: "Ensor.Logs",
+                  description:
+                    locale === "en"
+                      ? "Ensor — systems engineer. Applied AI for business, web & app development, domotics, self-hosting and data. Venezuela and Dominican Republic."
+                      : "Ensor — ingeniero de sistemas. IA aplicada a negocios, desarrollo web y apps, domótica, self-hosting y data. Venezuela y República Dominicana.",
+                  inLanguage: ["es", "en"],
+                  publisher: { "@id": "https://ensorlogs.com/#services" },
+                },
+                {
                   "@type": "Person",
                   "@id": "https://ensorlogs.com/#ensor",
                   name: "Ensor",
                   url: "https://ensorlogs.com/",
                   image: "https://ensorlogs.com/ensor-avatar.webp",
+                  description:
+                    locale === "en"
+                      ? "Systems engineer with 10+ years applying technology to real-world sectors: data, real estate and tourism."
+                      : "Ingeniero de sistemas con más de 10 años aplicando tecnología en sectores reales: data, inmobiliaria y turismo.",
                   jobTitle:
                     locale === "en"
                       ? "Systems Engineer — AI & Web Development"
                       : "Ingeniero de Sistemas — IA y Desarrollo Web",
+                  nationality: { "@type": "Country", name: "Venezuela" },
+                  knowsAbout: [
+                    "Artificial Intelligence",
+                    "AI agents",
+                    "Web development",
+                    "Next.js",
+                    "Python",
+                    "Home automation",
+                    "IoT",
+                    "Self-hosting",
+                    "Data analytics",
+                    "Power BI",
+                    "Digital marketing",
+                  ],
                   address: {
                     "@type": "PostalAddress",
                     addressLocality: "El Hatillo",
@@ -151,7 +181,18 @@ export default async function LocaleLayout({
                   "@id": "https://ensorlogs.com/#services",
                   name: "Ensor.Logs",
                   url: "https://ensorlogs.com/",
+                  description:
+                    locale === "en"
+                      ? "AI applied to business, custom web & app development, domotics and IoT, servers and self-hosting, data analytics and digital marketing."
+                      : "IA aplicada a negocios, desarrollo web y apps a medida, domótica e IoT, servidores y self-hosting, analítica de datos y marketing digital.",
                   founder: { "@id": "https://ensorlogs.com/#ensor" },
+                  sameAs: [
+                    "https://github.com/ensorlogs",
+                    "https://www.instagram.com/ensorlogs/",
+                    "https://www.youtube.com/@ensorlogs",
+                    "https://www.tiktok.com/@ensorlogs",
+                    "https://linkedin.com/in/ensorlogs",
+                  ],
                   address: {
                     "@type": "PostalAddress",
                     addressLocality: "El Hatillo",
@@ -168,6 +209,23 @@ export default async function LocaleLayout({
                       description: "remote work",
                     },
                   ],
+                  hasOfferCatalog: {
+                    "@type": "OfferCatalog",
+                    name:
+                      locale === "en"
+                        ? "Technology services"
+                        : "Servicios de tecnología",
+                    itemListElement: [
+                      "Applied AI for business — agents, chatbots, AI in existing systems",
+                      "Web & app development — Next.js, Angular, Python",
+                      "Domotics & IoT — smart homes, sensors, cameras, networks",
+                      "Servers & self-hosting — homelab, private cloud, VPS",
+                      "Data & marketing — Power BI dashboards, report automation",
+                    ].map((name) => ({
+                      "@type": "Offer",
+                      itemOffered: { "@type": "Service", name },
+                    })),
+                  },
                   serviceType: [
                     "Inteligencia Artificial aplicada a negocios",
                     "Desarrollo Web",

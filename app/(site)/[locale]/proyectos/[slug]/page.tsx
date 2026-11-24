@@ -55,6 +55,26 @@ function ProjectView({
 
   return (
     <article className="mx-auto w-full max-w-3xl px-4 pb-16 pt-20">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "CreativeWork",
+            name: project.name,
+            description:
+              project.summary[locale] ?? project.summary.es,
+            image: project.image.startsWith("http")
+              ? project.image
+              : `https://ensorlogs.com${project.image}`,
+            url:
+              project.url ??
+              `https://ensorlogs.com/proyectos/${project.slug}`,
+            creator: { "@id": "https://ensorlogs.com/#ensor" },
+            keywords: project.stack.join(", "),
+          }),
+        }}
+      />
       <Breadcrumbs
         items={[
           { label: "proyectos", href: "/proyectos" },

@@ -56,6 +56,22 @@ function LogView({
 
   return (
     <article className="mx-auto w-full max-w-5xl px-4 pt-20">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "BlogPosting",
+            headline: log.title,
+            description: log.excerpt ?? undefined,
+            image: log.thumbnailUrl ?? "https://ensorlogs.com/og-cover.jpg",
+            datePublished: log.publishedAt ?? undefined,
+            author: { "@id": "https://ensorlogs.com/#ensor" },
+            publisher: { "@id": "https://ensorlogs.com/#services" },
+            mainEntityOfPage: `https://ensorlogs.com/logs/${log.slug}`,
+          }),
+        }}
+      />
       <Breadcrumbs
         items={[{ label: "logs", href: "/logs" }, { label: log.slug }]}
       />

@@ -1,0 +1,71 @@
+# Ensor.Logs — Ensor, Systems Engineer (AI, Web, Domotics)
+
+> Ensor is a systems engineer with 10+ years of experience applying
+> technology to real-world sectors — data, real estate and tourism.
+> Based in Caracas, Venezuela, serving Venezuela and the Dominican
+> Republic, with remote work worldwide. Services: applied AI for
+> business, web & app development, process automation, domotics/IoT,
+> servers & self-hosting, data analytics and digital marketing.
+
+Ensor builds systems that work for businesses: AI agents and chatbots,
+custom websites and web apps, B2B quoting systems, home automation,
+self-hosted infrastructure, Power BI dashboards and marketing
+automation. Stack: Next.js, Angular, Python, TypeScript, Supabase.
+
+## Main pages
+
+- [Home](https://ensorlogs.com/): interactive pixel-art room, AI chat
+  ("Ensor en modo IA"), services and contact.
+- [Projects](https://ensorlogs.com/proyectos): real portfolio with
+  context, solution and results per project.
+- [Experience](https://ensorlogs.com/experiencia): 10+ years timeline,
+  sectors, talks (WordCamp), companies.
+- [Logs](https://ensorlogs.com/logs): technical blog — build logs and
+  video stories about real projects.
+- [English version](https://ensorlogs.com/en): full site in English.
+
+## Services
+
+- Applied AI for business: agents, lead-capture chatbots, AI embedded
+  in existing systems.
+- Web & app development: Next.js, Angular, Python — fast, secure, SEO.
+- Domotics & IoT: smart homes/offices, sensors, cameras, networks.
+- Servers & self-hosting: homelab, private cloud, VPS hardening.
+- Data & marketing: Power BI dashboards, report automation,
+  data-driven decisions.
+
+## Featured projects
+
+- [Grupo Snap — B2B Quoting Platform](https://ensorlogs.com/proyectos/gruposnap-v2):
+  multi-market B2B quoting system + new site (gruposnap.com).
+- [Nina Marquina — Web + Quoting Wizard](https://ensorlogs.com/proyectos/ninamarquina-v2):
+  bilingual site, 6-step quote wizard, custom backend.
+- [EZEPermits](https://ensorlogs.com/proyectos/ezepermits) and
+  [EZEPermits App](https://ensorlogs.com/proyectos/ezepermits-app):
+  permit management platform for Florida, USA.
+- [Downtown Punta Cana](https://ensorlogs.com/proyectos/downtown):
+  real estate platform, Dominican Republic.
+- [Villa Martina Residences](https://ensorlogs.com/proyectos/villa-martina):
+  PropTech platform.
+- [Sport City Club](https://ensorlogs.com/proyectos/sport-city-club):
+  club ecosystem.
+- [Pool Tropic — Las Iguanas](https://ensorlogs.com/proyectos/pool-tropic),
+  [Cana Essence](https://ensorlogs.com/proyectos/cana-essence),
+  [Solana Residences](https://ensorlogs.com/proyectos/solana),
+  [APYCA Developers](https://ensorlogs.com/proyectos/apyca).
+
+## Contact & social
+
+- Website: https://ensorlogs.com
+- Contact form: https://ensorlogs.com (opens the contact window)
+- GitHub: https://github.com/ensorlogs
+- Instagram: https://www.instagram.com/ensorlogs/
+- LinkedIn: https://linkedin.com/in/ensorlogs
+- YouTube: https://www.youtube.com/@ensorlogs
+- TikTok: https://www.tiktok.com/@ensorlogs
+
+## Optional
+
+- [Legal & privacy](https://ensorlogs.com/legal): privacy policy,
+  cookies, legal notice.
+- [Sitemap](https://ensorlogs.com/sitemap.xml)
