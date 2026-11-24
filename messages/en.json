@@ -13,7 +13,8 @@
     "lang": "Language",
     "social": "Follow me",
     "experience": "My Experience",
-    "breadcrumb_home": "back to home"
+    "breadcrumb_home": "back to home",
+    "faq": "FAQ"
   },
   "hero": {
     "hint_desktop": "Explore the room: every glowing dot opens something",
@@ -278,5 +279,12 @@
     },
     "open_a": "TALK",
     "open_b": "TO ME"
+  },
+  "faq": {
+    "kicker": "$ cat frequently_asked.txt",
+    "title": "FREQUENTLY ASKED",
+    "subtitle": "The questions I get most about my services — AI, web, domotics, servers and data. Straight answers, no fluff.",
+    "cta_text": "Got another question or an idea in mind?",
+    "cta_button": "ASK ME"
   }
 }

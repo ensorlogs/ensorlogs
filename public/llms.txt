@@ -22,6 +22,8 @@ automation. Stack: Next.js, Angular, Python, TypeScript, Supabase.
   sectors, talks (WordCamp), companies.
 - [Logs](https://ensorlogs.com/logs): technical blog — build logs and
   video stories about real projects.
+- [FAQ](https://ensorlogs.com/preguntas): common questions about
+  services, pricing, process, coverage and support.
 - [English version](https://ensorlogs.com/en): full site in English.
 
 ## Services

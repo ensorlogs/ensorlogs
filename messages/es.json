@@ -13,7 +13,8 @@
     "lang": "Idioma",
     "social": "Sígueme",
     "experience": "Mi Experiencia",
-    "breadcrumb_home": "volver al home"
+    "breadcrumb_home": "volver al home",
+    "faq": "Preguntas"
   },
   "hero": {
     "hint_desktop": "Explora la habitación: cada punto brillante abre algo",
@@ -278,5 +279,12 @@
     },
     "open_a": "CONVERSA",
     "open_b": "CONMIGO"
+  },
+  "faq": {
+    "kicker": "$ cat preguntas_frecuentes.txt",
+    "title": "PREGUNTAS FRECUENTES",
+    "subtitle": "Lo que más me preguntan sobre mis servicios — IA, web, domótica, servidores y data. Respuestas directas, sin rodeos.",
+    "cta_text": "¿Tienes otra pregunta o una idea en mente?",
+    "cta_button": "PREGÚNTAME"
   }
 }
