@@ -2,6 +2,7 @@ import Link from "next/link";
 import AdminShell from "@/components/admin/AdminShell";
 import SupabaseNotice from "@/components/admin/SupabaseNotice";
 import WindowFrame from "@/components/os/WindowFrame";
+import PasskeyManager from "@/components/admin/PasskeyManager";
 import { isSupabaseConfigured, requireAdmin } from "@/lib/supabase/server";
 
 export default async function AdminPage() {
@@ -42,6 +43,9 @@ export default async function AdminPage() {
           >
             Gestionar →
           </Link>
+        </WindowFrame>
+        <WindowFrame title="SEGURIDAD.PASSKEYS" accent="phosphor">
+          <PasskeyManager />
         </WindowFrame>
       </div>
     </AdminShell>

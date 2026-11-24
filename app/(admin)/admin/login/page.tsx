@@ -1,5 +1,6 @@
 import WindowFrame from "@/components/os/WindowFrame";
 import SupabaseNotice from "@/components/admin/SupabaseNotice";
+import PasskeyButton from "@/components/admin/PasskeyButton";
 import { isSupabaseConfigured } from "@/lib/supabase/server";
 import { sendOtp, verifyOtp } from "../actions";
 
@@ -74,6 +75,7 @@ export default async function LoginPage({
             >
               ENVIAR CÓDIGO →
             </button>
+            <PasskeyButton />
           </form>
         )}
       </WindowFrame>
