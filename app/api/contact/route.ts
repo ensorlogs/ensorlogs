@@ -36,6 +36,7 @@ async function verifyTurnstile(token: string, ip: string) {
     "https://challenges.cloudflare.com/turnstile/v0/siteverify",
     {
       method: "POST",
+      signal: AbortSignal.timeout(10_000),
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ secret, response: token, remoteip: ip }),
     }

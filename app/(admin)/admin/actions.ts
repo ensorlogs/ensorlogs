@@ -1,6 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import {
   createClient,
@@ -11,6 +12,7 @@ import { createServiceClient } from "@/lib/supabase/admin";
 import { isBrevoConfigured, sendAccessEmail } from "@/lib/brevo";
 import { notifySubscribers } from "@/lib/push";
 import { isAdminEmail, normalizeEmail } from "@/lib/admin-emails";
+import { clientIp, rateLimit } from "@/lib/rate-limit";
 
 function slugify(text: string) {
   return text
@@ -25,6 +27,12 @@ export async function sendOtp(formData: FormData) {
   if (!isSupabaseConfigured()) redirect("/admin/login");
   const email = normalizeEmail(String(formData.get("email") ?? ""));
   const siteUrl = process.env.SITE_URL ?? "https://ensorlogs.com";
+  const ip = clientIp(await headers());
+
+  // OTP spam control — same fake "sent" screen either way so limits can't be probed.
+  if (!rateLimit(`otp:ip:${ip}`, 10, 60_000) || !rateLimit(`otp:${email}`, 3, 300_000)) {
+    redirect(`/admin/login?sent=1&email=${encodeURIComponent(email)}`);
+  }
 
   // Non-admin emails get the same "sent" screen, so the allowlist can't be probed.
   if (!isAdminEmail(email)) {
@@ -64,6 +72,10 @@ export async function sendOtp(formData: FormData) {
 export async function verifyOtp(formData: FormData) {
   if (!isSupabaseConfigured()) redirect("/admin/login");
   const email = normalizeEmail(String(formData.get("email") ?? ""));
+  const ip = clientIp(await headers());
+  if (!rateLimit(`otpverify:${ip}`, 10, 300_000)) {
+    redirect(`/admin/login?sent=1&code_error=1&email=${encodeURIComponent(email)}`);
+  }
   const supabase = await createClient();
   const { data, error } = await supabase.auth.verifyOtp({
     email,

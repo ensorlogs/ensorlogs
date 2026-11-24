@@ -43,9 +43,12 @@ REGLAS:
 
 type ChatMsg = { role: string; content: string };
 
+const PROVIDER_TIMEOUT = 20_000;
+
 async function askGroq(messages: ChatMsg[]) {
   const res = await fetch("https://api.groq.com/openai/v1/chat/completions", {
     method: "POST",
+    signal: AbortSignal.timeout(PROVIDER_TIMEOUT),
     headers: {
       Authorization: `Bearer ${process.env.GROQ_API_KEY}`,
       "Content-Type": "application/json",
@@ -65,6 +68,7 @@ async function askGroq(messages: ChatMsg[]) {
 async function askOpenRouter(messages: ChatMsg[]) {
   const res = await fetch("https://openrouter.ai/api/v1/chat/completions", {
     method: "POST",
+    signal: AbortSignal.timeout(PROVIDER_TIMEOUT),
     headers: {
       Authorization: `Bearer ${process.env.OPENROUTER_API_KEY}`,
       "Content-Type": "application/json",
@@ -84,6 +88,7 @@ async function askOpenRouter(messages: ChatMsg[]) {
 async function askPollinations(messages: ChatMsg[]) {
   const res = await fetch("https://text.pollinations.ai/openai", {
     method: "POST",
+    signal: AbortSignal.timeout(PROVIDER_TIMEOUT),
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({
       model: "openai",
@@ -102,6 +107,7 @@ async function askGemini(messages: ChatMsg[]) {
     `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${process.env.GEMINI_API_KEY}`,
     {
       method: "POST",
+      signal: AbortSignal.timeout(PROVIDER_TIMEOUT),
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         systemInstruction: { parts: [{ text: SYSTEM_PROMPT }] },

@@ -16,6 +16,7 @@ type ContactPayload = {
 async function brevoFetch(path: string, init: RequestInit) {
   return fetch(`${BREVO_API}${path}`, {
     ...init,
+    signal: AbortSignal.timeout(15_000),
     headers: {
       "api-key": process.env.BREVO_API_KEY!,
       "Content-Type": "application/json",

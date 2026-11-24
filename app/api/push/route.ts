@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
+import { clientIp, rateLimit } from "@/lib/rate-limit";
 import { isSupabaseConfigured } from "@/lib/supabase/client";
 import { createServiceClient } from "@/lib/supabase/admin";
 import { isAllowedPushEndpoint } from "@/lib/push-endpoint";
@@ -13,6 +14,9 @@ const subSchema = z.object({
 });
 
 export async function POST(request: Request) {
+  if (!rateLimit(`push:${clientIp(request)}`, 10, 60_000)) {
+    return NextResponse.json({ ok: false, error: "rate" }, { status: 429 });
+  }
   if (!isSupabaseConfigured()) {
     return NextResponse.json({ ok: false }, { status: 503 });
   }
@@ -37,6 +41,9 @@ export async function POST(request: Request) {
 }
 
 export async function DELETE(request: Request) {
+  if (!rateLimit(`push:${clientIp(request)}`, 10, 60_000)) {
+    return NextResponse.json({ ok: false, error: "rate" }, { status: 429 });
+  }
   if (!isSupabaseConfigured()) {
     return NextResponse.json({ ok: false }, { status: 503 });
   }

@@ -14,10 +14,11 @@ export function rateLimit(key: string, limit = 5, windowMs = 60_000): boolean {
   return true;
 }
 
-export function clientIp(request: Request): string {
+export function clientIp(request: Request | Headers): string {
+  const h = request instanceof Headers ? request : request.headers;
   return (
-    request.headers.get("x-forwarded-for")?.split(",")[0].trim() ??
-    request.headers.get("x-real-ip") ??
+    h.get("x-forwarded-for")?.split(",")[0].trim() ??
+    h.get("x-real-ip") ??
     "unknown"
   );
 }
