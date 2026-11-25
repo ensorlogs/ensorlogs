@@ -108,11 +108,13 @@ export default function ContactForm() {
         />
       </label>
       <label className="font-term block text-lg text-dim sm:col-span-2">
-        {t("phone")}
+        {t("phone")} *
         <input
           name="phone"
           type="tel"
-          placeholder="+58 412 000 0000"
+          required
+          inputMode="tel"
+          placeholder="+34 600 000 000"
           className={`${inputCls} mt-1`}
         />
       </label>
@@ -136,6 +138,23 @@ export default function ContactForm() {
         aria-hidden="true"
       />
       <input name="t0" type="hidden" value={t0} />
+      <label className="flex cursor-pointer items-start gap-3 sm:col-span-2">
+        <input
+          name="consent"
+          type="checkbox"
+          required
+          className="mt-1 h-4 w-4 shrink-0 accent-[#ffb000]"
+        />
+        <span className="font-term text-base leading-snug text-dim">
+          {t("consent")}{" "}
+          <Link
+            href="/legal#privacidad"
+            className="text-amber underline decoration-dotted underline-offset-4"
+          >
+            {t("consent_link")}
+          </Link>
+        </span>
+      </label>
       {TURNSTILE_SITE_KEY ? (
         <>
           <Script

@@ -153,7 +153,7 @@
     "subtitle": "¿Un proyecto, una automatización o una idea rara? Escríbeme.",
     "name": "Nombre",
     "email": "Email",
-    "phone": "Teléfono / WhatsApp",
+    "phone": "WhatsApp",
     "type": "¿Qué necesitas?",
     "types": {
       "ia": "Impulsar mi negocio con IA",
@@ -181,7 +181,9 @@
     "captcha": "Verificación humana",
     "event_cta": "¿Quieres invitarme a dar una charla o taller?",
     "event_link": "Invítame a tu evento →",
-    "whatsapp": "¿Más rápido? Escríbeme directo al WhatsApp"
+    "whatsapp": "¿Más rápido? Escríbeme directo al WhatsApp",
+    "consent": "Acepto que Ensor me escriba por correo y WhatsApp para responder a mi solicitud.",
+    "consent_link": "Ver política de privacidad"
   },
   "projects": {
     "kicker": "> ls ~/proyectos",
@@ -339,7 +341,7 @@
     "ev_size": "Audiencia",
     "name": "Tu nombre",
     "email": "Email",
-    "phone": "Teléfono / WhatsApp",
+    "phone": "WhatsApp",
     "notes": "Notas",
     "notes_hint": "Tema propuesto, agenda, logística, lo que necesites…",
     "captcha": "Verificación",
@@ -348,7 +350,9 @@
     "send": "ENVIAR INVITACIÓN →",
     "sending": "ENVIANDO…",
     "success": "✓ Invitación recibida — te respondo en menos de 48h hábiles.",
-    "error": "No se pudo enviar. Intenta de nuevo o escribe a hello@ensorlogs.com"
+    "error": "No se pudo enviar. Intenta de nuevo o escribe a hello@ensorlogs.com",
+    "consent": "Acepto que Ensor me escriba por correo y WhatsApp sobre este evento.",
+    "consent_link": "Ver política de privacidad"
   },
   "float": {
     "dev": "MIS SERVICIOS",

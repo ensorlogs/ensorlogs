@@ -11,7 +11,8 @@ import { clientIp, rateLimit } from "@/lib/rate-limit";
 const schema = z.object({
   name: z.string().trim().min(1).max(120),
   email: z.string().trim().email().max(200),
-  phone: z.string().trim().max(40).optional(),
+  phone: z.string().trim().min(5).max(40),
+  consent: z.literal("on"),
   type: z
     .enum([
       "web",
@@ -158,7 +159,7 @@ export async function POST(request: Request) {
       email: payload.email,
       name: payload.name,
       service: payload.type,
-      message,
+      message: `[WhatsApp: ${payload.phone} · consent ✓]\n${message}`,
       source: "contact",
     }).catch(() => {});
     return NextResponse.json({ ok: true });

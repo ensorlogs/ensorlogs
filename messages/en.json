@@ -153,7 +153,7 @@
     "subtitle": "A project, an automation or a weird idea? Write me.",
     "name": "Name",
     "email": "Email",
-    "phone": "Phone / WhatsApp",
+    "phone": "WhatsApp",
     "type": "What do you need?",
     "types": {
       "ia": "Boost my business with AI",
@@ -181,7 +181,9 @@
     "captcha": "Human check",
     "event_cta": "Want to invite me to give a talk or workshop?",
     "event_link": "Invite me to your event →",
-    "whatsapp": "Faster? Message me on WhatsApp"
+    "whatsapp": "Faster? Message me on WhatsApp",
+    "consent": "I agree that Ensor may contact me by email and WhatsApp to respond to my request.",
+    "consent_link": "See privacy policy"
   },
   "projects": {
     "kicker": "> ls ~/projects",
@@ -339,7 +341,7 @@
     "ev_size": "Audience",
     "name": "Your name",
     "email": "Email",
-    "phone": "Phone / WhatsApp",
+    "phone": "WhatsApp",
     "notes": "Notes",
     "notes_hint": "Proposed topic, agenda, logistics, anything I should know…",
     "captcha": "Verification",
@@ -348,7 +350,9 @@
     "send": "SEND INVITATION →",
     "sending": "SENDING…",
     "success": "✓ Invitation received — I'll reply within 48 business hours.",
-    "error": "Couldn't send. Try again or email hello@ensorlogs.com"
+    "error": "Couldn't send. Try again or email hello@ensorlogs.com",
+    "consent": "I agree that Ensor may contact me by email and WhatsApp about this event.",
+    "consent_link": "See privacy policy"
   },
   "float": {
     "dev": "MY SERVICES",
