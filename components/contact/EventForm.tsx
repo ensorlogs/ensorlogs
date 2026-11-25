@@ -261,27 +261,7 @@ export default function EventForm() {
           aria-hidden="true"
         />
         <input name="t0" type="hidden" value={t0} />
-        <input name="ca" type="hidden" value={cap.a} />
-        <input name="cb" type="hidden" value={cap.b} />
-        <label className="font-term block text-lg text-dim">
-          {t("captcha")} *
-          <span className="border-line bg-ink-2 mt-1 flex items-center gap-3 border-2 px-3 py-2">
-            <span className="font-pixel whitespace-nowrap text-[0.55rem] text-phosphor">
-              {cap.a} + {cap.b} = ?
-            </span>
-            <input
-              name="captcha"
-              type="text"
-              inputMode="numeric"
-              pattern="[0-9]*"
-              required={step === 2}
-              autoComplete="off"
-              placeholder="?"
-              className="font-term w-16 border-2 border-line bg-ink px-2 py-1 text-center text-lg text-fg outline-none focus:border-amber"
-            />
-          </span>
-        </label>
-        {TURNSTILE_SITE_KEY && (
+        {TURNSTILE_SITE_KEY ? (
           <>
             <Script
               src="https://challenges.cloudflare.com/turnstile/v0/api.js"
@@ -292,6 +272,29 @@ export default function EventForm() {
               data-sitekey={TURNSTILE_SITE_KEY}
               data-theme="dark"
             />
+          </>
+        ) : (
+          <>
+            <input name="ca" type="hidden" value={cap.a} />
+            <input name="cb" type="hidden" value={cap.b} />
+            <label className="font-term block text-lg text-dim">
+              {t("captcha")} *
+              <span className="border-line bg-ink-2 mt-1 flex items-center gap-3 border-2 px-3 py-2">
+                <span className="font-pixel whitespace-nowrap text-[0.55rem] text-phosphor">
+                  {cap.a} + {cap.b} = ?
+                </span>
+                <input
+                  name="captcha"
+                  type="text"
+                  inputMode="numeric"
+                  pattern="[0-9]*"
+                  required
+                  autoComplete="off"
+                  placeholder="?"
+                  className="font-term w-16 border-2 border-line bg-ink px-2 py-1 text-center text-lg text-fg outline-none focus:border-amber"
+                />
+              </span>
+            </label>
           </>
         )}
       </div>

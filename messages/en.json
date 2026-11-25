@@ -180,7 +180,8 @@
     "attach_hint": "A screenshot, photo of the space or reference",
     "captcha": "Human check",
     "event_cta": "Want to invite me to give a talk or workshop?",
-    "event_link": "Invite me to your event →"
+    "event_link": "Invite me to your event →",
+    "whatsapp": "Faster? Message me on WhatsApp"
   },
   "projects": {
     "kicker": "> ls ~/projects",
@@ -348,5 +349,10 @@
     "sending": "SENDING…",
     "success": "✓ Invitation received — I'll reply within 48 business hours.",
     "error": "Couldn't send. Try again or email hello@ensorlogs.com"
+  },
+  "float": {
+    "dev": "MY SERVICES",
+    "contact": "WRITE ME",
+    "me": "WHO AM I?"
   }
 }

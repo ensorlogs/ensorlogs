@@ -26,7 +26,6 @@ const TURNSTILE_SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
 export default function ContactForm() {
   const t = useTranslations("contact");
   const [status, setStatus] = useState<Status>("idle");
-  const [fileName, setFileName] = useState<string | null>(null);
   // render timestamp for the time-trap (bots submit instantly)
   const [t0] = useState(() => Date.now().toString());
   // mini captcha — server validates a + b === answer
@@ -45,10 +44,7 @@ export default function ContactForm() {
         body: new FormData(form),
       });
       setStatus(res.ok ? "success" : "error");
-      if (res.ok) {
-        form.reset();
-        setFileName(null);
-      }
+      if (res.ok) form.reset();
     } catch {
       setStatus("error");
     }
@@ -130,20 +126,6 @@ export default function ContactForm() {
           className={`${inputCls} mt-1 resize-y`}
         />
       </label>
-      <label className="font-term block cursor-pointer text-lg text-dim sm:col-span-2">
-        {t("attach")}
-        <input
-          name="image"
-          type="file"
-          accept="image/*"
-          className="peer sr-only"
-          onChange={(e) => setFileName(e.target.files?.[0]?.name ?? null)}
-        />
-        <span className="border-line bg-ink-2 hover:border-line-2 mt-1 flex items-center gap-3 border-2 border-dashed px-3 py-3 text-base">
-          <span className="font-pixel text-[0.5rem] text-amber">📎 {t("attach_btn")}</span>
-          <span className="text-dim truncate">{fileName ?? t("attach_hint")}</span>
-        </span>
-      </label>
       {/* honeypot — invisible to humans */}
       <input
         name="website"
@@ -154,27 +136,7 @@ export default function ContactForm() {
         aria-hidden="true"
       />
       <input name="t0" type="hidden" value={t0} />
-      <input name="ca" type="hidden" value={cap.a} />
-      <input name="cb" type="hidden" value={cap.b} />
-      <label className="font-term block text-lg text-dim sm:col-span-2">
-        {t("captcha")} *
-        <span className="border-line bg-ink-2 mt-1 flex items-center gap-3 border-2 px-3 py-2">
-          <span className="font-pixel whitespace-nowrap text-[0.55rem] text-phosphor">
-            {cap.a} + {cap.b} = ?
-          </span>
-          <input
-            name="captcha"
-            type="text"
-            inputMode="numeric"
-            pattern="[0-9]*"
-            required
-            autoComplete="off"
-            placeholder="?"
-            className="font-term w-16 border-2 border-line bg-ink px-2 py-1 text-center text-lg text-fg outline-none focus:border-amber"
-          />
-        </span>
-      </label>
-      {TURNSTILE_SITE_KEY && (
+      {TURNSTILE_SITE_KEY ? (
         <>
           <Script
             src="https://challenges.cloudflare.com/turnstile/v0/api.js"
@@ -185,6 +147,29 @@ export default function ContactForm() {
             data-sitekey={TURNSTILE_SITE_KEY}
             data-theme="dark"
           />
+        </>
+      ) : (
+        <>
+          <input name="ca" type="hidden" value={cap.a} />
+          <input name="cb" type="hidden" value={cap.b} />
+          <label className="font-term block text-lg text-dim sm:col-span-2">
+            {t("captcha")} *
+            <span className="border-line bg-ink-2 mt-1 flex items-center gap-3 border-2 px-3 py-2">
+              <span className="font-pixel whitespace-nowrap text-[0.55rem] text-phosphor">
+                {cap.a} + {cap.b} = ?
+              </span>
+              <input
+                name="captcha"
+                type="text"
+                inputMode="numeric"
+                pattern="[0-9]*"
+                required
+                autoComplete="off"
+                placeholder="?"
+                className="font-term w-16 border-2 border-line bg-ink px-2 py-1 text-center text-lg text-fg outline-none focus:border-amber"
+              />
+            </span>
+          </label>
         </>
       )}
       <div className="sm:col-span-2">
@@ -199,6 +184,17 @@ export default function ContactForm() {
           <p className="font-term mt-3 text-lg text-alert">{t("error")}</p>
         )}
       </div>
+      <p className="font-term text-base text-dim sm:col-span-2">
+        {t("whatsapp")}:{" "}
+        <a
+          href="https://wa.me/34687227314"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-phosphor underline decoration-dotted underline-offset-4"
+        >
+          +34 687 227 314 →
+        </a>
+      </p>
     </form>
   );
 }

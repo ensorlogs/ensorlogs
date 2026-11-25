@@ -25,6 +25,7 @@
   --animate-blink: blink 1s steps(2, start) infinite;
   --animate-led: led 1.6s steps(2, start) infinite;
   --animate-pulse-dot: pulse-dot 2s ease-in-out infinite;
+  --animate-float-bob: float-bob 3s ease-in-out infinite;
   --animate-scanline: scanline 9s linear infinite;
 }
 
@@ -54,6 +55,22 @@
   50% {
     transform: scale(1.45);
     opacity: 0.45;
+  }
+}
+
+@keyframes float-bob {
+  0%,
+  100% {
+    transform: translateX(-50%) translateY(0);
+  }
+  50% {
+    transform: translateX(-50%) translateY(-5px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float-bob {
+    animation: none;
   }
 }
 

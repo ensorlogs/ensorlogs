@@ -7,8 +7,6 @@ import {
 } from "@/lib/brevo";
 import { saveLead } from "@/lib/leads";
 import { clientIp, rateLimit } from "@/lib/rate-limit";
-import { isSupabaseConfigured } from "@/lib/supabase/client";
-import { createServiceClient } from "@/lib/supabase/admin";
 
 const schema = z.object({
   name: z.string().trim().min(1).max(120),
@@ -49,11 +47,9 @@ const schema = z.object({
   "cf-turnstile-response": z.string().optional(),
 });
 
-const MAX_IMAGE_BYTES = 5 * 1024 * 1024;
-
 async function verifyTurnstile(token: string, ip: string) {
   const secret = process.env.TURNSTILE_SECRET_KEY;
-  if (!secret) return true; // not configured → rely on honeypot + time-trap
+  if (!secret) return true; // not configured → math captcha + honeypot cover it
   if (!token) return false;
   const res = await fetch(
     "https://challenges.cloudflare.com/turnstile/v0/siteverify",
@@ -66,37 +62,6 @@ async function verifyTurnstile(token: string, ip: string) {
   );
   const data = (await res.json()) as { success?: boolean };
   return data.success === true;
-}
-
-const ALLOWED_IMAGE_TYPES = new Set([
-  "image/png",
-  "image/jpeg",
-  "image/webp",
-  "image/gif",
-]);
-const ALLOWED_IMAGE_EXTS = new Set(["png", "jpg", "jpeg", "webp", "gif"]);
-
-async function uploadAttachment(file: File): Promise<string | null> {
-  const ext = file.name.split(".").pop()?.toLowerCase() ?? "";
-  if (
-    !isSupabaseConfigured() ||
-    !ALLOWED_IMAGE_TYPES.has(file.type) ||
-    !ALLOWED_IMAGE_EXTS.has(ext)
-  ) {
-    return null;
-  }
-  try {
-    const supabase = createServiceClient();
-    const path = `leads/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${ext}`;
-    const { error } = await supabase.storage
-      .from("stories-media")
-      .upload(path, file, { contentType: file.type });
-    if (error) return null;
-    return supabase.storage.from("stories-media").getPublicUrl(path).data
-      .publicUrl;
-  } catch {
-    return null;
-  }
 }
 
 export async function POST(request: Request) {
@@ -133,37 +98,20 @@ export async function POST(request: Request) {
     return NextResponse.json({ ok: true });
   }
 
-  // math captcha — operands ship with the form, server re-checks the sum
-  if (
+  // human check: Turnstile when configured, otherwise the math captcha
+  if (process.env.TURNSTILE_SECRET_KEY) {
+    if (!(await verifyTurnstile(payload["cf-turnstile-response"] ?? "", ip))) {
+      return NextResponse.json(
+        { ok: false, error: "captcha" },
+        { status: 400 }
+      );
+    }
+  } else if (
     payload.ca === undefined ||
     payload.cb === undefined ||
     payload.captcha !== payload.ca + payload.cb
   ) {
     return NextResponse.json({ ok: false, error: "captcha" }, { status: 400 });
-  }
-
-  if (!(await verifyTurnstile(payload["cf-turnstile-response"] ?? "", ip))) {
-    return NextResponse.json(
-      { ok: false, error: "captcha" },
-      { status: 400 }
-    );
-  }
-
-  // Optional image attachment → Supabase Storage (public leads/ folder)
-  let attachmentUrl: string | null = null;
-  let attachment: { name: string; content: string } | undefined;
-  const image = form.get("image");
-  if (
-    image instanceof File &&
-    image.size > 0 &&
-    image.size <= MAX_IMAGE_BYTES &&
-    image.type.startsWith("image/")
-  ) {
-    attachmentUrl = await uploadAttachment(image);
-    attachment = {
-      name: image.name,
-      content: Buffer.from(await image.arrayBuffer()).toString("base64"),
-    };
   }
 
   // Event requests get a structured header so the email is scannable
@@ -182,9 +130,7 @@ export async function POST(request: Request) {
         ].join("\n")
       : "";
 
-  const message = attachmentUrl
-    ? `${eventBlock}${payload.message}\n\n[adjunto] ${attachmentUrl}`
-    : `${eventBlock}${payload.message}`;
+  const message = `${eventBlock}${payload.message}`;
 
   if (!isBrevoConfigured()) {
     console.info("[contact] Brevo not configured — simulated send:", {
@@ -203,7 +149,6 @@ export async function POST(request: Request) {
       phone: payload.phone,
       type: payload.type,
       message,
-      attachment,
     });
     // Lead capture is best-effort — never fails the submission
     upsertContact(payload).catch((err) =>

@@ -180,7 +180,8 @@
     "attach_hint": "Una captura, foto del espacio o referencia",
     "captcha": "Verificación humana",
     "event_cta": "¿Quieres invitarme a dar una charla o taller?",
-    "event_link": "Invítame a tu evento →"
+    "event_link": "Invítame a tu evento →",
+    "whatsapp": "¿Más rápido? Escríbeme directo al WhatsApp"
   },
   "projects": {
     "kicker": "> ls ~/proyectos",
@@ -348,5 +349,10 @@
     "sending": "ENVIANDO…",
     "success": "✓ Invitación recibida — te respondo en menos de 48h hábiles.",
     "error": "No se pudo enviar. Intenta de nuevo o escribe a hello@ensorlogs.com"
+  },
+  "float": {
+    "dev": "MIS SERVICIOS",
+    "contact": "ESCRÍBEME",
+    "me": "¿QUIÉN SOY?"
   }
 }

@@ -39,6 +39,8 @@ export type Zone = {
   w: number; // % width
   h: number; // % height
   marker?: { x: number; y: number }; // % — pulsing dot
+  /** always-visible floating chip above the zone (text from `float.<id>`) */
+  float?: boolean;
 };
 
 /** Zones for room-desktop.jpg (1024×576). */
@@ -46,11 +48,11 @@ export const DESKTOP_ZONES: Zone[] = [
   { id: "iot", x: 18, y: 9, w: 8, h: 15, marker: { x: 22, y: 15 } }, // sensor displays
   { id: "server", sfx: "boot", x: 10, y: 41, w: 9, h: 17, marker: { x: 14, y: 49 } },
   { id: "about", x: 28, y: 15, w: 10, h: 18, marker: { x: 33, y: 24 } },
-  { id: "me", x: 46, y: 33, w: 15, h: 37, marker: { x: 53, y: 36 } },
-  { id: "dev", x: 29, y: 40, w: 19, h: 20, marker: { x: 39, y: 50 } },
+  { id: "me", x: 46, y: 33, w: 15, h: 37, marker: { x: 53, y: 36 }, float: true },
+  { id: "dev", x: 29, y: 40, w: 19, h: 20, marker: { x: 39, y: 50 }, float: true },
   { id: "fun", sfx: "nintendo", x: 90, y: 10, w: 9, h: 11, marker: { x: 94, y: 15 } },
   { id: "fun", x: 88, y: 24, w: 12, h: 9 },
-  { id: "contact", x: 62, y: 51, w: 11, h: 14, marker: { x: 67, y: 57 } }, // laptop
+  { id: "contact", x: 62, y: 51, w: 11, h: 14, marker: { x: 67, y: 57 }, float: true }, // laptop
   { id: "logs", x: 9, y: 57, w: 6, h: 8, marker: { x: 12, y: 60 } }, // desk console
 
   // easter eggs — rendered last so they win clicks over main zones
@@ -80,11 +82,11 @@ export const MOBILE_ZONES: Zone[] = [
   { id: "iot", x: 22, y: 25, w: 12, h: 7, marker: { x: 28, y: 28 } },
   { id: "server", sfx: "boot", x: 9, y: 42, w: 16, h: 11, marker: { x: 17, y: 47 } },
   { id: "about", x: 34, y: 18, w: 15, h: 10, marker: { x: 41, y: 22 } },
-  { id: "me", x: 42, y: 45, w: 27, h: 39, marker: { x: 53, y: 48 } },
-  { id: "dev", x: 16, y: 53, w: 30, h: 10, marker: { x: 30, y: 58 } },
+  { id: "me", x: 42, y: 45, w: 27, h: 39, marker: { x: 53, y: 48 }, float: true },
+  { id: "dev", x: 16, y: 53, w: 30, h: 10, marker: { x: 30, y: 58 }, float: true },
   { id: "fun", sfx: "nintendo", x: 82, y: 19, w: 18, h: 6, marker: { x: 91, y: 21 } },
   { id: "fun", x: 82, y: 28, w: 18, h: 6 },
-  { id: "contact", x: 68, y: 56, w: 16, h: 8, marker: { x: 76, y: 59 } },
+  { id: "contact", x: 68, y: 56, w: 16, h: 8, marker: { x: 76, y: 59 }, float: true },
   { id: "logs", x: 9, y: 50, w: 10, h: 4, marker: { x: 14, y: 51 } },
 
   { egg: "tigre", sfx: "tiger", x: 52, y: 18, w: 15, h: 9 },
