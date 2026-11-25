@@ -29,7 +29,7 @@ const schema = z.object({
       "evento",
     ])
     .default("web"),
-  message: z.string().trim().min(1).max(5000),
+  message: z.string().trim().max(5000).default(""),
   // evento/ponencia — campos extra opcionales
   ev_type: z.string().trim().max(60).optional(),
   ev_name: z.string().trim().max(160).optional(),

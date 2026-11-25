@@ -171,7 +171,7 @@
     "message": "Mensaje",
     "send": "Enviar mensaje",
     "sending": "Transmitiendo…",
-    "success": "Mensaje recibido. Te respondo en menos de 48h.",
+    "success": "¡Recibido! Te contactaré pronto por WhatsApp o correo.",
     "error": "Algo falló al enviar. Inténtalo de nuevo o escríbeme por otra vía.",
     "required": "Campo requerido",
     "message_hint": "Cuéntame qué necesitas y cómo puedo ayudarte…",

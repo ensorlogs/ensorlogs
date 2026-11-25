@@ -171,7 +171,7 @@
     "message": "Message",
     "send": "Send message",
     "sending": "Transmitting…",
-    "success": "Message received. I reply within 48h.",
+    "success": "Got it! I will reach out soon via WhatsApp or email.",
     "error": "Something failed while sending. Try again or reach me elsewhere.",
     "required": "Required field",
     "message_hint": "Tell me what you need and how I can help…",

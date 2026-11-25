@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import Script from "next/script";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
@@ -23,9 +23,22 @@ const SERVICES = [
 
 const TURNSTILE_SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
 
+// Turnstile injects its token asynchronously — wait briefly for it
+async function waitForTurnstileToken(form: HTMLFormElement) {
+  if (!TURNSTILE_SITE_KEY) return;
+  for (let i = 0; i < 80; i++) {
+    const el = form.querySelector<HTMLInputElement>(
+      'input[name="cf-turnstile-response"]'
+    );
+    if (el?.value) return;
+    await new Promise((r) => setTimeout(r, 100));
+  }
+}
+
 export default function ContactForm() {
   const t = useTranslations("contact");
   const [status, setStatus] = useState<Status>("idle");
+  const formRef = useRef<HTMLFormElement>(null);
   // render timestamp for the time-trap (bots submit instantly)
   const [t0] = useState(() => Date.now().toString());
   // mini captcha — server validates a + b === answer
@@ -38,6 +51,7 @@ export default function ContactForm() {
     e.preventDefault();
     const form = e.currentTarget;
     setStatus("sending");
+    await waitForTurnstileToken(form);
     try {
       const res = await fetch("/api/contact", {
         method: "POST",
@@ -45,8 +59,19 @@ export default function ContactForm() {
       });
       setStatus(res.ok ? "success" : "error");
       if (res.ok) form.reset();
+      else {
+        // uncheck so ticking the box again retries the send
+        const consent = form.elements.namedItem(
+          "consent"
+        ) as HTMLInputElement | null;
+        if (consent) consent.checked = false;
+      }
     } catch {
       setStatus("error");
+      const consent = form.elements.namedItem(
+        "consent"
+      ) as HTMLInputElement | null;
+      if (consent) consent.checked = false;
     }
   }
 
@@ -62,7 +87,7 @@ export default function ContactForm() {
   }
 
   return (
-    <form onSubmit={onSubmit} className="grid gap-3 sm:grid-cols-2">
+    <form ref={formRef} onSubmit={onSubmit} className="grid gap-3 sm:grid-cols-2">
       <fieldset className="sm:col-span-2">
         <legend className="font-pixel mb-2 text-[0.5rem] tracking-wider text-dim">
           {t("type")}
@@ -118,16 +143,6 @@ export default function ContactForm() {
           className={`${inputCls} mt-1`}
         />
       </label>
-      <label className="font-term block text-lg text-dim sm:col-span-2">
-        {t("message")} *
-        <textarea
-          name="message"
-          required
-          rows={4}
-          placeholder={t("message_hint")}
-          className={`${inputCls} mt-1 resize-y`}
-        />
-      </label>
       {/* honeypot — invisible to humans */}
       <input
         name="website"
@@ -143,6 +158,12 @@ export default function ContactForm() {
           name="consent"
           type="checkbox"
           required
+          disabled={status === "sending"}
+          onChange={(e) => {
+            if (e.target.checked && status !== "sending") {
+              formRef.current?.requestSubmit();
+            }
+          }}
           className="mt-1 h-4 w-4 shrink-0 accent-[#ffb000]"
         />
         <span className="font-term text-base leading-snug text-dim">
@@ -192,13 +213,9 @@ export default function ContactForm() {
         </>
       )}
       <div className="sm:col-span-2">
-        <button
-          type="submit"
-          disabled={status === "sending"}
-          className="font-pixel pixel-border-amber w-full bg-amber px-4 py-3 text-[0.6rem] text-ink transition-opacity hover:opacity-90 disabled:opacity-50 sm:w-auto"
-        >
-          {status === "sending" ? t("sending") : t("send")}
-        </button>
+        {status === "sending" && (
+          <p className="font-term text-lg text-dim">{t("sending")}</p>
+        )}
         {status === "error" && (
           <p className="font-term mt-3 text-lg text-alert">{t("error")}</p>
         )}
