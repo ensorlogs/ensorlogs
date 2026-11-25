@@ -99,7 +99,11 @@ function ZoneButton({
       </span>
       {/* floating CTA chip — always visible, gently bobbing */}
       {floatLabel && (
-        <span className="font-pixel animate-float-bob pointer-events-none absolute bottom-full left-1/2 z-10 mb-1 w-max -translate-x-1/2 whitespace-nowrap border-2 border-amber bg-ink px-2 py-1 text-[0.45rem] text-amber shadow-[0_0_10px_1px_rgba(255,176,0,0.35)] sm:text-[0.5rem]">
+        <span
+          className={`font-pixel animate-float-bob pointer-events-none absolute left-1/2 z-10 w-max -translate-x-1/2 whitespace-nowrap border-2 border-amber bg-ink px-2 py-1 text-[0.45rem] text-amber shadow-[0_0_10px_1px_rgba(255,176,0,0.35)] sm:text-[0.5rem] ${
+            zone.floatIn ? "top-1" : "bottom-full mb-1"
+          }`}
+        >
           {floatLabel}
         </span>
       )}
