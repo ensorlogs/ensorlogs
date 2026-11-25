@@ -14,7 +14,8 @@
     "social": "Follow me",
     "experience": "My Experience",
     "breadcrumb_home": "back to home",
-    "faq": "FAQ"
+    "faq": "FAQ",
+    "eventos": "Events"
   },
   "hero": {
     "hint_desktop": "Explore the room: every glowing dot opens something",
@@ -44,7 +45,7 @@
       "label": "Workstation",
       "title": "SERVICES.EXE",
       "heading": "AI · Apps · Web Development",
-      "body": "Projects ship from these monitors:\n\n• Custom web development and applications\n• Process automation with AI and agents\n• Systems architecture, APIs and integrations\n\nNeed something like this? You can request my services.",
+      "body": "These monitors ship the projects:\n\n• Custom websites, apps and platforms\n• AI agents for WhatsApp, Instagram and phone\n• Process automation (n8n) and applied AI\n• CRMs and systems with built-in AI\n• AI-built app rescue: review and production hardening\n• AI training for teams\n\nNeed any of this? You can request my services.",
       "tags": [
         "web",
         "apps",
@@ -160,7 +161,12 @@
       "apps": "Systems / Apps",
       "domotica": "Domotics",
       "camaras": "Cameras / Networks",
-      "marketing": "Digital Marketing"
+      "marketing": "Digital Marketing",
+      "agentes": "AI Agents (WhatsApp)",
+      "crm": "CRM / Platform",
+      "revision": "Rescue my app",
+      "n8n": "n8n Automation",
+      "formacion": "AI Training"
     },
     "message": "Message",
     "send": "Send message",
@@ -172,7 +178,9 @@
     "attach": "Attach an image (optional)",
     "attach_btn": "Attach",
     "attach_hint": "A screenshot, photo of the space or reference",
-    "captcha": "Human check"
+    "captcha": "Human check",
+    "event_cta": "Want to invite me to give a talk or workshop?",
+    "event_link": "Invite me to your event →"
   },
   "projects": {
     "kicker": "> ls ~/projects",
@@ -286,5 +294,59 @@
     "subtitle": "The questions I get most about my services — AI, web, domotics, servers and data. Straight answers, no fluff.",
     "cta_text": "Got another question or an idea in mind?",
     "cta_button": "ASK ME"
+  },
+  "eventos": {
+    "kicker": "$ ./invite_ensor.exe",
+    "title": "INVITE ME TO YOUR EVENT",
+    "subtitle": "Talks, workshops and live demos on applied AI, automation, development and domotics — in person or online. I reply within 48 business hours.",
+    "offer1": "Talk, hands-on workshop or panel, on-site or online",
+    "offer2": "Live demos tailored to your audience",
+    "offer3": "Bio, photo and logos ready for your press kit",
+    "spoken_label": "I'VE SPOKEN AT",
+    "spoken_list": "WordCamp Madrid 2026 · Ubuntu Venezuela · LibreOffice Venezuela · FLISOL · Software Freedom Day · university teaching",
+    "step1": "The event",
+    "step2": "The session",
+    "step3": "Contact",
+    "step_of": "Step {n} of 3",
+    "ev_type": "EVENT TYPE",
+    "ev_types": {
+      "conferencia": "Conference",
+      "universidad": "University",
+      "empresa": "Company (internal)",
+      "meetup": "Meetup / community",
+      "podcast": "Podcast / interview"
+    },
+    "ev_name": "Event name",
+    "ev_name_hint": "E.g.: Containers Day 2027",
+    "ev_org": "Organization",
+    "ev_link": "Event link (optional)",
+    "ev_format": "SESSION FORMAT",
+    "ev_formats": {
+      "charla": "Talk",
+      "taller": "Workshop",
+      "panel": "Panel",
+      "demo": "Live demo"
+    },
+    "ev_mode": "MODALITY",
+    "ev_modes": {
+      "presencial": "In person",
+      "online": "Online",
+      "hibrido": "Hybrid"
+    },
+    "ev_city": "City",
+    "ev_date": "Approx. date",
+    "ev_size": "Audience",
+    "name": "Your name",
+    "email": "Email",
+    "phone": "Phone / WhatsApp",
+    "notes": "Notes",
+    "notes_hint": "Proposed topic, agenda, logistics, anything I should know…",
+    "captcha": "Verification",
+    "back": "BACK",
+    "next": "NEXT",
+    "send": "SEND INVITATION →",
+    "sending": "SENDING…",
+    "success": "✓ Invitation received — I'll reply within 48 business hours.",
+    "error": "Couldn't send. Try again or email hello@ensorlogs.com"
   }
 }

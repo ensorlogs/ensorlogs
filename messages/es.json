@@ -14,7 +14,8 @@
     "social": "Sígueme",
     "experience": "Mi Experiencia",
     "breadcrumb_home": "volver al home",
-    "faq": "Preguntas"
+    "faq": "Preguntas",
+    "eventos": "Eventos"
   },
   "hero": {
     "hint_desktop": "Explora la habitación: cada punto brillante abre algo",
@@ -44,7 +45,7 @@
       "label": "Estación de trabajo",
       "title": "SERVICES.EXE",
       "heading": "IA · Apps · Desarrollo web",
-      "body": "Desde estos monitores salen los proyectos:\n\n• Desarrollo web y aplicaciones a medida\n• Automatización de procesos con IA y agentes\n• Arquitectura de sistemas, APIs e integraciones\n\n¿Necesitas algo así? Puedes solicitar mis servicios.",
+      "body": "Desde estos monitores salen los proyectos:\n\n• Desarrollo web, apps y plataformas a medida\n• Agentes de IA para WhatsApp, Instagram y teléfono\n• Automatización de procesos (n8n) e IA aplicada\n• CRM y sistemas con IA integrada\n• Rescate de apps hechas con IA: revisión y producción\n• Formación en IA para equipos\n\n¿Necesitas algo así? Puedes solicitar mis servicios.",
       "tags": [
         "web",
         "apps",
@@ -160,7 +161,12 @@
       "apps": "Sistemas / Apps",
       "domotica": "Domótica",
       "camaras": "Cámaras / Redes",
-      "marketing": "Marketing Digital"
+      "marketing": "Marketing Digital",
+      "agentes": "Agentes IA (WhatsApp)",
+      "crm": "CRM / Plataforma",
+      "revision": "Rescatar mi app",
+      "n8n": "Automatización n8n",
+      "formacion": "Formación en IA"
     },
     "message": "Mensaje",
     "send": "Enviar mensaje",
@@ -172,7 +178,9 @@
     "attach": "Adjuntar imagen (opcional)",
     "attach_btn": "Adjuntar",
     "attach_hint": "Una captura, foto del espacio o referencia",
-    "captcha": "Verificación humana"
+    "captcha": "Verificación humana",
+    "event_cta": "¿Quieres invitarme a dar una charla o taller?",
+    "event_link": "Invítame a tu evento →"
   },
   "projects": {
     "kicker": "> ls ~/proyectos",
@@ -286,5 +294,59 @@
     "subtitle": "Lo que más me preguntan sobre mis servicios — IA, web, domótica, servidores y data. Respuestas directas, sin rodeos.",
     "cta_text": "¿Tienes otra pregunta o una idea en mente?",
     "cta_button": "PREGÚNTAME"
+  },
+  "eventos": {
+    "kicker": "$ ./invite_ensor.exe",
+    "title": "INVÍTAME A TU EVENTO",
+    "subtitle": "Charlas, talleres y demos sobre IA aplicada, automatización, desarrollo y domótica — presencial o en línea. Te respondo en menos de 48h hábiles.",
+    "offer1": "Charla, taller práctico o panel, presencial o en línea",
+    "offer2": "Demos en vivo adaptadas a tu audiencia",
+    "offer3": "Bio, foto y logos listos para tu kit de prensa",
+    "spoken_label": "HE HABLADO EN",
+    "spoken_list": "WordCamp Madrid 2026 · Ubuntu Venezuela · LibreOffice Venezuela · FLISOL · Software Freedom Day · docencia universitaria",
+    "step1": "El evento",
+    "step2": "La sesión",
+    "step3": "Contacto",
+    "step_of": "Paso {n} de 3",
+    "ev_type": "TIPO DE EVENTO",
+    "ev_types": {
+      "conferencia": "Conferencia",
+      "universidad": "Universidad",
+      "empresa": "Empresa (interno)",
+      "meetup": "Meetup / comunidad",
+      "podcast": "Podcast / entrevista"
+    },
+    "ev_name": "Nombre del evento",
+    "ev_name_hint": "Ej.: Containers Day 2027",
+    "ev_org": "Organización",
+    "ev_link": "Enlace del evento (opcional)",
+    "ev_format": "FORMATO DE SESIÓN",
+    "ev_formats": {
+      "charla": "Charla",
+      "taller": "Taller",
+      "panel": "Panel",
+      "demo": "Demo en vivo"
+    },
+    "ev_mode": "MODALIDAD",
+    "ev_modes": {
+      "presencial": "Presencial",
+      "online": "En línea",
+      "hibrido": "Híbrida"
+    },
+    "ev_city": "Ciudad",
+    "ev_date": "Fecha aprox.",
+    "ev_size": "Audiencia",
+    "name": "Tu nombre",
+    "email": "Email",
+    "phone": "Teléfono / WhatsApp",
+    "notes": "Notas",
+    "notes_hint": "Tema propuesto, agenda, logística, lo que necesites…",
+    "captcha": "Verificación",
+    "back": "ATRÁS",
+    "next": "SIGUIENTE",
+    "send": "ENVIAR INVITACIÓN →",
+    "sending": "ENVIANDO…",
+    "success": "✓ Invitación recibida — te respondo en menos de 48h hábiles.",
+    "error": "No se pudo enviar. Intenta de nuevo o escribe a hello@ensorlogs.com"
   }
 }

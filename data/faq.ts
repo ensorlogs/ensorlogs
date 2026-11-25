@@ -38,6 +38,16 @@ export const faq: FaqItem[] = [
   },
   {
     q: {
+      es: "¿Haces agentes de IA para WhatsApp o Instagram?",
+      en: "Do you build AI agents for WhatsApp or Instagram?",
+    },
+    a: {
+      es: "Sí — agentes que responden, califican interesados y agendan citas 24/7 por WhatsApp, Instagram y hasta por teléfono. Se entrenan con la info de tu negocio y escalan a un humano cuando hace falta.",
+      en: "Yes — agents that answer, qualify leads and book appointments 24/7 on WhatsApp, Instagram and even phone calls. They're trained on your business info and escalate to a human when needed.",
+    },
+  },
+  {
+    q: {
       es: "¿Haces páginas web y apps a medida?",
       en: "Do you build custom websites and apps?",
     },

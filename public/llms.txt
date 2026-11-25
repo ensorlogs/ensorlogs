@@ -28,13 +28,27 @@ automation. Stack: Next.js, Angular, Python, TypeScript, Supabase.
 
 ## Services
 
-- Applied AI for business: agents, lead-capture chatbots, AI embedded
-  in existing systems.
+- Applied AI for business: AI agents for WhatsApp, Instagram and phone —
+  they answer, qualify leads and schedule 24/7.
 - Web & app development: Next.js, Angular, Python — fast, secure, SEO.
+- Custom CRMs & platforms: clients, sales and operations in one system,
+  with built-in AI.
+- AI-built app rescue: taking projects made with ChatGPT/Claude/Lovable
+  to secure, stable production.
+- Process automation with n8n: reports, orders and emails that move
+  themselves.
+- AI training for teams: hands-on workshops with your company's cases.
 - Domotics & IoT: smart homes/offices, sensors, cameras, networks.
 - Servers & self-hosting: homelab, private cloud, VPS hardening.
 - Data & marketing: Power BI dashboards, report automation,
   data-driven decisions.
+
+## Speaking
+
+- [Invite me to your event](https://ensorlogs.com/eventos): talks,
+  workshops and demos on applied AI, automation, development and
+  domotics — in person or online. Speaker at WordCamp Madrid 2026,
+  Ubuntu Venezuela, LibreOffice Venezuela, FLISOL.
 
 ## Featured projects
 

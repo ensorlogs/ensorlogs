@@ -15,9 +15,32 @@ const schema = z.object({
   email: z.string().trim().email().max(200),
   phone: z.string().trim().max(40).optional(),
   type: z
-    .enum(["web", "apps", "ia", "domotica", "camaras", "marketing"])
+    .enum([
+      "web",
+      "apps",
+      "ia",
+      "domotica",
+      "camaras",
+      "marketing",
+      "agentes",
+      "crm",
+      "revision",
+      "n8n",
+      "formacion",
+      "evento",
+    ])
     .default("web"),
   message: z.string().trim().min(1).max(5000),
+  // evento/ponencia — campos extra opcionales
+  ev_type: z.string().trim().max(60).optional(),
+  ev_name: z.string().trim().max(160).optional(),
+  ev_org: z.string().trim().max(160).optional(),
+  ev_link: z.string().trim().max(300).optional(),
+  ev_format: z.string().trim().max(60).optional(),
+  ev_mode: z.string().trim().max(60).optional(),
+  ev_city: z.string().trim().max(120).optional(),
+  ev_date: z.string().trim().max(60).optional(),
+  ev_size: z.string().trim().max(60).optional(),
   website: z.string().optional(), // honeypot
   t0: z.string().optional(), // time-trap
   ca: z.coerce.number().int().min(0).max(50).optional(),
@@ -143,9 +166,25 @@ export async function POST(request: Request) {
     };
   }
 
+  // Event requests get a structured header so the email is scannable
+  const eventBlock =
+    payload.type === "evento"
+      ? [
+          "— EVENTO / PONENCIA —",
+          `Tipo: ${payload.ev_type ?? "—"}`,
+          `Evento: ${payload.ev_name ?? "—"}`,
+          `Organización: ${payload.ev_org ?? "—"}`,
+          `Enlace: ${payload.ev_link ?? "—"}`,
+          `Formato: ${payload.ev_format ?? "—"} · ${payload.ev_mode ?? "—"}`,
+          `Ciudad/Fecha: ${payload.ev_city ?? "—"} / ${payload.ev_date ?? "—"}`,
+          `Audiencia: ${payload.ev_size ?? "—"}`,
+          "",
+        ].join("\n")
+      : "";
+
   const message = attachmentUrl
-    ? `${payload.message}\n\n[adjunto] ${attachmentUrl}`
-    : payload.message;
+    ? `${eventBlock}${payload.message}\n\n[adjunto] ${attachmentUrl}`
+    : `${eventBlock}${payload.message}`;
 
   if (!isBrevoConfigured()) {
     console.info("[contact] Brevo not configured — simulated send:", {

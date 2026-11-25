@@ -16,6 +16,7 @@ const MENU_ITEMS = [
   { key: "projects", href: "/proyectos" },
   { key: "experience", href: "/experiencia" },
   { key: "faq", href: "/preguntas" },
+  { key: "eventos", href: "/eventos" },
   { key: "contact", zone: "contact" },
   { key: "newsletter", zone: "newsletter" },
 ] as const;

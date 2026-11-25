@@ -3,16 +3,22 @@
 import { useState } from "react";
 import Script from "next/script";
 import { useTranslations } from "next-intl";
+import { Link } from "@/i18n/navigation";
 
 type Status = "idle" | "sending" | "success" | "error";
 
 const SERVICES = [
   "ia",
+  "agentes",
   "web",
   "apps",
+  "crm",
+  "revision",
+  "n8n",
   "domotica",
   "camaras",
   "marketing",
+  "formacion",
 ] as const;
 
 const TURNSTILE_SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
@@ -81,6 +87,15 @@ export default function ContactForm() {
             </label>
           ))}
         </div>
+        <p className="font-term mt-3 text-base text-dim">
+          {t("event_cta")}{" "}
+          <Link
+            href="/eventos"
+            className="text-amber underline decoration-dotted underline-offset-4"
+          >
+            {t("event_link")}
+          </Link>
+        </p>
       </fieldset>
 
       <label className="font-term block text-lg text-dim">
