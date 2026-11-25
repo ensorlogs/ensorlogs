@@ -178,7 +178,9 @@ export default function RoomScene({ onHotspot, labels }: RoomSceneProps) {
           zone={z}
           zoneKey={key}
           label={zoneLabel(z)}
-          floatLabel={z.float && z.id ? t(`float.${z.id}`) : undefined}
+          floatLabel={
+            z.float && (z.id ?? z.egg) ? t(`float.${z.id ?? z.egg}`) : undefined
+          }
           ctaHint={z.link ? t("eggs.go_projects") : z.cta ? t("eggs.cta") : undefined}
           active={activeZone === key}
           onActivate={setActiveZone}
