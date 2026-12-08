@@ -1,11 +1,12 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { useRouter } from "@/i18n/navigation";
 import { DESKTOP_ZONES, MOBILE_ZONES, type Zone } from "./room-zones";
-import type { HotspotId } from "./hotspots";
+import RoomAmbient, { AMBIENT_DESKTOP, AMBIENT_MOBILE } from "./room-ambient";
+import { HOTSPOT_IDS, type HotspotId } from "./hotspots";
 import {
   playWoof,
   playPour,
@@ -30,8 +31,10 @@ function ZoneButton({
   floatLabel,
   ctaHint,
   active,
+  burst,
   onActivate,
   onHotspot,
+  onBurst,
 }: {
   zone: Zone;
   zoneKey: string;
@@ -39,11 +42,14 @@ function ZoneButton({
   floatLabel?: string;
   ctaHint?: string;
   active: boolean;
-  onActivate: (key: string | null) => void;
+  burst: boolean;
+  onActivate: (key: string | null, name?: string) => void;
   onHotspot: (id: HotspotId) => void;
+  onBurst: (name: string) => void;
 }) {
   const router = useRouter();
   const isEgg = Boolean(zone.egg);
+  const name = zone.id ?? zone.egg;
 
   // keep the tooltip chip inside the scene: anchor to the nearest side and
   // drop below zones that sit near the top edge
@@ -56,16 +62,16 @@ function ZoneButton({
     <button
       type="button"
       aria-label={label}
-      className="group absolute cursor-pointer rounded-sm outline-none"
+      className="group absolute cursor-pointer rounded-sm outline-none focus-visible:outline-2 focus-visible:outline-dashed focus-visible:outline-amber focus-visible:outline-offset-4"
       style={{
         left: `${zone.x}%`,
         top: `${zone.y}%`,
         width: `${zone.w}%`,
         height: `${zone.h}%`,
       }}
-      onMouseEnter={() => onActivate(zoneKey)}
+      onMouseEnter={() => onActivate(zoneKey, name)}
       onMouseLeave={() => onActivate(null)}
-      onFocus={() => onActivate(zoneKey)}
+      onFocus={() => onActivate(zoneKey, name)}
       onBlur={() => onActivate(null)}
       onClick={() => {
         if (zone.sfx === "woof") playWoof();
@@ -77,12 +83,17 @@ function ZoneButton({
         if (zone.sfx === "boot") playBoot();
         if (zone.sfx === "tiger") playTiger();
         if (zone.sfx === "lock") playLock();
+        if (name) onBurst(name);
         if (zone.id) onHotspot(zone.id);
         else if (zone.cta) onHotspot(zone.cta);
         else if (zone.link) router.push(zone.link);
-        else onActivate(active ? null : zoneKey);
+        else onActivate(active ? null : zoneKey, name);
       }}
     >
+      {/* marching-ants pixel border while the zone is hot */}
+      {active && <span className="zone-ants" />}
+      {/* click flash reaction */}
+      {burst && <span className="zone-burst" />}
       {/* centered dot highlight — same language as the pulsing markers */}
       <span
         className={`absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 transition-all duration-150 ${
@@ -146,10 +157,82 @@ function Markers({ zones }: { zones: Zone[] }) {
   );
 }
 
+/** Quick-nav list: every meaningful zone as a labeled 8-bit button —
+ *  the keyboard / touch fallback for hunting hotspots in the scene. */
+function ZoneList({
+  labels,
+  onPick,
+  onClose,
+}: {
+  labels: Record<HotspotId, string>;
+  onPick: (zone: Zone) => void;
+  onClose: () => void;
+}) {
+  const t = useTranslations();
+  const ref = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+    };
+    document.addEventListener("keydown", onKey);
+    ref.current?.querySelector("button")?.focus();
+    return () => document.removeEventListener("keydown", onKey);
+  }, [onClose]);
+
+  // unique, ordered picks: hotspot zones + the project trunk + the dog
+  const items: Zone[] = [
+    ...HOTSPOT_IDS.filter((id) => id !== "newsletter").map(
+      (id) => ({ id }) as Zone
+    ),
+    { egg: "baul", link: "/proyectos", x: 0, y: 0, w: 0, h: 0 },
+    { egg: "schnauzer", sfx: "woof", x: 0, y: 0, w: 0, h: 0 },
+  ];
+
+  const labelFor = (z: Zone) =>
+    z.id ? labels[z.id] : z.egg ? t(`eggs.${z.egg}`) : "";
+
+  return (
+    <div
+      ref={ref}
+      role="menu"
+      aria-label={t("hero.zones")}
+      className="pixel-border absolute right-3 bottom-16 z-30 max-h-[60dvh] w-56 overflow-y-auto bg-panel"
+    >
+      <p className="font-pixel border-line border-b-2 px-3 py-2 text-[0.5rem] text-amber">
+        {t("hero.zones")}
+      </p>
+      <ul>
+        {items.map((z, i) => (
+          <li key={i}>
+            <button
+              type="button"
+              role="menuitem"
+              onClick={() => onPick(z)}
+              className="font-term block w-full px-3 py-1.5 text-left text-lg text-fg outline-none hover:bg-panel-2 hover:text-amber focus-visible:bg-panel-2 focus-visible:text-amber"
+            >
+              <span className="text-phosphor">▸</span> {labelFor(z)}
+            </button>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
 export default function RoomScene({ onHotspot, labels }: RoomSceneProps) {
   const t = useTranslations();
+  const router = useRouter();
   const [activeZone, setActiveZone] = useState<string | null>(null);
-  // viewport shape: null = SSR/unknown (both videos allowed), true = wide
+  const [hotName, setHotName] = useState<string | null>(null);
+  const [burstName, setBurstName] = useState<string | null>(null);
+  const [anims, setAnims] = useState(
+    () =>
+      typeof window === "undefined" ||
+      !localStorage.getItem("ensor:anim-off")
+  );
+  const [listOpen, setListOpen] = useState(false);
+  // viewport shape: null = SSR/unknown, true = wide
   const [wide, setWide] = useState<boolean | null>(null);
   // ambient video plays once on load, then the static art takes over;
   // a localStorage flag keeps it from replaying on later visits
@@ -158,17 +241,83 @@ export default function RoomScene({ onHotspot, labels }: RoomSceneProps) {
       typeof window !== "undefined" &&
       Boolean(localStorage.getItem("ensor:hero-seen"))
   );
+  const sceneRef = useRef<HTMLDivElement>(null);
+  const parallaxOk = useRef(false);
+  const burstTimer = useRef<ReturnType<typeof setTimeout>>(null);
+
   const markVideoDone = () => {
     localStorage.setItem("ensor:hero-seen", "1");
     setVideoDone(true);
   };
+
   useEffect(() => {
     const mq = window.matchMedia("(min-aspect-ratio: 4/3)");
     const update = () => setWide(mq.matches);
     update();
     mq.addEventListener("change", update);
-    return () => mq.removeEventListener("change", update);
+    parallaxOk.current = window.matchMedia(
+      "(pointer: fine) and (prefers-reduced-motion: no-preference)"
+    ).matches;
+    return () => {
+      mq.removeEventListener("change", update);
+      if (burstTimer.current) clearTimeout(burstTimer.current);
+    };
   }, []);
+
+  const activate = (key: string | null, name?: string) => {
+    setActiveZone(key);
+    setHotName(key ? (name ?? null) : null);
+  };
+
+  const burst = (name: string) => {
+    setBurstName(name);
+    if (burstTimer.current) clearTimeout(burstTimer.current);
+    burstTimer.current = setTimeout(() => setBurstName(null), 900);
+  };
+
+  // subtle parallax — translate the whole scene a few px toward the cursor;
+  // zones + ambient live inside so everything stays aligned
+  const onPointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (!parallaxOk.current || !anims || !sceneRef.current) return;
+    const r = sceneRef.current.getBoundingClientRect();
+    const dx = ((e.clientX - r.left) / r.width - 0.5) * 2;
+    const dy = ((e.clientY - r.top) / r.height - 0.5) * 2;
+    sceneRef.current.style.setProperty("--par-x", `${(-dx * 8).toFixed(1)}px`);
+    sceneRef.current.style.setProperty("--par-y", `${(-dy * 6).toFixed(1)}px`);
+  };
+
+  const resetParallax = () => {
+    sceneRef.current?.style.setProperty("--par-x", "0px");
+    sceneRef.current?.style.setProperty("--par-y", "0px");
+  };
+
+  const resetAll = () => {
+    resetParallax();
+    activate(null);
+    setBurstName(null);
+    setListOpen(false);
+    // replay the intro video once, like a first visit
+    localStorage.removeItem("ensor:hero-seen");
+    setVideoDone(false);
+  };
+
+  const toggleAnims = () => {
+    const next = !anims;
+    setAnims(next);
+    if (next) localStorage.removeItem("ensor:anim-off");
+    else localStorage.setItem("ensor:anim-off", "1");
+    if (!next) resetParallax();
+  };
+
+  const pickFromList = (z: Zone) => {
+    setListOpen(false);
+    const name = z.id ?? z.egg;
+    if (name) burst(name);
+    if (z.sfx === "woof") playWoof();
+    if (z.id) onHotspot(z.id);
+    else if (z.cta) onHotspot(z.cta);
+    else if (z.link) router.push(z.link);
+  };
 
   const zoneLabel = (z: Zone) =>
     z.egg ? t(`eggs.${z.egg}`) : z.id ? labels[z.id] : undefined;
@@ -187,18 +336,35 @@ export default function RoomScene({ onHotspot, labels }: RoomSceneProps) {
           }
           ctaHint={z.link ? t("eggs.go_projects") : z.cta ? t("eggs.cta") : undefined}
           active={activeZone === key}
-          onActivate={setActiveZone}
+          burst={burstName !== null && burstName === (z.id ?? z.egg)}
+          onActivate={activate}
           onHotspot={onHotspot}
+          onBurst={burst}
         />
       );
     });
 
+  const parallaxStyle = {
+    transform:
+      "translate(calc(-50% + var(--par-x, 0px)), calc(-50% + var(--par-y, 0px))) scale(1.03)",
+    transition: "transform 0.35s ease-out",
+  } as const;
+
   return (
-    <div className="relative h-dvh w-full overflow-hidden">
+    <div
+      ref={sceneRef}
+      data-anim={anims ? "on" : "paused"}
+      suppressHydrationWarning
+      onPointerMove={onPointerMove}
+      className="relative h-dvh w-full overflow-hidden"
+    >
       {/* desktop scene — shown on landscape-ish viewports; the inner box
           covers the screen at the image's aspect ratio (crops, never
           stretches) so %-positioned zones stay aligned */}
-      <div className="absolute top-1/2 left-1/2 hidden aspect-[16/9] w-[max(100vw,177.78dvh)] -translate-x-1/2 -translate-y-1/2 [@media(min-aspect-ratio:4/3)]:block">
+      <div
+        className="absolute top-1/2 left-1/2 hidden aspect-[16/9] w-[max(100vw,177.78dvh)] [@media(min-aspect-ratio:4/3)]:block"
+        style={parallaxStyle}
+      >
         <Image
           src="/room-desktop-4x.jpg"
           alt="La habitación de Ensor: escritorio con doble monitor, rack de servidor, dispositivos de domótica y su Schnauzer"
@@ -224,12 +390,16 @@ export default function RoomScene({ onHotspot, labels }: RoomSceneProps) {
             <source src="/room-loop.mp4" type="video/mp4" />
           </video>
         )}
+        {anims && <RoomAmbient items={AMBIENT_DESKTOP} hotKey={hotName} burstKey={burstName} />}
         {renderZones(DESKTOP_ZONES, "d")}
         <Markers zones={DESKTOP_ZONES} />
       </div>
 
       {/* mobile scene — portrait-ish viewports */}
-      <div className="absolute top-1/2 left-1/2 aspect-[9/16] w-[max(100vw,56.25dvh)] -translate-x-1/2 -translate-y-1/2 [@media(min-aspect-ratio:4/3)]:hidden">
+      <div
+        className="absolute top-1/2 left-1/2 aspect-[9/16] w-[max(100vw,56.25dvh)] [@media(min-aspect-ratio:4/3)]:hidden"
+        style={parallaxStyle}
+      >
         <Image
           src="/room-mobile-4x.jpg"
           alt="La habitación de Ensor en versión vertical"
@@ -251,9 +421,44 @@ export default function RoomScene({ onHotspot, labels }: RoomSceneProps) {
             <source src="/room-loop-mobile.mp4" type="video/mp4" />
           </video>
         )}
+        {anims && <RoomAmbient items={AMBIENT_MOBILE} hotKey={hotName} burstKey={burstName} />}
         {renderZones(MOBILE_ZONES, "m")}
         <Markers zones={MOBILE_ZONES} />
       </div>
+
+      {/* 8-bit scene controls */}
+      <div className="absolute right-3 bottom-4 z-30 flex gap-1.5">
+        <button
+          type="button"
+          onClick={() => setListOpen((v) => !v)}
+          aria-expanded={listOpen}
+          className="font-pixel pixel-border bg-ink px-2 py-1.5 text-[0.42rem] text-amber transition-colors hover:bg-panel-2 focus-visible:outline-2 focus-visible:outline-amber sm:text-[0.5rem]"
+        >
+          {t("hero.zones")}
+        </button>
+        <button
+          type="button"
+          onClick={toggleAnims}
+          className="font-pixel pixel-border bg-ink px-2 py-1.5 text-[0.42rem] text-amber transition-colors hover:bg-panel-2 focus-visible:outline-2 focus-visible:outline-amber sm:text-[0.5rem]"
+        >
+          {anims ? t("hero.anim_on") : t("hero.anim_off")}
+        </button>
+        <button
+          type="button"
+          onClick={resetAll}
+          className="font-pixel pixel-border bg-ink px-2 py-1.5 text-[0.42rem] text-amber transition-colors hover:bg-panel-2 focus-visible:outline-2 focus-visible:outline-amber sm:text-[0.5rem]"
+        >
+          {t("hero.reset")}
+        </button>
+      </div>
+
+      {listOpen && (
+        <ZoneList
+          labels={labels}
+          onPick={pickFromList}
+          onClose={() => setListOpen(false)}
+        />
+      )}
     </div>
   );
 }

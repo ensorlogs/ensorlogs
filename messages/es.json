@@ -19,7 +19,11 @@
   },
   "hero": {
     "hint_desktop": "Explora la habitación: cada punto brillante abre algo",
-    "hint_mobile": "Toca los puntos brillantes de la habitación"
+    "hint_mobile": "Toca los puntos brillantes de la habitación",
+    "zones": "ZONAS",
+    "anim_on": "ANIM:ON",
+    "anim_off": "ANIM:OFF",
+    "reset": "RESET"
   },
   "hotspots": {
     "about": {

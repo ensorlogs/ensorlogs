@@ -19,7 +19,11 @@
   },
   "hero": {
     "hint_desktop": "Explore the room: every glowing dot opens something",
-    "hint_mobile": "Tap the glowing dots in the room"
+    "hint_mobile": "Tap the glowing dots in the room",
+    "zones": "ZONES",
+    "anim_on": "ANIM:ON",
+    "anim_off": "ANIM:OFF",
+    "reset": "RESET"
   },
   "hotspots": {
     "about": {
