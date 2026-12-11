@@ -7,6 +7,8 @@ import LogFeed from "@/components/logs/LogFeed";
 import LogExplorer from "@/components/logs/LogExplorer";
 import Breadcrumbs from "@/components/site/Breadcrumbs";
 
+export const revalidate = 60;
+
 export async function generateMetadata({
   params,
 }: {

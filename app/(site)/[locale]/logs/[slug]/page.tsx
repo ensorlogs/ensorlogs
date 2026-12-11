@@ -8,6 +8,8 @@ import Breadcrumbs from "@/components/site/Breadcrumbs";
 import LogContent from "@/components/logs/LogContent";
 import { youtubeEmbed, youtubeId, youtubeThumb } from "@/lib/youtube";
 
+export const revalidate = 60;
+
 export async function generateStaticParams() {
   const slugs = await getAllSlugs();
   return ["es", "en"].flatMap((locale) =>

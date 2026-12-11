@@ -169,13 +169,23 @@ export async function saveLog(formData: FormData) {
 
   revalidatePath("/admin/logs");
   revalidatePath("/logs");
+  revalidatePath(`/logs/${row.slug}`);
+  revalidatePath("/");
   redirect("/admin/logs");
 }
 
 export async function deleteLog(formData: FormData) {
   const supabase = await requireAdmin();
-  await supabase.from("logs").delete().eq("id", String(formData.get("id")));
+  const { data: gone } = await supabase
+    .from("logs")
+    .delete()
+    .eq("id", String(formData.get("id")))
+    .select("slug")
+    .maybeSingle();
   revalidatePath("/admin/logs");
+  revalidatePath("/logs");
+  if (gone?.slug) revalidatePath(`/logs/${gone.slug}`);
+  revalidatePath("/");
   redirect("/admin/logs");
 }
 

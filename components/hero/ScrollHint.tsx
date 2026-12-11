@@ -25,7 +25,7 @@ export default function ScrollHint({ targetId }: { targetId: string }) {
     <button
       onClick={go}
       aria-label={t("scroll_hint")}
-      className={`font-pixel absolute bottom-14 left-1/2 z-10 -translate-x-1/2 border-2 border-amber bg-ink/85 px-3 py-2 text-[0.5rem] text-amber transition-opacity duration-500 hover:bg-amber hover:text-ink ${
+      className={`font-pixel absolute bottom-6 left-4 z-10 border-2 border-amber bg-ink/85 px-3 py-2 text-[0.5rem] text-amber transition-opacity duration-500 hover:bg-amber hover:text-ink sm:left-8 ${
         visible ? "hint-bob opacity-100" : "pointer-events-none opacity-0"
       }`}
     >
