@@ -151,7 +151,9 @@
     "copied": "✓ LISTO",
     "watch_youtube": "▶ Ver en YouTube",
     "home_kicker": "> ls ~/logs --latest",
-    "home_title": "Últimos logs"
+    "home_title": "Últimos logs",
+    "expand": "▼ VER TODO",
+    "collapse": "▲ CONTRAER"
   },
   "contact": {
     "kicker": "> ./contactar.sh",

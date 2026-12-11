@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { useTranslations } from "next-intl";
@@ -61,12 +61,23 @@ function iconFor(href: string) {
   }
 }
 
-/* Copyable block — wraps <pre> children, grabs plain text from the DOM. */
+/* Copyable block — wraps <pre> children, grabs plain text from the DOM.
+   Tall blocks render collapsed (~5 lines) with an expand toggle; COPIAR
+   always grabs the full text either way. */
+
+const COLLAPSE_PX = 150;
 
 function CopyBlock({ children }: { children?: ReactNode }) {
   const t = useTranslations("logs");
   const ref = useRef<HTMLDivElement>(null);
   const [copied, setCopied] = useState(false);
+  const [collapsible, setCollapsible] = useState(false);
+  const [expanded, setExpanded] = useState(false);
+
+  useEffect(() => {
+    const pre = ref.current?.querySelector("pre");
+    if (pre && pre.scrollHeight > COLLAPSE_PX + 40) setCollapsible(true);
+  }, []);
 
   const copy = async () => {
     const text = ref.current?.querySelector("pre")?.textContent ?? "";
@@ -86,7 +97,18 @@ function CopyBlock({ children }: { children?: ReactNode }) {
 
   return (
     <div ref={ref} className="log-codeblock relative">
-      {children}
+      <div
+        className={
+          collapsible && !expanded
+            ? "relative max-h-[9.4rem] overflow-hidden"
+            : undefined
+        }
+      >
+        {children}
+        {collapsible && !expanded && (
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-ink-2 via-ink-2/70 to-transparent" />
+        )}
+      </div>
       <button
         type="button"
         onClick={copy}
@@ -94,6 +116,15 @@ function CopyBlock({ children }: { children?: ReactNode }) {
       >
         {copied ? t("copied") : t("copy")}
       </button>
+      {collapsible && (
+        <button
+          type="button"
+          onClick={() => setExpanded((e) => !e)}
+          className="font-pixel relative z-10 -mt-1 mb-3 w-full border-2 border-t-0 border-line bg-panel py-1.5 text-[0.45rem] text-amber transition-colors hover:border-amber"
+        >
+          {expanded ? t("collapse") : t("expand")}
+        </button>
+      )}
     </div>
   );
 }
