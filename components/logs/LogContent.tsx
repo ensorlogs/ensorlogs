@@ -104,6 +104,41 @@ function Pre({ children, ...rest }: React.ComponentProps<"pre">) {
   return <pre {...rest}>{children}</pre>;
 }
 
+const BLOCK_LANGS =
+  /^\s*\[?\s*(prompt|ia|bash|sh|shell|terminal|cmd|sql|js|ts|tsx|jsx|python|py|json|yaml|yml|html|css|docker|nginx)\s*\]?:?\s*$/i;
+
+/**
+ * guionensor-friendly: a lone language keyword line ("prompt", "bash"…)
+ * opens a copyable block that runs until a blank line or a heading —
+ * so pasted text becomes a fenced block even without ``` markers.
+ */
+function normalizeBlocks(md: string): string {
+  if (!BLOCK_LANGS.test(md)) return md;
+  const lines = md.split("\n");
+  const out: string[] = [];
+  for (let i = 0; i < lines.length; i++) {
+    const m = BLOCK_LANGS.exec(lines[i]);
+    if (m && lines[i + 1]?.trim()) {
+      const lang = m[1].toLowerCase() === "ia" ? "prompt" : m[1].toLowerCase();
+      const body: string[] = [];
+      let j = i + 1;
+      while (
+        j < lines.length &&
+        lines[j].trim() !== "" &&
+        !lines[j].trimStart().startsWith("#")
+      ) {
+        body.push(lines[j]);
+        j++;
+      }
+      out.push("```" + lang, ...body, "```");
+      i = j - 1;
+    } else {
+      out.push(lines[i]);
+    }
+  }
+  return out.join("\n");
+}
+
 export default function LogContent({ content }: { content: string }) {
   return (
     <div className="log-body font-term mx-auto mt-6 max-w-3xl text-xl leading-relaxed text-fg">
@@ -134,7 +169,7 @@ export default function LogContent({ content }: { content: string }) {
           h3: ({ children }) => <h3>▸ {children}</h3>,
         }}
       >
-        {content}
+        {normalizeBlocks(content)}
       </ReactMarkdown>
     </div>
   );
