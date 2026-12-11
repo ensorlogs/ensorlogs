@@ -4,7 +4,8 @@ import { useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import type { Log } from "@/lib/types";
-import { youtubeId, youtubeThumb } from "@/lib/youtube";
+import { isShorts, youtubeId, youtubeThumbs } from "@/lib/youtube";
+import YtThumb from "./YtThumb";
 
 function LogSlide({
   log,
@@ -39,9 +40,12 @@ function LogSlide({
     <div className="relative h-full w-full snap-start">
       {ytId ? (
         /* YouTube video — thumb + play badge, tap goes to the log page */
-        // eslint-disable-next-line @next/next/no-img-element
-        <img
-          src={log.thumbnailUrl ?? youtubeThumb(ytId)}
+        <YtThumb
+          candidates={
+            log.thumbnailUrl
+              ? [log.thumbnailUrl]
+              : youtubeThumbs(ytId, isShorts(log.videoUrl))
+          }
           alt={log.title}
           className="h-full w-full bg-ink-2 object-cover"
         />

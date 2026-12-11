@@ -2,7 +2,7 @@ import Link from "next/link";
 import AdminShell from "@/components/admin/AdminShell";
 import SupabaseNotice from "@/components/admin/SupabaseNotice";
 import { isSupabaseConfigured, requireAdmin } from "@/lib/supabase/server";
-import { deleteLog } from "../actions";
+import { deleteLog, duplicateLog } from "../actions";
 import type { LogRow } from "@/lib/types";
 
 export default async function LogsAdminPage({
@@ -71,6 +71,12 @@ export default async function LogsAdminPage({
                 >
                   Editar
                 </Link>
+                <form action={duplicateLog}>
+                  <input type="hidden" name="id" value={log.id} />
+                  <button className="font-term text-lg text-phosphor hover:underline">
+                    Duplicar
+                  </button>
+                </form>
                 <form action={deleteLog}>
                   <input type="hidden" name="id" value={log.id} />
                   <button className="font-term text-lg text-alert hover:underline">

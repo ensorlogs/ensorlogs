@@ -86,12 +86,12 @@ export default function HeroSection({ logs }: { logs: Log[] }) {
     <section className="relative h-dvh w-full">
       <RoomScene onHotspot={setActive} labels={labels} />
 
-      <p className="font-term pointer-events-none absolute bottom-4 left-1/2 z-10 hidden -translate-x-1/2 whitespace-nowrap bg-ink/70 px-3 py-1 text-center text-dim backdrop-blur-sm md:block">
+      <p className="font-term pointer-events-none absolute top-20 left-1/2 z-10 hidden -translate-x-1/2 whitespace-nowrap bg-ink/70 px-3 py-1 text-center text-sm text-dim backdrop-blur-sm md:block">
         <span className="text-phosphor">▸</span> {t("hero.hint_desktop")}
       </p>
       {logs.length > 0 && <ScrollHint targetId="home-logs" />}
 
-      <p className="font-term pointer-events-none absolute bottom-4 left-1/2 z-10 -translate-x-1/2 whitespace-nowrap bg-ink/70 px-3 py-1 text-center text-dim backdrop-blur-sm md:hidden">
+      <p className="font-term pointer-events-none absolute top-20 left-1/2 z-10 -translate-x-1/2 whitespace-nowrap bg-ink/70 px-3 py-1 text-center text-sm text-dim backdrop-blur-sm md:hidden">
         <span className="text-phosphor">▸</span> {t("hero.hint_mobile")}
       </p>
 

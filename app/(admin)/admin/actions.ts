@@ -118,6 +118,24 @@ export async function saveLog(formData: FormData) {
     videoUrl = data.publicUrl;
   }
 
+  // thumbnail upload — falls back to the manual URL (or YouTube's own thumb)
+  let thumbnailUrl =
+    String(formData.get("thumbnail_url") ?? "").trim() || null;
+  const thumbFile = formData.get("thumbnail");
+  if (thumbFile instanceof File && thumbFile.size > 0) {
+    const ext = thumbFile.name.split(".").pop() ?? "webp";
+    const path = `logs/thumbs/${crypto.randomUUID()}.${ext}`;
+    const { error: upErr } = await supabase.storage
+      .from("stories-media")
+      .upload(path, thumbFile, { contentType: thumbFile.type });
+    if (!upErr) {
+      const { data } = supabase.storage
+        .from("stories-media")
+        .getPublicUrl(path);
+      thumbnailUrl = data.publicUrl;
+    }
+  }
+
   const row = {
     slug: String(formData.get("slug") ?? "").trim() || slugify(titleEs),
     type,
@@ -129,7 +147,7 @@ export async function saveLog(formData: FormData) {
     content_en: String(formData.get("content_en") ?? ""),
     category: String(formData.get("category") ?? "general").trim(),
     video_url: type === "story" ? videoUrl : null,
-    thumbnail_url: String(formData.get("thumbnail_url") ?? "").trim() || null,
+    thumbnail_url: thumbnailUrl,
     platform: String(formData.get("platform") ?? "web").trim(),
     external_link: String(formData.get("external_link") ?? "").trim() || null,
     position: Number(formData.get("position") ?? 0),
@@ -172,6 +190,44 @@ export async function saveLog(formData: FormData) {
   revalidatePath(`/logs/${row.slug}`);
   revalidatePath("/");
   redirect("/admin/logs");
+}
+
+export async function duplicateLog(formData: FormData) {
+  const supabase = await requireAdmin();
+  const id = String(formData.get("id") ?? "");
+  const { data: src } = await supabase
+    .from("logs")
+    .select("*")
+    .eq("id", id)
+    .maybeSingle();
+  if (!src) redirect("/admin/logs?error=1");
+
+  const { data: copy, error } = await supabase
+    .from("logs")
+    .insert({
+      slug: `${src.slug}-copia`,
+      type: src.type,
+      title_es: `${src.title_es} (copia)`,
+      title_en: `${src.title_en} (copy)`,
+      excerpt_es: src.excerpt_es,
+      excerpt_en: src.excerpt_en,
+      content_es: src.content_es,
+      content_en: src.content_en,
+      category: src.category,
+      video_url: src.video_url,
+      thumbnail_url: src.thumbnail_url,
+      platform: src.platform,
+      external_link: src.external_link,
+      position: src.position,
+      published: false,
+      published_at: null,
+    })
+    .select("id")
+    .single();
+
+  if (error || !copy) redirect("/admin/logs?error=1");
+  revalidatePath("/admin/logs");
+  redirect(`/admin/logs/${copy.id}`);
 }
 
 export async function deleteLog(formData: FormData) {

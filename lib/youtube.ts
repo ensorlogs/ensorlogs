@@ -8,8 +8,24 @@ export function youtubeId(url: string | null | undefined): string | null {
   return m?.[1] ?? null;
 }
 
-export function youtubeThumb(id: string): string {
-  return `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
+export function isShorts(url: string | null | undefined): boolean {
+  return Boolean(url && /\/shorts\//.test(url));
+}
+
+/**
+ * Thumbnail candidates in quality order.
+ * Shorts get a real 9:16 frame via `oar2`; regular videos use maxresdefault.
+ * hqdefault always exists — it's the final fallback.
+ */
+export function youtubeThumbs(id: string, short = false): string[] {
+  const base = `https://i.ytimg.com/vi/${id}`;
+  return short
+    ? [`${base}/oar2.jpg`, `${base}/maxresdefault.jpg`, `${base}/hqdefault.jpg`]
+    : [`${base}/maxresdefault.jpg`, `${base}/hqdefault.jpg`];
+}
+
+export function youtubeThumb(id: string, short = false): string {
+  return youtubeThumbs(id, short)[0];
 }
 
 export function youtubeEmbed(id: string): string {

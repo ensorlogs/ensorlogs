@@ -6,7 +6,7 @@ import { getAllSlugs, getLogBySlug } from "@/lib/data";
 import type { Locale } from "@/lib/types";
 import Breadcrumbs from "@/components/site/Breadcrumbs";
 import LogContent from "@/components/logs/LogContent";
-import { youtubeEmbed, youtubeId, youtubeThumb } from "@/lib/youtube";
+import { isShorts, youtubeEmbed, youtubeId, youtubeThumb, youtubeThumbs } from "@/lib/youtube";
 
 export const revalidate = 60;
 
@@ -28,7 +28,9 @@ export async function generateMetadata({
   const ytId = youtubeId(log.videoUrl);
   const image =
     log.thumbnailUrl ??
-    (ytId ? youtubeThumb(ytId) : "https://ensorlogs.com/og-cover.jpg");
+    (ytId
+      ? youtubeThumb(ytId, isShorts(log.videoUrl))
+      : "https://ensorlogs.com/og-cover.jpg");
   const esPath = `/logs/${log.slug}`;
   return {
     title: log.title,
@@ -104,7 +106,9 @@ function LogView({
               "@type": "VideoObject",
               name: log.title,
               description: log.excerpt ?? log.title,
-              thumbnailUrl: log.thumbnailUrl ?? youtubeThumb(ytId),
+              thumbnailUrl:
+                log.thumbnailUrl ??
+                youtubeThumbs(ytId, isShorts(log.videoUrl)),
               uploadDate: log.publishedAt ?? undefined,
               embedUrl: youtubeEmbed(ytId),
               url: `https://ensorlogs.com/logs/${log.slug}`,

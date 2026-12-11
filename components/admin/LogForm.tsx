@@ -137,15 +137,37 @@ export default function LogForm({ log }: { log?: LogRow }) {
               className={inputCls}
             />
           </label>
-          <div className="grid gap-4 sm:grid-cols-3">
+          <div className="grid gap-4 sm:grid-cols-2">
             <label className={labelCls}>
-              Thumbnail URL
+              Portada (sube imagen)
+              <input
+                name="thumbnail"
+                type="file"
+                accept="image/*"
+                className={`${inputCls} file:font-term file:mr-3 file:border-0 file:bg-amber file:px-3 file:py-1 file:text-ink`}
+              />
+              <span className="font-term mt-1 block text-sm text-dim">
+                Vacío → usa la miniatura de YouTube automática
+              </span>
+            </label>
+            <label className={labelCls}>
+              …o URL de portada
               <input
                 name="thumbnail_url"
                 defaultValue={log?.thumbnail_url ?? ""}
                 className={inputCls}
               />
+              {log?.thumbnail_url && (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
+                  src={log.thumbnail_url}
+                  alt=""
+                  className="mt-2 h-16 border-2 border-line object-cover"
+                />
+              )}
             </label>
+          </div>
+          <div className="grid gap-4 sm:grid-cols-2">
             <label className={labelCls}>
               Plataforma
               <input

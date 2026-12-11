@@ -374,8 +374,39 @@ body {
   animation: hint-bob 0.9s steps(2, jump-none) infinite;
 }
 
+/* chevrons drip downward in cascade — "scroll down" affordance */
+@keyframes chev-drop {
+  0% {
+    opacity: 0;
+    transform: translateY(-3px);
+  }
+  40% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+
+.hint-chev {
+  display: inline-block;
+  font-size: 0.5rem;
+  animation: chev-drop 1.1s steps(3, jump-none) infinite;
+}
+
+.hint-chev-2 {
+  animation-delay: 0.55s;
+  margin-top: -2px;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .hint-bob {
+  .hint-bob,
+  .hint-chev {
     animation: none;
+  }
+  .hint-chev {
+    opacity: 1;
+    transform: none;
   }
 }
