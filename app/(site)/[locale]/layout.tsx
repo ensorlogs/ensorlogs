@@ -10,6 +10,7 @@ import Header from "@/components/site/Header";
 import Footer from "@/components/site/Footer";
 import SiteLoader from "@/components/site/SiteLoader";
 import ChatWidget from "@/components/site/ChatWidget";
+import TrackPageview from "@/components/site/TrackPageview";
 import "../../globals.css";
 
 const pressStart = Press_Start_2P({
@@ -249,6 +250,7 @@ export default async function LocaleLayout({
           </main>
           <Footer />
           <ChatWidget />
+          <TrackPageview />
           <Analytics />
           <SpeedInsights />
         </NextIntlClientProvider>

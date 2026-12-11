@@ -6,6 +6,7 @@ const LINKS = [
   { href: "/admin/logs", label: "Logs" },
   { href: "/admin/projects", label: "Proyectos" },
   { href: "/admin/leads", label: "Leads" },
+  { href: "/admin/estadisticas", label: "Stats" },
 ];
 
 export default function AdminShell({
