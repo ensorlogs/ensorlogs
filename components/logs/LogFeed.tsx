@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import type { Log } from "@/lib/types";
+import { youtubeId, youtubeThumb } from "@/lib/youtube";
 
 function LogSlide({
   log,
@@ -17,6 +18,7 @@ function LogSlide({
   openLabel: string;
 }) {
   const videoRef = useRef<HTMLVideoElement>(null);
+  const ytId = youtubeId(log.videoUrl);
 
   useEffect(() => {
     const video = videoRef.current;
@@ -35,7 +37,15 @@ function LogSlide({
 
   return (
     <div className="relative h-full w-full snap-start">
-      {log.videoUrl ? (
+      {ytId ? (
+        /* YouTube video — thumb + play badge, tap goes to the log page */
+        // eslint-disable-next-line @next/next/no-img-element
+        <img
+          src={log.thumbnailUrl ?? youtubeThumb(ytId)}
+          alt={log.title}
+          className="h-full w-full bg-ink-2 object-cover"
+        />
+      ) : log.videoUrl ? (
         <video
           ref={videoRef}
           src={log.videoUrl}
@@ -66,6 +76,11 @@ function LogSlide({
             </p>
           )}
         </div>
+      )}
+      {ytId && (
+        <span className="font-pixel absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 border-2 border-amber bg-ink/80 px-4 py-3 text-[0.6rem] text-amber">
+          ▶ PLAY
+        </span>
       )}
       <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink/95 to-transparent p-4 pt-14">
         <h3 className="font-term text-xl leading-tight text-fg">{log.title}</h3>

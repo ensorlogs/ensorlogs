@@ -145,7 +145,10 @@
     "no_results": "Nada por aquí — prueba otra búsqueda.",
     "published": "Publicado",
     "back": "← Volver a logs",
-    "category": "Categoría"
+    "category": "Categoría",
+    "copy": "COPIAR",
+    "copied": "✓ LISTO",
+    "watch_youtube": "▶ Ver en YouTube"
   },
   "contact": {
     "kicker": "> ./contactar.sh",

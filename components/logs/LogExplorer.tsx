@@ -4,14 +4,28 @@ import { useMemo, useState } from "react";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import type { Log } from "@/lib/types";
+import { youtubeId, youtubeThumb } from "@/lib/youtube";
 
 function LogTile({ log, videoLabel }: { log: Log; videoLabel: string }) {
+  const ytId = youtubeId(log.videoUrl);
   return (
     <Link
       href={`/logs/${log.slug}`}
       className="pixel-border hover:border-amber group relative block aspect-[9/16] overflow-hidden bg-ink-2 transition-colors"
     >
-      {log.videoUrl ? (
+      {ytId ? (
+        <>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={log.thumbnailUrl ?? youtubeThumb(ytId)}
+            alt={log.title}
+            className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+          />
+          <span className="font-pixel absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 border-2 border-amber bg-ink/80 px-3 py-2 text-[0.5rem] text-amber">
+            ▶
+          </span>
+        </>
+      ) : log.videoUrl ? (
         <video
           src={log.videoUrl}
           poster={log.thumbnailUrl ?? undefined}

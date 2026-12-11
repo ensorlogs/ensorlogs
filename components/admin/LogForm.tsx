@@ -1,10 +1,31 @@
 "use client";
 
 import { useState } from "react";
-import ReactMarkdown from "react-markdown";
-import remarkGfm from "remark-gfm";
 import type { LogRow } from "@/lib/types";
 import { saveLog } from "@/app/(admin)/admin/actions";
+import LogContent from "@/components/logs/LogContent";
+
+const TEMPLATE = `## Resumen
+
+Qué hace esta guía en 1-2 líneas.
+
+## Pasos
+
+1. **Primer paso** — qué hacer.
+2. **Segundo paso** — qué hacer.
+3. **Verificar** — cómo comprobar que funcionó.
+
+## Prompt para la IA
+
+\`\`\`prompt
+Pega aquí el prompt listo para copiar…
+\`\`\`
+
+## Enlaces
+
+- [Documentación oficial](https://…)
+- [Repo en GitHub](https://github.com/…)
+`;
 
 const inputCls =
   "font-term mt-1 w-full border-2 border-line bg-ink-2 px-3 py-2 text-lg text-fg outline-none focus:border-amber";
@@ -26,17 +47,26 @@ function ContentField({
     <div>
       <div className="flex items-center justify-between">
         <span className="font-term text-lg text-dim">{label}</span>
-        <button
-          type="button"
-          onClick={() => setPreview((v) => !v)}
-          className="font-term text-base text-amber underline decoration-dotted"
-        >
-          {preview ? "Editar" : "Preview"}
-        </button>
+        <span className="flex gap-4">
+          <button
+            type="button"
+            onClick={() => setValue((v) => (v ? `${v}\n\n${TEMPLATE}` : TEMPLATE))}
+            className="font-term text-base text-phosphor underline decoration-dotted"
+          >
+            + Plantilla guía
+          </button>
+          <button
+            type="button"
+            onClick={() => setPreview((v) => !v)}
+            className="font-term text-base text-amber underline decoration-dotted"
+          >
+            {preview ? "Editar" : "Preview"}
+          </button>
+        </span>
       </div>
       {preview ? (
-        <div className="log-body font-term mt-1 min-h-40 border-2 border-line bg-ink-2 p-3 text-lg text-fg">
-          <ReactMarkdown remarkPlugins={[remarkGfm]}>{value}</ReactMarkdown>
+        <div className="mt-1 min-h-40 border-2 border-line bg-ink-2 p-3">
+          <LogContent content={value} />
         </div>
       ) : (
         <textarea
@@ -99,11 +129,11 @@ export default function LogForm({ log }: { log?: LogRow }) {
             />
           </label>
           <label className={labelCls}>
-            …o URL de video externa
+            …o URL de video externa (YouTube / Shorts)
             <input
               name="video_url"
               defaultValue={log?.video_url ?? ""}
-              placeholder="https://…"
+              placeholder="https://youtube.com/shorts/…"
               className={inputCls}
             />
           </label>

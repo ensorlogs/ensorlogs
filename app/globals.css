@@ -270,3 +270,69 @@ body {
   border: 2px solid var(--color-line);
   margin: 1em 0;
 }
+
+/* ------------------------------------------------------------------------ */
+/* Log guide blocks — copyable code/prompt fences + link affordances         */
+/* ------------------------------------------------------------------------ */
+
+/* room for the COPY button in the top-right corner */
+.log-codeblock pre {
+  padding-right: 5.5em;
+  padding-top: 1.4em;
+}
+
+/* prompt fences (```prompt / ```ia) get an amber frame + label tag */
+.log-codeblock:has(.language-prompt) pre,
+.log-codeblock:has(.language-ia) pre {
+  border-color: var(--color-amber);
+}
+
+.log-codeblock:has(.language-prompt)::after,
+.log-codeblock:has(.language-ia)::after {
+  content: "PROMPT";
+  position: absolute;
+  top: -0.7em;
+  left: 10px;
+  font-family: var(--font-pixel);
+  font-size: 0.42rem;
+  color: var(--color-ink);
+  background: var(--color-amber);
+  padding: 2px 6px;
+  letter-spacing: 0.08em;
+}
+
+/* shell fences (```bash / ```sh) get a phosphor terminal tag */
+.log-codeblock:has(.language-bash) pre,
+.log-codeblock:has(.language-sh) pre,
+.log-codeblock:has(.language-shell) pre {
+  border-color: var(--color-phosphor);
+}
+
+.log-codeblock:has(.language-bash)::after,
+.log-codeblock:has(.language-sh)::after,
+.log-codeblock:has(.language-shell)::after {
+  content: ">_ TERMINAL";
+  position: absolute;
+  top: -0.7em;
+  left: 10px;
+  font-family: var(--font-pixel);
+  font-size: 0.42rem;
+  color: var(--color-ink);
+  background: var(--color-phosphor);
+  padding: 2px 6px;
+  letter-spacing: 0.08em;
+}
+
+/* retro list markers — steps in amber, bullets in phosphor */
+.log-body ol li::marker {
+  color: var(--color-amber);
+  font-weight: bold;
+}
+
+.log-body ul li::marker {
+  color: var(--color-phosphor);
+}
+
+.log-body li > a svg {
+  color: var(--color-amber);
+}

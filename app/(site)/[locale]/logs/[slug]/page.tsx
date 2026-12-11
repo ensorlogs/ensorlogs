@@ -1,12 +1,12 @@
 import { notFound } from "next/navigation";
-import ReactMarkdown from "react-markdown";
-import remarkGfm from "remark-gfm";
 import { useTranslations } from "next-intl";
 import { setRequestLocale } from "next-intl/server";
 import type { Metadata } from "next";
 import { getAllSlugs, getLogBySlug } from "@/lib/data";
 import type { Locale } from "@/lib/types";
 import Breadcrumbs from "@/components/site/Breadcrumbs";
+import LogContent from "@/components/logs/LogContent";
+import { youtubeEmbed, youtubeId, youtubeThumb } from "@/lib/youtube";
 
 export async function generateStaticParams() {
   const slugs = await getAllSlugs();
@@ -23,7 +23,27 @@ export async function generateMetadata({
   const { locale, slug } = await params;
   const log = await getLogBySlug(locale as Locale, slug);
   if (!log) return {};
-  return { title: log.title, description: log.excerpt ?? undefined };
+  const ytId = youtubeId(log.videoUrl);
+  const image =
+    log.thumbnailUrl ??
+    (ytId ? youtubeThumb(ytId) : "https://ensorlogs.com/og-cover.jpg");
+  const esPath = `/logs/${log.slug}`;
+  return {
+    title: log.title,
+    description: log.excerpt ?? undefined,
+    alternates: {
+      canonical: locale === "en" ? `/en${esPath}` : esPath,
+      languages: { es: esPath, en: `/en${esPath}` },
+    },
+    openGraph: {
+      type: ytId ? "video.other" : "article",
+      title: log.title,
+      description: log.excerpt ?? undefined,
+      images: [{ url: image }],
+      publishedTime: log.publishedAt ?? undefined,
+    },
+    twitter: { card: "summary_large_image", title: log.title },
+  };
 }
 
 export default async function LogDetailPage({
@@ -45,6 +65,7 @@ function LogView({
   log: NonNullable<Awaited<ReturnType<typeof getLogBySlug>>>;
 }) {
   const t = useTranslations("logs");
+  const ytId = youtubeId(log.videoUrl);
 
   const date = log.publishedAt
     ? new Date(log.publishedAt).toLocaleDateString("es-ES", {
@@ -72,6 +93,24 @@ function LogView({
           }),
         }}
       />
+      {ytId && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "VideoObject",
+              name: log.title,
+              description: log.excerpt ?? log.title,
+              thumbnailUrl: log.thumbnailUrl ?? youtubeThumb(ytId),
+              uploadDate: log.publishedAt ?? undefined,
+              embedUrl: youtubeEmbed(ytId),
+              url: `https://ensorlogs.com/logs/${log.slug}`,
+              author: { "@id": "https://ensorlogs.com/#ensor" },
+            }),
+          }}
+        />
+      )}
       <Breadcrumbs
         items={[{ label: "logs", href: "/logs" }, { label: log.slug }]}
       />
@@ -97,21 +136,45 @@ function LogView({
       </header>
 
       {log.videoUrl && (
-        <div className="pixel-border mx-auto mt-6 max-w-sm bg-ink-2">
-          <video
-            src={log.videoUrl}
-            poster={log.thumbnailUrl ?? undefined}
-            controls
-            playsInline
-            preload="metadata"
-            className="aspect-[9/16] w-full object-contain"
-          />
+        <div className="mx-auto mt-6 max-w-sm">
+          <div className="pixel-border bg-ink-2">
+            {ytId ? (
+              <iframe
+                src={youtubeEmbed(ytId)}
+                title={log.title}
+                loading="lazy"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowFullScreen
+                referrerPolicy="strict-origin-when-cross-origin"
+                className="aspect-[9/16] w-full"
+              />
+            ) : (
+              <video
+                src={log.videoUrl}
+                poster={log.thumbnailUrl ?? undefined}
+                controls
+                playsInline
+                preload="metadata"
+                className="aspect-[9/16] w-full object-contain"
+              />
+            )}
+          </div>
+          {ytId && (
+            <p className="font-term mt-2 text-center text-base text-dim">
+              <a
+                href={log.videoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-amber underline decoration-dotted underline-offset-4 hover:text-amber-soft"
+              >
+                {t("watch_youtube")}
+              </a>
+            </p>
+          )}
         </div>
       )}
 
-      <div className="log-body font-term mx-auto mt-6 max-w-3xl text-xl leading-relaxed text-fg">
-        <ReactMarkdown remarkPlugins={[remarkGfm]}>{log.content}</ReactMarkdown>
-      </div>
+      <LogContent content={log.content} />
     </article>
   );
 }

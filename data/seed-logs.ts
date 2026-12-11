@@ -7,6 +7,61 @@ import type { LogRow } from "@/lib/types";
  */
 export const seedLogs: LogRow[] = [
   {
+    id: "seed-demo",
+    slug: "agente-whatsapp-n8n",
+    type: "story",
+    title_es: "Agente de WhatsApp con n8n en 5 minutos",
+    title_en: "WhatsApp agent with n8n in 5 minutes",
+    excerpt_es:
+      "Monta un agente de IA que responde WhatsApp por ti: plantilla n8n, prompt de sistema y deploy en 5 minutos.",
+    excerpt_en:
+      "Spin up an AI agent that answers WhatsApp for you: n8n template, system prompt and deploy in 5 minutes.",
+    content_es: `## Resumen
+
+Un agente que contesta tus WhatsApps con IA — sin código, todo en n8n self-hosted. El short de arriba lo muestra funcionando; abajo la guía completa.
+
+## Pasos
+
+1. **Crea el workflow** — importa la plantilla en tu instancia de n8n (docker o cloud).
+2. **Conecta la API de WhatsApp** — token de Meta for Developers en las credenciales del nodo.
+3. **Pega el system prompt** — el bloque de abajo, tal cual, en el nodo del agente.
+4. **Activa el webhook** — apunta la URL del trigger en la consola de Meta.
+5. **Verificar** — escríbete desde otro número: el agente debe responder en <10s.
+
+## Prompt para la IA
+
+\`\`\`prompt
+Eres el asistente de Ensor en WhatsApp. Respondes corto, directo
+y en español neutro. Si preguntan por servicios (web, IA, domótica)
+explicas en 2 líneas y ofreces agendar llamada. Nunca inventes
+precios: deriva a la llamada. Si no entiendes, pides aclaración
+una sola vez.
+\`\`\`
+
+## Comandos útiles
+
+\`\`\`bash
+# levantar n8n en docker
+docker run -d --name n8n -p 5678:5678 n8nio/n8n
+\`\`\`
+
+## Enlaces
+
+- [Documentación oficial de n8n](https://docs.n8n.io)
+- [Repo de n8n en GitHub](https://github.com/n8n-io/n8n)
+- [Meta for Developers — WhatsApp API](https://developers.facebook.com/docs/whatsapp)`,
+    content_en: "",
+    category: "ia",
+    video_url: "https://www.youtube.com/shorts/dfFlvfZMRAM",
+    thumbnail_url: null,
+    platform: "youtube",
+    external_link: null,
+    published: true,
+    published_at: "2026-12-11T12:00:00Z",
+    position: 0,
+    created_at: "2026-12-11T12:00:00Z",
+  },
+  {
     id: "seed-007",
     slug: "unboxing-air-quality-sensor",
     type: "story",

@@ -145,7 +145,10 @@
     "no_results": "Nothing here — try another search.",
     "published": "Published",
     "back": "← Back to logs",
-    "category": "Category"
+    "category": "Category",
+    "copy": "COPY",
+    "copied": "✓ DONE",
+    "watch_youtube": "▶ Watch on YouTube"
   },
   "contact": {
     "kicker": "> ./contact.sh",
