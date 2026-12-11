@@ -29,6 +29,7 @@ export function youtubeThumb(id: string, short = false): string {
 }
 
 export function youtubeEmbed(id: string): string {
-  // privacy-enhanced host — no tracking cookies until the user plays
-  return `https://www.youtube-nocookie.com/embed/${id}`;
+  // privacy-enhanced host — no tracking cookies until the user plays;
+  // muted autoplay + loop makes it behave like a Short/TikTok embed
+  return `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&mute=1&loop=1&playlist=${id}&rel=0&modestbranding=1&playsinline=1`;
 }

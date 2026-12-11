@@ -159,6 +159,9 @@ function LogView({
                 src={log.videoUrl}
                 poster={log.thumbnailUrl ?? undefined}
                 controls
+                autoPlay
+                muted
+                loop
                 playsInline
                 preload="metadata"
                 className="aspect-[9/16] w-full object-contain"
