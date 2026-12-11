@@ -250,6 +250,9 @@ body {
   padding: 0.9em;
   overflow-x: auto;
   margin-bottom: 1em;
+  /* wrap instead of clipping — prompts/commands must read fully */
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
 }
 .log-body pre code {
   background: none;
