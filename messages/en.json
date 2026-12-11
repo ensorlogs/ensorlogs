@@ -19,7 +19,8 @@
   },
   "hero": {
     "hint_desktop": "Explore the room: every glowing dot opens something",
-    "hint_mobile": "Tap the glowing dots in the room"
+    "hint_mobile": "Tap the glowing dots in the room",
+    "scroll_hint": "scroll for the logs"
   },
   "hotspots": {
     "about": {
@@ -148,7 +149,9 @@
     "category": "Category",
     "copy": "COPY",
     "copied": "✓ DONE",
-    "watch_youtube": "▶ Watch on YouTube"
+    "watch_youtube": "▶ Watch on YouTube",
+    "home_kicker": "> ls ~/logs --latest",
+    "home_title": "Latest logs"
   },
   "contact": {
     "kicker": "> ./contact.sh",

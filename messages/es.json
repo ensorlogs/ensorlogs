@@ -19,7 +19,8 @@
   },
   "hero": {
     "hint_desktop": "Explora la habitación: cada punto brillante abre algo",
-    "hint_mobile": "Toca los puntos brillantes de la habitación"
+    "hint_mobile": "Toca los puntos brillantes de la habitación",
+    "scroll_hint": "baja para ver los logs"
   },
   "hotspots": {
     "about": {
@@ -148,7 +149,9 @@
     "category": "Categoría",
     "copy": "COPIAR",
     "copied": "✓ LISTO",
-    "watch_youtube": "▶ Ver en YouTube"
+    "watch_youtube": "▶ Ver en YouTube",
+    "home_kicker": "> ls ~/logs --latest",
+    "home_title": "Últimos logs"
   },
   "contact": {
     "kicker": "> ./contactar.sh",

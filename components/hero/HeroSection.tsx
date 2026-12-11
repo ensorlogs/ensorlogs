@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { useTranslations, useLocale } from "next-intl";
 import RoomScene from "./RoomScene";
+import ScrollHint from "./ScrollHint";
 import { HOTSPOT_IDS, type HotspotId } from "./hotspots";
 import RetroWindow from "@/components/os/RetroWindow";
 import ContactForm from "@/components/contact/ContactForm";
@@ -88,6 +89,8 @@ export default function HeroSection({ logs }: { logs: Log[] }) {
       <p className="font-term pointer-events-none absolute bottom-4 left-1/2 z-10 hidden -translate-x-1/2 whitespace-nowrap bg-ink/70 px-3 py-1 text-center text-dim backdrop-blur-sm md:block">
         <span className="text-phosphor">▸</span> {t("hero.hint_desktop")}
       </p>
+      {logs.length > 0 && <ScrollHint targetId="home-logs" />}
+
       <p className="font-term pointer-events-none absolute bottom-4 left-1/2 z-10 -translate-x-1/2 whitespace-nowrap bg-ink/70 px-3 py-1 text-center text-dim backdrop-blur-sm md:hidden">
         <span className="text-phosphor">▸</span> {t("hero.hint_mobile")}
       </p>

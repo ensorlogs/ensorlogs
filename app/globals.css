@@ -336,3 +336,46 @@ body {
 .log-body li > a svg {
   color: var(--color-amber);
 }
+
+/* ------------------------------------------------------------------------ */
+/* Home log rail — tiles rise in as they enter the scrollport                */
+/* Decorative: unsupported browsers just show the tiles (no fallback)        */
+/* ------------------------------------------------------------------------ */
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    @keyframes log-tile-in {
+      from {
+        opacity: 0;
+        transform: translateY(28px) scale(0.94);
+      }
+    }
+
+    .log-reveal {
+      animation: log-tile-in auto ease-out backwards;
+      animation-timeline: view();
+      animation-range: entry 0% entry 55%;
+    }
+  }
+}
+
+/* stepped bob for the hero scroll hint — keeps the 8-bit snap */
+@keyframes hint-bob {
+  0%,
+  100% {
+    transform: translateX(-50%) translateY(0);
+  }
+  50% {
+    transform: translateX(-50%) translateY(-7px);
+  }
+}
+
+.hint-bob {
+  animation: hint-bob 0.9s steps(2, jump-none) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hint-bob {
+    animation: none;
+  }
+}
