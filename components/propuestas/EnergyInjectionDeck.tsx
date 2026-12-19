@@ -90,14 +90,6 @@ const TXT = {
         "Preparado para redes sociales",
         "Código entregado en repositorio privado",
       ],
-      integrations: [
-        "Google Reviews",
-        "Email Marketing",
-        "Google Maps",
-        "WhatsApp Business",
-        "LinkedIn",
-        "Redes sociales",
-      ],
     },
     invest: {
       h2: "Inversión por fases & esquema de pago",
@@ -321,14 +313,6 @@ const TXT = {
         "Ongoing maintenance",
         "Social-media ready",
         "Code delivered in a private repository",
-      ],
-      integrations: [
-        "Google Reviews",
-        "Email Marketing",
-        "Google Maps",
-        "WhatsApp Business",
-        "LinkedIn",
-        "Social media",
       ],
     },
     invest: {
@@ -563,6 +547,116 @@ function Shot({
 const BLUE = "#1e5aa8";
 const BLUE_D = "#16467f";
 const YEL = "#ffd60a";
+
+/* ---------- iconos de integraciones ---------- */
+const ic = {
+  width: 14,
+  height: 14,
+  viewBox: "0 0 24 24",
+  fill: "none",
+  stroke: "currentColor",
+  strokeWidth: 2,
+  strokeLinecap: "round" as const,
+  strokeLinejoin: "round" as const,
+};
+
+const INTEGRATIONS = [
+  {
+    k: "node",
+    es: "Node.js",
+    en: "Node.js",
+    color: "#5FA04E",
+    icon: (
+      <svg {...ic}>
+        <path d="M12 2 3.5 7v10L12 22l8.5-5V7z" />
+        <path d="M12 12 3.5 7m8.5 5L20.5 7m-8.5 5v10" opacity="0.55" />
+      </svg>
+    ),
+  },
+  {
+    k: "email",
+    es: "Email Marketing",
+    en: "Email Marketing",
+    color: BLUE,
+    icon: (
+      <svg {...ic}>
+        <rect x="3" y="5" width="18" height="14" rx="2.5" />
+        <path d="m3.5 7.5 8.5 6 8.5-6" />
+      </svg>
+    ),
+  },
+  {
+    k: "maps",
+    es: "Google Maps",
+    en: "Google Maps",
+    color: "#EA4335",
+    icon: (
+      <svg {...ic}>
+        <path d="M12 21s-6.5-5.2-6.5-10.5a6.5 6.5 0 1 1 13 0C18.5 15.8 12 21 12 21z" />
+        <circle cx="12" cy="10.5" r="2.3" />
+      </svg>
+    ),
+  },
+  {
+    k: "linkedin",
+    es: "LinkedIn",
+    en: "LinkedIn",
+    color: "#0A66C2",
+    icon: (
+      <svg width="14" height="14" viewBox="0 0 24 24">
+        <rect width="24" height="24" rx="4" fill="#0A66C2" />
+        <text
+          x="12"
+          y="17.5"
+          textAnchor="middle"
+          fontSize="11.5"
+          fontWeight="800"
+          fill="#fff"
+          fontFamily="inherit"
+        >
+          in
+        </text>
+      </svg>
+    ),
+  },
+  {
+    k: "whatsapp",
+    es: "WhatsApp Business",
+    en: "WhatsApp Business",
+    color: "#25D366",
+    icon: (
+      <svg {...ic}>
+        <path d="M12 3.5a8.5 8.5 0 0 0-7.3 12.8L3.5 20.5l4.3-1.1A8.5 8.5 0 1 0 12 3.5z" />
+        <path d="M9.2 8.8c.4 1.9 2.3 3.8 4.2 4.2l1-1.4 1.9.9c-.2.9-.9 1.6-1.8 1.6-2.8 0-6.3-3.5-6.3-6.3 0-.9.7-1.6 1.6-1.8l.9 1.8z" />
+      </svg>
+    ),
+  },
+  {
+    k: "reviews",
+    es: "Google Reviews",
+    en: "Google Reviews",
+    color: "#F4B400",
+    icon: (
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="#F4B400">
+        <path d="M12 2.6l2.8 5.9 6.4.8-4.7 4.4 1.2 6.3L12 17l-5.7 3.1 1.2-6.3-4.7-4.4 6.4-.8z" />
+      </svg>
+    ),
+  },
+  {
+    k: "social",
+    es: "Redes sociales",
+    en: "Social media",
+    color: BLUE,
+    icon: (
+      <svg {...ic}>
+        <circle cx="6" cy="12" r="2.6" />
+        <circle cx="18" cy="5.5" r="2.6" />
+        <circle cx="18" cy="18.5" r="2.6" />
+        <path d="m8.3 10.9 7.4-4M8.3 13.1l7.4 4" />
+      </svg>
+    ),
+  },
+];
 
 const NAVL: React.CSSProperties = {
   fontSize: 9,
@@ -1171,6 +1265,21 @@ function WireframeSlide({ active, t }: { active: boolean; t: Txt }) {
       </div>
 
       <div className="eis-wire-side">
+        <div className="eis-mod-list">
+          {t.modules.map((m, i) => (
+            <button
+              key={m.name}
+              type="button"
+              className={`eis-mod${i === activeMod ? " is-active" : ""}`}
+              onClick={() => setActiveMod(i)}
+              aria-pressed={i === activeMod}
+            >
+              <span className="eis-mod-idx">{String(i + 1).padStart(2, "0")}</span>
+              <span className="eis-mod-name">{m.name}</span>
+              <span className="eis-mod-arrow">→</span>
+            </button>
+          ))}
+        </div>
         <div className="eis-wire-detail">
           <span className="eis-tag">{mod.name}</span>
           <h3>{t.wire.includesTitle}</h3>
@@ -1192,27 +1301,15 @@ function WireframeSlide({ active, t }: { active: boolean; t: Txt }) {
           </div>
           <span className="eis-incl-label">{t.wire.integLabel}</span>
           <div className="eis-incl-chips">
-            {t.wire.integrations.map((c) => (
-              <span key={c} className="eis-incl-chip eis-incl-chip--integ">
-                {c}
+            {INTEGRATIONS.map((g) => (
+              <span key={g.k} className="eis-incl-chip eis-incl-chip--integ">
+                <span className="eis-integ-icon" style={{ color: g.color }}>
+                  {g.icon}
+                </span>
+                {t === TXT.en ? g.en : g.es}
               </span>
             ))}
           </div>
-        </div>
-        <div className="eis-mod-list">
-          {t.modules.map((m, i) => (
-            <button
-              key={m.name}
-              type="button"
-              className={`eis-mod${i === activeMod ? " is-active" : ""}`}
-              onClick={() => setActiveMod(i)}
-              aria-pressed={i === activeMod}
-            >
-              <span className="eis-mod-idx">{String(i + 1).padStart(2, "0")}</span>
-              <span className="eis-mod-name">{m.name}</span>
-              <span className="eis-mod-arrow">→</span>
-            </button>
-          ))}
         </div>
       </div>
     </div>
