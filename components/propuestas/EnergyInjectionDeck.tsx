@@ -15,6 +15,7 @@ const TXT = {
       "Diagnóstico",
       "Presencia digital",
       "Propuesta de valor",
+      "Propuesta de diseño",
       "Inversión",
       "Cierre",
     ],
@@ -90,6 +91,11 @@ const TXT = {
         "Preparado para redes sociales",
         "Código entregado en repositorio privado",
       ],
+    },
+    design: {
+      h2: "Propuesta de diseño — cómo se vería",
+      sub: "Wireframe completo de la página principal en tres dispositivos. Cada sección responde a un problema real detectado en la auditoría: conversión, confianza y SEO.",
+      cap: "Vista previa del diseño propuesto — contenido real de EIS, estructura nueva",
     },
     invest: {
       h2: "Inversión por fases & esquema de pago",
@@ -239,6 +245,7 @@ const TXT = {
       "Diagnosis",
       "Digital presence",
       "Value proposition",
+      "Design proposal",
       "Investment",
       "Next steps",
     ],
@@ -314,6 +321,11 @@ const TXT = {
         "Social-media ready",
         "Code delivered in a private repository",
       ],
+    },
+    design: {
+      h2: "Design proposal — how it would look",
+      sub: "Full wireframe of the homepage across three devices. Every section answers a real problem found in the audit: conversion, trust and SEO.",
+      cap: "Preview of the proposed design — real EIS content, new structure",
     },
     invest: {
       h2: "Phased investment & payment schedule",
@@ -1553,10 +1565,27 @@ export default function EnergyInjectionDeck() {
           <WireframeSlide active={index === 3} t={t} />
         </SlideShell>
 
-        {/* 05 — Inversión */}
+        {/* 05 — Propuesta de diseño: dispositivos */}
         <SlideShell
           index={4}
           active={index === 4}
+          t={t}
+        >
+          <h2 className="eis-h2">{t.design.h2}</h2>
+          <p className="eis-h2-sub" style={{ marginBottom: 14 }}>
+            {t.design.sub}
+          </p>
+          <figure className="eis-devices">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/propuestas/eis/devices.png" alt={t.design.cap} />
+            <figcaption>{t.design.cap}</figcaption>
+          </figure>
+        </SlideShell>
+
+        {/* 06 — Inversión */}
+        <SlideShell
+          index={5}
+          active={index === 5}
           t={t}
         >
           <h2 className="eis-h2">{t.invest.h2}</h2>
@@ -1614,10 +1643,10 @@ export default function EnergyInjectionDeck() {
           </div>
         </SlideShell>
 
-        {/* 06 — Cierre */}
+        {/* 07 — Cierre */}
         <SlideShell
-          index={5}
-          active={index === 5}
+          index={6}
+          active={index === 6}
           t={t}
         >
           <div className="eis-why">
