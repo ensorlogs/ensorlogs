@@ -1171,20 +1171,15 @@ function WireframeSlide({ active, t }: { active: boolean; t: Txt }) {
       </div>
 
       <div className="eis-wire-side">
-        <div className="eis-mod-list">
-          {t.modules.map((m, i) => (
-            <button
-              key={m.name}
-              type="button"
-              className={`eis-mod${i === activeMod ? " is-active" : ""}`}
-              onClick={() => setActiveMod(i)}
-              aria-pressed={i === activeMod}
-            >
-              <span className="eis-mod-idx">{String(i + 1).padStart(2, "0")}</span>
-              <span className="eis-mod-name">{m.name}</span>
-              <span className="eis-mod-arrow">→</span>
-            </button>
-          ))}
+        <div className="eis-wire-detail">
+          <span className="eis-tag">{mod.name}</span>
+          <h3>{t.wire.includesTitle}</h3>
+          <p>{mod.benefit}</p>
+          <ul className="eis-list" style={{ marginTop: 4 }}>
+            {mod.includes.map((inc) => (
+              <li key={inc} style={{ fontSize: 13 }}>{inc}</li>
+            ))}
+          </ul>
         </div>
         <div className="eis-incl">
           <span className="eis-incl-label">{t.wire.alsoLabel}</span>
@@ -1204,15 +1199,20 @@ function WireframeSlide({ active, t }: { active: boolean; t: Txt }) {
             ))}
           </div>
         </div>
-        <div className="eis-wire-detail">
-          <span className="eis-tag">{mod.name}</span>
-          <h3>{t.wire.includesTitle}</h3>
-          <p>{mod.benefit}</p>
-          <ul className="eis-list" style={{ marginTop: 4 }}>
-            {mod.includes.map((inc) => (
-              <li key={inc} style={{ fontSize: 13 }}>{inc}</li>
-            ))}
-          </ul>
+        <div className="eis-mod-list">
+          {t.modules.map((m, i) => (
+            <button
+              key={m.name}
+              type="button"
+              className={`eis-mod${i === activeMod ? " is-active" : ""}`}
+              onClick={() => setActiveMod(i)}
+              aria-pressed={i === activeMod}
+            >
+              <span className="eis-mod-idx">{String(i + 1).padStart(2, "0")}</span>
+              <span className="eis-mod-name">{m.name}</span>
+              <span className="eis-mod-arrow">→</span>
+            </button>
+          ))}
         </div>
       </div>
     </div>
@@ -1642,7 +1642,7 @@ export default function EnergyInjectionDeck() {
           disabled={index === 0}
           aria-label={t.nav.prevAria}
         >
-          ‹
+          <span className="eis-side-arrow-txt">{t.nav.prev}</span>
         </button>
         <button
           type="button"
@@ -1651,7 +1651,7 @@ export default function EnergyInjectionDeck() {
           disabled={index === total - 1}
           aria-label={t.nav.nextAria}
         >
-          ›
+          <span className="eis-side-arrow-txt">{t.nav.next}</span>
         </button>
 
         {bubble && !bubbleOff && index < total - 1 && (
