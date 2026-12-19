@@ -16,6 +16,10 @@ export default async function proxy(request: NextRequest) {
     return;
   }
 
+  if (pathname.startsWith("/propuestas")) {
+    return;
+  }
+
   return intlMiddleware(request);
 }
 
