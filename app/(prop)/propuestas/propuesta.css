@@ -463,19 +463,20 @@ body {
   font-weight: 700;
   letter-spacing: 0.03em;
   color: var(--eis-fg);
-  background: rgba(255, 255, 255, 0.95);
-  border: 1px solid var(--eis-line);
+  background: rgba(255, 255, 255, 0.5);
+  border: 1px solid rgba(63, 71, 86, 0.25);
   border-radius: 999px;
   cursor: pointer;
-  box-shadow: 0 4px 14px rgba(18, 35, 63, 0.12);
-  transition: color 0.15s, border-color 0.15s, background 0.15s, box-shadow 0.15s;
+  box-shadow: none;
+  backdrop-filter: blur(2px);
+  transition: color 0.15s, border-color 0.15s, background 0.15s, box-shadow 0.15s, opacity 0.15s;
   white-space: nowrap;
 }
 .eis-side-arrow-txt { display: inline-flex; align-items: center; gap: 6px; }
 .eis-side-arrow:hover:not(:disabled) {
   color: var(--eis-blue);
   border-color: var(--eis-blue);
-  background: #fff;
+  background: rgba(255, 255, 255, 0.95);
   box-shadow: 0 6px 18px rgba(18, 35, 63, 0.18);
 }
 .eis-side-arrow:disabled {
