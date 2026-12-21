@@ -388,7 +388,7 @@ export function EISAgreement() {
       <div className="eis-ag-actions no-print">
         <button
           type="button"
-          className="eis-btn eis-btn--primary"
+          className="eis-ag-submit"
           onClick={submit}
           disabled={!valid || status === "sending"}
         >
@@ -396,6 +396,10 @@ export function EISAgreement() {
             ? "Enviando…"
             : "✓ Firmar y enviar acuerdo"}
         </button>
+        <p className="eis-ag-hint">
+          Completa nombre, correo, teléfono, firma y marca la casilla de
+          aceptación para habilitar el envío.
+        </p>
         <Link className="eis-btn" href="/propuestas/energy-injection-systems">
           ← Volver a la propuesta
         </Link>
