@@ -129,3 +129,60 @@ export async function sendAccessEmail(
     throw new Error(`Brevo SMTP error: ${res.status} ${await res.text()}`);
   }
 }
+
+/** Signed work-agreement notification for client proposals (best-effort). */
+export async function sendAgreementSignedEmail(payload: {
+  clientName: string;
+  clientEmail: string;
+  clientPhone: string;
+  signaturePngBase64?: string;
+  proposal: string;
+}) {
+  const to =
+    process.env.AGREEMENT_NOTIFY_EMAIL ??
+    process.env.CONTACT_TO_EMAIL ??
+    "ensorlogs@gmail.com";
+  const sender = process.env.BREVO_SENDER_EMAIL;
+  if (!sender) throw new Error("BREVO_SENDER_EMAIL unset");
+
+  const sigBlock = payload.signaturePngBase64
+    ? `<p style="margin:18px 0 4px;font-size:13px;color:#555">Firma del cliente:</p>
+       <img src="data:image/png;base64,${payload.signaturePngBase64}" alt="Firma" style="border:1px solid #ccc;padding:6px;background:#fff;max-width:280px"/>`
+    : "";
+
+  const html = `<!doctype html><html><body style="font-family:Arial,sans-serif;color:#1f2733;max-width:640px;margin:0 auto;padding:24px">
+    <h2 style="color:#16467f">Acuerdo firmado — ${payload.proposal}</h2>
+    <p><b>Cliente:</b> ${payload.clientName}<br/>
+    <b>Email:</b> ${payload.clientEmail}<br/>
+    <b>Teléfono:</b> ${payload.clientPhone}</p>
+    ${sigBlock}
+    <p style="margin-top:24px;font-size:12px;color:#777">Copia automática del acuerdo de trabajo firmado electrónicamente. Revisa el documento completo en el panel de propuestas.</p>
+    <p style="font-size:12px;color:#777">ensorlogs.com · ensor@gruposnap.com</p>
+  </body></html>`;
+
+  const res = await brevoFetch("/smtp/email", {
+    method: "POST",
+    body: JSON.stringify({
+      sender: { email: sender, name: "EnsorLogs — Propuestas" },
+      replyTo: { email: payload.clientEmail, name: payload.clientName },
+      to: [{ email: to }],
+      subject: `[Acuerdo firmado] ${payload.proposal} — ${payload.clientName}`,
+      htmlContent: html,
+      textContent: `Acuerdo firmado — ${payload.proposal}\nCliente: ${payload.clientName}\nEmail: ${payload.clientEmail}\nTeléfono: ${payload.clientPhone}`,
+      ...(payload.signaturePngBase64
+        ? {
+            attachment: [
+              {
+                name: `firma-${payload.clientName.toLowerCase().replace(/\s+/g, "-")}.png`,
+                content: payload.signaturePngBase64,
+              },
+            ],
+          }
+        : {}),
+    }),
+  });
+
+  if (!res.ok) {
+    throw new Error(`Brevo SMTP error: ${res.status} ${await res.text()}`);
+  }
+}

@@ -130,6 +130,7 @@ const TXT = {
         { b: "Publicaciones del blog:", t: "las primeras 3 publicaciones optimizadas para Google vienen incluidas con el desarrollo; las siguientes se acuerdan dentro del mantenimiento adicional o se publican desde el panel." },
         { b: "Costos adicionales (acordados antes):", t: "nuevas secciones o ampliaciones mayores se cotizan por separado cuando usted lo solicite." },
         { b: "Material del cliente:", t: "al concretar el acuerdo puede enviarnos toda la información y fotos adicionales de los equipos y requerimientos para dejar el sitio completo desde el inicio." },
+        { b: "Pago por Zelle:", t: "transferencia a ensorsanchezs@gmail.com — cuenta Bank of America." },
         { b: "Facturación internacional:", t: "emisión de factura desde Punta Cana, República Dominicana." },
       ],
     },
@@ -355,6 +356,7 @@ const TXT = {
         { b: "Blog posts:", t: "the first 3 Google-optimized posts are included with the development; additional posts are agreed within additional maintenance or published from the panel." },
         { b: "Additional costs (agreed beforehand):", t: "new sections or major expansions are quoted separately whenever you request them." },
         { b: "Client materials:", t: "when the agreement is signed you can send us all information and additional photos of the equipment and requirements so the site is complete from day one." },
+        { b: "Zelle payment:", t: "transfer to ensorsanchezs@gmail.com — Bank of America account." },
         { b: "International invoicing:", t: "invoice issued from Punta Cana, Dominican Republic." },
       ],
     },
@@ -1720,6 +1722,14 @@ export default function EnergyInjectionDeck() {
                   rel="noopener noreferrer"
                 >
                   energyinjectionsystems.com ↗
+                </a>
+                <a
+                  className="eis-close-link"
+                  href="/propuestas/energy-injection-systems/acuerdo"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {t === TXT.en ? "Work agreement ↗" : "Acuerdo de trabajo ↗"}
                 </a>
               </div>
             </div>
