@@ -242,6 +242,20 @@ export function EISAgreement() {
           acceptedAt: new Date().toISOString(),
         }),
       });
+      const data = await res.json().catch(() => ({}));
+      if (res.ok && data.pdf) {
+        // auto-download the signed PDF
+        const bytes = Uint8Array.from(atob(data.pdf), (c) => c.charCodeAt(0));
+        const blob = new Blob([bytes], { type: "application/pdf" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "Acuerdo-Firmado-Energy-Injection-Systems.pdf";
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+      }
       setStatus(res.ok ? "sent" : "error");
     } catch {
       setStatus("error");
@@ -365,21 +379,13 @@ export function EISAgreement() {
         >
           {status === "sending" ? "Enviando…" : "Firmar y enviar copia"}
         </button>
-        <button
-          type="button"
-          className="eis-btn"
-          onClick={() => window.print()}
-          disabled={!hasSig}
-        >
-          Descargar PDF firmado
-        </button>
         <Link className="eis-btn" href="/propuestas/energy-injection-systems">
           ← Volver a la propuesta
         </Link>
       </div>
       {status === "sent" && (
         <p className="eis-ag-status eis-ag-status--ok no-print">
-          ✓ Acuerdo firmado y copia enviada. Gracias — nos pondremos en contacto para el siguiente paso.
+          ✓ Acuerdo firmado — tu copia en PDF se está descargando y ya enviamos una copia a EnsorLogs. Gracias.
         </p>
       )}
       {status === "error" && (

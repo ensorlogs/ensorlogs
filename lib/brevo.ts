@@ -135,7 +135,7 @@ export async function sendAgreementSignedEmail(payload: {
   clientName: string;
   clientEmail: string;
   clientPhone: string;
-  signaturePngBase64?: string;
+  signedPdfBase64?: string;
   proposal: string;
 }) {
   const to =
@@ -145,9 +145,8 @@ export async function sendAgreementSignedEmail(payload: {
   const sender = process.env.BREVO_SENDER_EMAIL;
   if (!sender) throw new Error("BREVO_SENDER_EMAIL unset");
 
-  const sigBlock = payload.signaturePngBase64
-    ? `<p style="margin:18px 0 4px;font-size:13px;color:#555">Firma del cliente:</p>
-       <img src="data:image/png;base64,${payload.signaturePngBase64}" alt="Firma" style="border:1px solid #ccc;padding:6px;background:#fff;max-width:280px"/>`
+  const sigBlock = payload.signedPdfBase64
+    ? `<p style="margin:18px 0 4px;font-size:13px;color:#555">El acuerdo firmado en PDF va adjunto a este correo.</p>`
     : "";
 
   const html = `<!doctype html><html><body style="font-family:Arial,sans-serif;color:#1f2733;max-width:640px;margin:0 auto;padding:24px">
@@ -169,12 +168,12 @@ export async function sendAgreementSignedEmail(payload: {
       subject: `[Acuerdo firmado] ${payload.proposal} — ${payload.clientName}`,
       htmlContent: html,
       textContent: `Acuerdo firmado — ${payload.proposal}\nCliente: ${payload.clientName}\nEmail: ${payload.clientEmail}\nTeléfono: ${payload.clientPhone}`,
-      ...(payload.signaturePngBase64
+      ...(payload.signedPdfBase64
         ? {
             attachment: [
               {
-                name: `firma-${payload.clientName.toLowerCase().replace(/\s+/g, "-")}.png`,
-                content: payload.signaturePngBase64,
+                name: "acuerdo-firmado.pdf",
+                content: payload.signedPdfBase64,
               },
             ],
           }

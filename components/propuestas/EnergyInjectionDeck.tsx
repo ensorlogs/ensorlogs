@@ -1689,6 +1689,21 @@ export default function EnergyInjectionDeck() {
                 >
                   {t.close.schedule}
                 </a>
+                <a
+                  className="eis-btn"
+                  style={{
+                    fontSize: 14,
+                    padding: "12px 22px",
+                    textDecoration: "none",
+                  }}
+                  href="/propuestas/energy-injection-systems/acuerdo"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {t === TXT.en
+                    ? "Review & sign work agreement"
+                    : "Revisar y firmar acuerdo"}
+                </a>
               </div>
               <div style={{ display: "flex", gap: 22 }}>
                 <a
@@ -1722,14 +1737,6 @@ export default function EnergyInjectionDeck() {
                   rel="noopener noreferrer"
                 >
                   energyinjectionsystems.com ↗
-                </a>
-                <a
-                  className="eis-close-link"
-                  href="/propuestas/energy-injection-systems/acuerdo"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  {t === TXT.en ? "Work agreement ↗" : "Acuerdo de trabajo ↗"}
                 </a>
               </div>
             </div>
