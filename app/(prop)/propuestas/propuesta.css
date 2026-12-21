@@ -1185,27 +1185,6 @@ body {
   font-weight: 600;
   color: var(--eis-dim);
 }
-.eis-price-row {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  vertical-align: middle;
-  margin-right: 10px;
-}
-.eis-price-was {
-  font-size: 0.4em;
-  font-weight: 600;
-  color: var(--eis-steel);
-  text-decoration: line-through;
-}
-.eis-disc {
-  font-size: 0.3em;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  background: var(--eis-yellow);
-  color: #131006;
-  padding: 4px 9px;
-}
 .eis-phase--main { border-color: #e8c200; box-shadow: 0 0 0 1px #e8c200; }
 .eis-phase--mini {
   padding: 16px 18px;

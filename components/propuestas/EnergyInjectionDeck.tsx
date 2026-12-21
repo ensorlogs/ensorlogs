@@ -95,17 +95,19 @@ const TXT = {
       h2: "Inversión por fases & esquema de pago",
       p1tag: "Fase 1 · plataforma completa",
       p1title: "Nueva plataforma comercial",
-      p1price: "$1,950",
+      p1price: "$2,200",
       p1note: "Todo lo necesario para verse profesional, captar clientes y gestionarlo usted mismo:",
       p1list: [
         "Sitio rápido (<2s) y 100% adaptable a móviles",
         "Portada con marca y propuesta de valor",
+        "Textos y copywriting comercial incluidos",
+        "Vectorización de su logo incluida",
+        "Diseño basado en sus referencias, con todas las secciones solicitadas",
         "Catálogo de equipos con fotos y especificaciones",
         "Cotizador interactivo con captura de datos",
         "Panel de control propio (catálogo, páginas, blog)",
-        "Gestión de cotizaciones con estados",
         "Páginas de servicio + Nosotros con fotos + mapa",
-        "Blog técnico con primeras publicaciones incluidas",
+        "Blog técnico con las primeras 3 publicaciones incluidas",
         "Email marketing y captación de correos",
         "Google Reviews e invitación a clientes",
         "Asistente de preguntas frecuentes 24/7",
@@ -115,16 +117,17 @@ const TXT = {
       p2title: "CRM & Seguimiento de Clientes",
       p2price: "$800",
       p2list: [
+        "Gestión de cotizaciones con estados y pipeline comercial",
         "Seguimiento del cliente y su pedido",
-        "Historial comercial en el mismo panel",
+        "Historial comercial completo en el mismo panel",
         "Mejoras avanzadas del asistente",
       ],
       p2note: "Se implementa sobre el mismo panel después de la Fase 1.",
       notes: [
-        { b: "Forma de pago por fase:", t: "60% al inicio para comenzar el desarrollo · 40% contra entrega antes de la publicación final." },
+        { b: "Forma de pago por fase:", t: "70% al inicio para comenzar el desarrollo · 30% contra entrega antes de la publicación final." },
         { b: "Alojamiento incluido:", t: "el primer año de hosting profesional está incluido; a partir del segundo año, $20 USD/mes." },
-        { b: "Mantenimiento del primer año incluido:", t: "rendimiento, seguridad y SEO continuo." },
-        { b: "Publicaciones del blog:", t: "las primeras publicaciones optimizadas para Google vienen incluidas con el desarrollo; después puede crearlas usted mismo desde el panel o solicitarnos el servicio como trabajo adicional acordado." },
+        { b: "Mantenimiento del primer año incluido:", t: "seguridad y rendimiento continuo." },
+        { b: "Publicaciones del blog:", t: "las primeras 3 publicaciones optimizadas para Google vienen incluidas con el desarrollo; las siguientes se acuerdan dentro del mantenimiento adicional o se publican desde el panel." },
         { b: "Costos adicionales (acordados antes):", t: "nuevas secciones o ampliaciones mayores se cotizan por separado cuando usted lo solicite." },
         { b: "Material del cliente:", t: "al concretar el acuerdo puede enviarnos toda la información y fotos adicionales de los equipos y requerimientos para dejar el sitio completo desde el inicio." },
         { b: "Facturación internacional:", t: "emisión de factura desde Punta Cana, República Dominicana." },
@@ -179,7 +182,7 @@ const TXT = {
       { name: "Catálogo y Cotizador", benefit: "Cada equipo con foto y especificaciones, y una cotización interactiva que captura nombre, empresa, email, teléfono y requerimiento — cada lead llega ordenado al panel y a su correo, listo para responder.", includes: ["Ficha por equipo con foto y especificaciones", "Botón Cotizar en cada producto", "Formulario que captura nombre, empresa, email, teléfono y requerimiento", "Cada lead llega ordenado al panel y al correo"] },
       { name: "Páginas de servicio", benefit: "Una página dedicada por equipo o servicio con especificaciones y llamado a cotizar. Cada servicio rankea en Google por separado y responde mejor a compradores específicos.", includes: ["Una página dedicada por equipo o servicio", "Especificaciones, casos de uso y llamado a cotizar", "Cada servicio rankea en Google por separado", "Responde mejor a compradores específicos"] },
       { name: "Nosotros + Mapa", benefit: "Sección con historia, equipo y fotos reales de oficina e instalaciones, más mapa de Google con la ubicación exacta. Genera confianza B2B y refuerza el SEO local.", includes: ["Historia, equipo y fotos reales de oficina e instalaciones", "Mapa de Google con la ubicación exacta", "Datos de contacto y horario visibles", "Confianza B2B y SEO local"] },
-      { name: "Panel de Control", benefit: "Centro de mando propio: usted edita catálogo, precios, páginas y blog, y gestiona cada cotización recibida con su estado (nuevo, contactado, ganado). Todo sin depender de terceros.", includes: ["Editar catálogo, precios, páginas y blog usted mismo", "Gestión de cotizaciones con estados: nuevo, contactado, ganado", "Publicar cambios al instante, sin depender de terceros", "Todo el contenido respaldado y bajo su control"] },
+      { name: "Panel de Control", benefit: "Centro de mando propio: usted edita catálogo, precios, páginas y blog, y tiene todas las cotizaciones recibidas centralizadas con los datos del cliente. Todo sin depender de terceros.", includes: ["Editar catálogo, precios, páginas y blog usted mismo", "Cotizaciones recibidas centralizadas con datos del cliente", "Publicar cambios al instante, sin depender de terceros", "Todo el contenido respaldado y bajo su control"] },
       { name: "Blog y SEO", benefit: "Artículos técnicos que posicionan en Google y en buscadores con IA. Estructura correcta y datos para buscadores: contenido que trabaja solo y atrae compradores calificados.", includes: ["Artículos técnicos con estructura correcta", "Datos para buscadores y posicionamiento en Google", "Visibilidad en buscadores con IA", "Contenido que atrae compradores calificados"] },
       { name: "Captación y confianza", benefit: "Captura de correos para email marketing, integración con Google Reviews para multiplicar reseñas, y cumplimiento de cookies, privacidad y términos — todo lo que un comprador corporativo espera ver.", includes: ["Captura de correos y campañas de email enviadas desde el mismo panel", "Google Reviews con invitación automática a clientes", "Cookies, privacidad y términos visibles y en regla", "Sin pagar servicios externos adicionales de email marketing", "Preparado para conectar redes sociales"] },
       { name: "Rendimiento y Seguridad", benefit: "Velocidad de carga menor a 2 segundos en cualquier dispositivo, certificado de seguridad, copias de respaldo automáticas y monitoreo continuo — rendimiento, seguridad y SEO incluidos durante el primer año.", includes: ["Carga en menos de 2 segundos en celular, tablet y escritorio", "Certificado de seguridad y cifrado de datos", "Respaldos automáticos del sitio y el contenido", "Monitoreo de disponibilidad 24/7", "Rendimiento, seguridad y SEO incluidos el primer año"] },
@@ -208,9 +211,7 @@ const TXT = {
       panelTag: "Panel de control — energyinjectionsystems.com",
       stats: ["Cotizaciones nuevas", "Visitas del mes", "Tasa de respuesta"],
       quotesRecv: "Cotizaciones recibidas",
-      stNew: "Nuevo",
-      stContacted: "Contactado",
-      stWon: "Ganado",
+
       blogTag: "Blog técnico",
       published: "Publicado · posicionado en Google",
       related: "Artículos relacionados",
@@ -319,17 +320,19 @@ const TXT = {
       h2: "Phased investment & payment schedule",
       p1tag: "Phase 1 · full platform",
       p1title: "New commercial platform",
-      p1price: "$1,950",
+      p1price: "$2,200",
       p1note: "Everything needed to look professional, win clients and manage it yourself:",
       p1list: [
         "Fast site (<2s) and 100% mobile-adaptive",
         "Homepage with brand and value proposition",
+        "Copywriting and commercial texts included",
+        "Logo vectorization included",
+        "Design based on your references, with every requested section",
         "Equipment catalog with photos and specs",
         "Interactive quoter with data capture",
         "Own control panel (catalog, pages, blog)",
-        "Quote management with statuses",
         "Service pages + About with photos + map",
-        "Technical blog with first posts included",
+        "Technical blog with the first 3 posts included",
         "Email marketing and email capture",
         "Google Reviews and client invitations",
         "24/7 FAQ assistant",
@@ -339,16 +342,17 @@ const TXT = {
       p2title: "CRM & Customer Follow-up",
       p2price: "$800",
       p2list: [
+        "Quote management with statuses and sales pipeline",
         "Customer and order follow-up",
-        "Commercial history in the same panel",
+        "Full commercial history in the same panel",
         "Advanced assistant improvements",
       ],
       p2note: "Implemented on the same panel after Phase 1.",
       notes: [
-        { b: "Payment per phase:", t: "60% upfront to start development · 40% on delivery before final publication." },
+        { b: "Payment per phase:", t: "70% upfront to start development · 30% on delivery before final publication." },
         { b: "Hosting included:", t: "the first year of professional hosting is included; from year two, $20 USD/month." },
-        { b: "First-year maintenance included:", t: "performance, security and ongoing SEO." },
-        { b: "Blog posts:", t: "the first Google-optimized posts are included with the development; afterwards you can create them yourself from the panel or request the service as agreed additional work." },
+        { b: "First-year maintenance included:", t: "continuous security and performance." },
+        { b: "Blog posts:", t: "the first 3 Google-optimized posts are included with the development; additional posts are agreed within additional maintenance or published from the panel." },
         { b: "Additional costs (agreed beforehand):", t: "new sections or major expansions are quoted separately whenever you request them." },
         { b: "Client materials:", t: "when the agreement is signed you can send us all information and additional photos of the equipment and requirements so the site is complete from day one." },
         { b: "International invoicing:", t: "invoice issued from Punta Cana, Dominican Republic." },
@@ -403,7 +407,7 @@ const TXT = {
       { name: "Catalog & Quoter", benefit: "Every unit with photo and specifications, plus an interactive quote form capturing name, company, email, phone and requirements — every lead arrives organized in the panel and your inbox, ready to answer.", includes: ["Spec sheet per unit with photo and specifications", "Quote button on every product", "Form capturing name, company, email, phone and requirements", "Every lead arrives organized in the panel and inbox"] },
       { name: "Service pages", benefit: "A dedicated page per unit or service with specifications and a quote call-to-action. Each service ranks on Google separately and answers specific buyers better.", includes: ["A dedicated page per unit or service", "Specifications, use cases and quote CTA", "Each service ranks on Google separately", "Answers specific buyers better"] },
       { name: "About + Map", benefit: "A section with history, team and real office/facility photos, plus a Google Map with the exact location. Builds B2B trust and strengthens local SEO.", includes: ["History, team and real office/facility photos", "Google Map with the exact location", "Visible contact details and hours", "B2B trust and local SEO"] },
-      { name: "Control Panel", benefit: "Your own command center: you edit catalog, prices, pages and blog, and manage every quote received with its status (new, contacted, won). All without depending on third parties.", includes: ["Edit catalog, prices, pages and blog yourself", "Quote management with statuses: new, contacted, won", "Publish changes instantly, no third parties", "All content backed up and under your control"] },
+      { name: "Control Panel", benefit: "Your own command center: you edit catalog, prices, pages and blog, and have every quote received centralized with the client's data. All without depending on third parties.", includes: ["Edit catalog, prices, pages and blog yourself", "Quotes received centralized with client data", "Publish changes instantly, no third parties", "All content backed up and under your control"] },
       { name: "Blog & SEO", benefit: "Technical articles that rank on Google and AI search engines. Correct structure and search-engine data: content that works on its own and attracts qualified buyers.", includes: ["Technical articles with correct structure", "Search-engine data and Google ranking", "Visibility in AI search engines", "Content that attracts qualified buyers"] },
       { name: "Capture & trust", benefit: "Email capture for email marketing, Google Reviews integration to multiply reviews, and cookies, privacy and terms compliance — everything a corporate buyer expects to see.", includes: ["Email capture and campaigns sent from the same panel", "Google Reviews with automatic client invitations", "Cookies, privacy and terms visible and compliant", "No extra paid email-marketing service needed", "Ready to connect social networks"] },
       { name: "Performance & Security", benefit: "Load times under 2 seconds on any device, security certificate, automatic backups and continuous monitoring — performance, security and SEO included during the first year.", includes: ["Loads in under 2 seconds on phone, tablet and desktop", "Security certificate and encrypted data", "Automatic site and content backups", "24/7 availability monitoring", "Performance, security and SEO included the first year"] },
@@ -432,9 +436,7 @@ const TXT = {
       panelTag: "Control panel — energyinjectionsystems.com",
       stats: ["New quotes", "Visits this month", "Response rate"],
       quotesRecv: "Quotes received",
-      stNew: "New",
-      stContacted: "Contacted",
-      stWon: "Won",
+
       blogTag: "Technical blog",
       published: "Published · ranking on Google",
       related: "Related articles",
@@ -752,8 +754,6 @@ function WfFoot({ w }: { w: Txt["wf"] }) {
 const MOCK_ORDER = [9, 0, 1, 2, 3, 4, 5, 6, 7, 8];
 
 function ModuleMock({ i, w }: { i: number; w: Txt["wf"] }) {
-  const badge = (st: number) =>
-    st === 0 ? w.stNew : st === 1 ? w.stContacted : w.stWon;
   switch (MOCK_ORDER[i] ?? i) {
     case 0: // Portada
       return (
@@ -947,13 +947,11 @@ function ModuleMock({ i, w }: { i: number; w: Txt["wf"] }) {
             </div>
             <div className="wf-tag">{w.quotesRecv}</div>
             <div className="wf-table">
-              {[0, 1, 2].map((st, k) => (
+              {[0, 1, 2].map((_, k) => (
                 <div key={k} className="wf-tr">
                   <div className="wf-line" style={{ width: "80%" }} />
                   <div className="wf-line wf-line--sm" style={{ width: "65%" }} />
-                  <span className={`wf-badge wf-badge--${st === 0 ? "y" : st === 1 ? "b" : "g"}`} style={{ justifySelf: "start" }}>
-                    {badge(st)}
-                  </span>
+                  <div className="wf-line wf-line--sm" style={{ width: "45%" }} />
                 </div>
               ))}
             </div>
@@ -1565,10 +1563,6 @@ export default function EnergyInjectionDeck() {
               <span className="eis-tag">{t.invest.p1tag}</span>
               <h3 style={{ margin: 0, fontSize: 18 }}>{t.invest.p1title}</h3>
               <div className="eis-phase-price">
-                <span className="eis-price-row">
-                  <s className="eis-price-was">$2,500</s>
-                  <span className="eis-disc">-22%</span>
-                </span>
                 {t.invest.p1price} <small>USD</small>
               </div>
               <p style={{ margin: 0, fontSize: 13, fontWeight: 500, color: "var(--eis-dim)" }}>
