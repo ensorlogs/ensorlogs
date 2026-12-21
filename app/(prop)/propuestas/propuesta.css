@@ -1578,3 +1578,18 @@ body {
   .eis-ag { color: #000; }
   .eis-ag-sec h2, .eis-ag-head h1 { color: #000; }
 }
+.eis-ag-check {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 14px;
+  padding: 12px 14px;
+  border: 1px solid var(--eis-line);
+  background: #fbfbf9;
+  cursor: pointer;
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+.eis-ag-check input { width: 16px; height: 16px; margin-top: 2px; accent-color: #16467f; flex-shrink: 0; }
+.eis-ag-check span { font-weight: 400; color: var(--eis-fg); }

@@ -171,6 +171,7 @@ export function EISAgreement() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
+  const [accepted, setAccepted] = useState(false);
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
 
   const pos = (e: React.PointerEvent<HTMLCanvasElement>) => {
@@ -223,7 +224,8 @@ export function EISAgreement() {
     name.trim().length >= 2 &&
     /.+@.+\..+/.test(email) &&
     phone.trim().length >= 5 &&
-    hasSig;
+    hasSig &&
+    accepted;
 
   const submit = async () => {
     if (!valid || status === "sending") return;
@@ -239,7 +241,7 @@ export function EISAgreement() {
           phone: phone.trim(),
           company: "Energy Injection Systems, LLC",
           signature: sigUrl,
-          acceptedAt: new Date().toISOString(),
+          acceptedAt: accepted ? new Date().toISOString() : undefined,
         }),
       });
       const data = await res.json().catch(() => ({}));
@@ -367,6 +369,19 @@ export function EISAgreement() {
             los términos y condiciones de este acuerdo, incluyendo el compromiso
             de pago establecido.
           </p>
+          <label className="eis-ag-check">
+            <input
+              type="checkbox"
+              checked={accepted}
+              onChange={(e) => setAccepted(e.target.checked)}
+            />
+            <span>
+              <b>Acepto los términos y condiciones del acuerdo</b> — he leído y
+              acepto el alcance, los precios, la forma de pago (70% inicio / 30%
+              contra entrega), la confidencialidad y todas las cláusulas del
+              documento.
+            </span>
+          </label>
         </section>
       </article>
 
@@ -377,7 +392,9 @@ export function EISAgreement() {
           onClick={submit}
           disabled={!valid || status === "sending"}
         >
-          {status === "sending" ? "Enviando…" : "Firmar y enviar copia"}
+          {status === "sending"
+            ? "Enviando…"
+            : "✓ Firmar y enviar acuerdo"}
         </button>
         <Link className="eis-btn" href="/propuestas/energy-injection-systems">
           ← Volver a la propuesta
