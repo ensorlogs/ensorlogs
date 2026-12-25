@@ -17,6 +17,18 @@ function getCaracasHour(): number {
   }).format(new Date());
   return Number(s);
 }
+
+/** Active automatically from Dec 1 through Jan 10 (Caracas time). */
+function isHolidaySeason(): boolean {
+  const parts = new Intl.DateTimeFormat("en-US", {
+    timeZone: "America/Caracas",
+    month: "numeric",
+    day: "numeric",
+  }).formatToParts(new Date());
+  const month = Number(parts.find((p) => p.type === "month")?.value ?? 0);
+  const day = Number(parts.find((p) => p.type === "day")?.value ?? 0);
+  return month === 12 || (month === 1 && day <= 10);
+}
 import {
   playWoof,
   playPour,
@@ -43,7 +55,8 @@ type Pose =
   | "laptop"
   | "toffu"
   | "espresso"
-  | "switch";
+  | "switch"
+  | "christmas";
 type ActionPose = "coffee" | "laptop" | "toffu" | "espresso" | "switch" | null;
 
 type ToastState = {
@@ -228,6 +241,7 @@ export default function RoomScene({
   // Interactive living room state
   const [night, setNight] = useState(false);
   const [manualLight, setManualLight] = useState(false);
+  const [holiday, setHoliday] = useState(false);
   const [weather, setWeather] = useState<CaracasWeatherPayload | null>(null);
   const [animPaused, setAnimPaused] = useState(false);
   const [pose, setPose] = useState<Pose>("typing");
@@ -254,30 +268,30 @@ export default function RoomScene({
     }
   }, []);
 
-  // Auto-sync Day/Night with real Caracas time & fetch live El Hatillo weather
+  // Sync initial Day/Night & holiday season with real Caracas clock on mount.
+  // Always open on "typing" first so the real Caracas Day or illustrated Night room
+  // is the very first scene visitors see before the activity cycle begins.
   useEffect(() => {
-    const syncClock = () => {
-      if (manualLight) return;
+    const raf = requestAnimationFrame(() => {
       const h = getCaracasHour();
       setNight(h < 6 || h >= 18);
-    };
-    const raf = requestAnimationFrame(syncClock);
-    const id = setInterval(syncClock, 60_000);
-    return () => {
-      cancelAnimationFrame(raf);
-      clearInterval(id);
-    };
-  }, [manualLight]);
+      setHoliday(isHolidaySeason());
+    });
+    return () => cancelAnimationFrame(raf);
+  }, []);
 
+  // Fetch live El Hatillo weather (initial isDay sync only once before cycle starts)
   useEffect(() => {
     let active = true;
+    let syncedInitial = false;
     const load = () => {
       fetch("/api/weather")
         .then((r) => (r.ok ? r.json() : null))
         .then((data: CaracasWeatherPayload | null) => {
           if (!active || !data) return;
           setWeather(data);
-          if (!manualLight) {
+          if (!syncedInitial && !manualLight) {
+            syncedInitial = true;
             setNight(!data.isDay);
           }
         })
@@ -291,30 +305,53 @@ export default function RoomScene({
     };
   }, [manualLight]);
 
-  // Rich living room activity cycle (typing ↔ coffee ↔ laptop ↔ espresso ↔ switch ↔ Toffu)
+  // Clean, zero-ghost living cycle:
+  // - Opens calmly for 6.5s on the real Caracas Day or Night room so visitors first
+  //   enjoy all the ambient details (LEDs, steam, clouds/stars, Toffu zZz),
+  // - Then smoothly starts the living activity scenes (Ensor moving around: Christmas,
+  //   coffee, MacBook, espresso machine, Switch, playing with Toffu),
+  // - And transitions smoothly between Day ↔ Night after completing each loop.
   useEffect(() => {
     if (animPaused || actionPose) return;
+
+    if (night) {
+      if (manualLight) return;
+      const timer = setTimeout(() => {
+        setPose("typing");
+        setNight(false);
+      }, 6500);
+      return () => clearTimeout(timer);
+    }
+
     let step = 0;
     const sequence: { pose: Pose; ms: number }[] = [
-      { pose: "typing", ms: 4200 },
-      { pose: "coffee", ms: 3400 },
-      { pose: "laptop", ms: 3600 },
-      { pose: "espresso", ms: 3800 },
-      { pose: "typing", ms: 4000 },
-      { pose: "switch", ms: 3800 },
-      { pose: "toffu", ms: 3400 },
-      { pose: "idle", ms: 2600 },
+      { pose: "typing", ms: 6500 },
+      ...(holiday ? [{ pose: "christmas" as const, ms: 4400 }] : []),
+      { pose: "coffee", ms: 3800 },
+      { pose: "laptop", ms: 3800 },
+      { pose: "espresso", ms: 4200 },
+      { pose: "switch", ms: 4200 },
+      { pose: "toffu", ms: 3800 },
+      { pose: "idle", ms: 3200 },
     ];
     let timer: ReturnType<typeof setTimeout>;
     const advance = () => {
-      const next = sequence[step % sequence.length];
       step += 1;
+      if (step >= sequence.length) {
+        if (!manualLight) {
+          setPose("typing");
+          setNight(true);
+          return;
+        }
+        step = 0;
+      }
+      const next = sequence[step];
       setPose(next.pose);
       timer = setTimeout(advance, next.ms);
     };
-    timer = setTimeout(advance, 3800);
+    timer = setTimeout(advance, sequence[0].ms);
     return () => clearTimeout(timer);
-  }, [animPaused, actionPose]);
+  }, [animPaused, actionPose, holiday, manualLight, night]);
 
   useEffect(() => {
     return () => {
@@ -620,9 +657,10 @@ export default function RoomScene({
             className="object-cover"
           />
 
-          {/* Living activity layers (smooth 550ms crossfade across all 7 scenes) */}
+          {/* Living Day activity layers (snappy 200ms swap so poses never ghost/double-expose) */}
           {(
             [
+              ["christmas", "/room-desktop-christmas.jpg"],
               ["typing", "/room-desktop-typing.jpg"],
               ["coffee", "/room-desktop-coffee.jpg"],
               ["laptop", "/room-desktop-laptop.jpg"],
@@ -641,27 +679,25 @@ export default function RoomScene({
                 alt=""
                 aria-hidden
                 fill
+                loading="eager"
                 unoptimized
-                className={`object-cover transition-opacity duration-500 ${
-                  show
-                    ? night && isAction
-                      ? "z-[2] opacity-100 brightness-[0.76] contrast-[1.06] saturate-[0.95]"
-                      : "opacity-100"
-                    : "opacity-0"
+                className={`object-cover transition-opacity duration-200 ${
+                  show ? (isAction ? "z-[3] opacity-100" : "z-[1] opacity-100") : "opacity-0"
                 }`}
               />
             );
           })}
 
-          {/* Night coding mode full scene crossfade */}
+          {/* Real illustrated Night room (no fake dimming or clipped window boxes) */}
           <Image
             src="/room-desktop-night.jpg"
             alt=""
             aria-hidden
             fill
+            loading="eager"
             unoptimized
-            className={`object-cover transition-opacity duration-700 ${
-              night && !actionPose ? "z-[1] opacity-100" : "opacity-0"
+            className={`object-cover transition-opacity duration-500 ${
+              night && !actionPose ? "z-[2] opacity-100" : "opacity-0"
             }`}
           />
 
@@ -697,11 +733,23 @@ export default function RoomScene({
           alt=""
           aria-hidden
           fill
+          loading="eager"
           unoptimized
-          className={`object-cover transition-opacity duration-300 ${
-            !night && (pose === "typing" || pose === "coffee")
-              ? "opacity-100"
+          className={`object-cover transition-opacity duration-200 ${
+            !night && pose !== "idle" && pose !== "christmas"
+              ? "z-[1] opacity-100"
               : "opacity-0"
+          }`}
+        />
+        <Image
+          src="/room-mobile-christmas.jpg"
+          alt=""
+          aria-hidden
+          fill
+          loading="eager"
+          unoptimized
+          className={`object-cover transition-opacity duration-200 ${
+            !night && pose === "christmas" ? "z-[1] opacity-100" : "opacity-0"
           }`}
         />
         <Image
@@ -709,9 +757,10 @@ export default function RoomScene({
           alt=""
           aria-hidden
           fill
+          loading="eager"
           unoptimized
-          className={`object-cover transition-opacity duration-700 ${
-            night ? "opacity-100" : "opacity-0"
+          className={`object-cover transition-opacity duration-500 ${
+            night ? "z-[2] opacity-100" : "opacity-0"
           }`}
         />
 

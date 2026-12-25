@@ -2,11 +2,11 @@
 
 import { useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import type { Project } from "@/data/projects";
 import type { Locale } from "@/lib/types";
+import DeviceMockup from "@/components/projects/DeviceMockup";
 
 type FilterId = "all" | "proptech" | "web" | "infra" | "arch";
 
@@ -150,13 +150,12 @@ export default function PortfolioShowcase({
                   </div>
                   <div className="grid gap-6 p-5 lg:grid-cols-12">
                     <div className="space-y-4 lg:col-span-5">
-                      <div className="relative aspect-video w-full overflow-hidden border-2 border-line">
-                        <Image
+                      <div className="overflow-hidden border-2 border-[#18181b]">
+                        <DeviceMockup
                           src={selected.image}
                           alt={selected.name}
-                          fill
-                          unoptimized
-                          className="object-cover"
+                          variant="laptop"
+                          domain={selected.url?.replace(/^https?:\/\//, "")}
                         />
                       </div>
                       {selected.metric && (
@@ -255,20 +254,15 @@ export default function PortfolioShowcase({
                 <button
                   type="button"
                   onClick={() => openSpotlight(p)}
-                  className="relative block aspect-video w-full cursor-pointer overflow-hidden text-left"
+                  className="block w-full cursor-pointer text-left"
                 >
-                  <Image
+                  <DeviceMockup
                     src={p.image}
                     alt={p.name}
-                    fill
-                    unoptimized
-                    className="object-cover transition-transform duration-300 group-hover:scale-105"
+                    variant={idx % 2 === 0 ? "laptop" : "desktop"}
+                    metric={p.metric?.value}
+                    domain={p.url?.replace(/^https?:\/\//, "")}
                   />
-                  {p.metric && (
-                    <span className="font-pixel phosphor-glow absolute top-2 right-2 border-2 border-phosphor bg-ink/90 px-2 py-1 text-[0.52rem] text-phosphor">
-                      {p.metric.value}
-                    </span>
-                  )}
                 </button>
 
                 <div className="flex flex-1 flex-col p-4">

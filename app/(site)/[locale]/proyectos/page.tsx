@@ -1,12 +1,12 @@
 import { useTranslations } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import type { Metadata } from "next";
-import Image from "next/image";
 import { Link } from "@/i18n/navigation";
 import { getProjects } from "@/lib/data";
 import type { Project } from "@/data/projects";
 import type { Locale } from "@/lib/types";
 import Breadcrumbs from "@/components/site/Breadcrumbs";
+import DeviceMockup from "@/components/projects/DeviceMockup";
 
 export async function generateMetadata({
   params,
@@ -47,18 +47,18 @@ function ProjectsView({ locale, projects }: { locale: Locale; projects: Project[
       </p>
 
       <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {projects.map((p) => (
+        {projects.map((p, idx) => (
           <article
             key={p.slug}
-            className="pixel-border bg-panel/90 flex flex-col overflow-hidden"
+            className="pixel-border group flex flex-col overflow-hidden bg-panel/90"
           >
-            <Link href={`/proyectos/${p.slug}`} className="relative block aspect-video w-full">
-              <Image
+            <Link href={`/proyectos/${p.slug}`} className="block w-full">
+              <DeviceMockup
                 src={p.image}
                 alt={p.name}
-                fill
-                unoptimized
-                className="object-cover"
+                variant={idx % 2 === 0 ? "laptop" : "desktop"}
+                metric={p.metric?.value}
+                domain={p.url?.replace(/^https?:\/\//, "")}
               />
             </Link>
             <div className="flex flex-1 flex-col p-4">
