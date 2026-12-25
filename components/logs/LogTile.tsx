@@ -71,14 +71,14 @@ export default function LogTile({
         </div>
       )}
 
-      <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink/95 to-transparent p-3 pt-10">
-        <h3 className="font-term group-hover:text-amber text-base leading-tight text-fg transition-colors">
+      <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#0b0b0d]/95 via-[#0b0b0d]/70 to-transparent p-3 pt-10">
+        <h3 className="font-term text-base leading-tight text-[#f5f3ec] transition-colors group-hover:text-[#ffb000]">
           {log.title}
         </h3>
-        <p className="font-term mt-1 flex items-center justify-between text-sm text-dim">
+        <p className="font-term mt-1 flex items-center justify-between text-sm text-[#c7c3ba]">
           <span>#{log.category}</span>
           {log.type === "story" && (
-            <span className="border-amber text-amber border px-1 text-xs">
+            <span className="border border-[#ffb000] bg-[#0b0b0d]/80 px-1 text-xs text-[#ffb000]">
               ▶ {videoLabel}
             </span>
           )}

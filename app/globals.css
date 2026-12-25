@@ -413,3 +413,381 @@ body {
     transform: none;
   }
 }
+
+/* ------------------------------------------------------------------------ */
+/* Living Workspace — ambient room animations (GPU transform/opacity only)  */
+/* ------------------------------------------------------------------------ */
+
+@keyframes room-led {
+  0%,
+  45% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  46%,
+  100% {
+    opacity: 0.18;
+    transform: scale(0.85);
+  }
+}
+
+@keyframes room-steam {
+  0% {
+    opacity: 0;
+    transform: translateY(0) scale(0.75);
+  }
+  25% {
+    opacity: 0.85;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-28px) translateX(4px) scale(1.25);
+  }
+}
+
+@keyframes room-steam-hot {
+  0% {
+    opacity: 0;
+    transform: translateY(0) scale(0.85);
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-48px) translateX(7px) scale(1.45);
+  }
+}
+
+@keyframes room-glow {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 0.72;
+  }
+}
+
+@keyframes room-scan {
+  0% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  15%,
+  85% {
+    opacity: 0.65;
+  }
+  100% {
+    transform: translateY(220%);
+    opacity: 0;
+  }
+}
+
+@keyframes room-zzz {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) scale(0.7);
+  }
+  30% {
+    opacity: 0.95;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(12px, -26px) scale(1.1);
+  }
+}
+
+@keyframes room-heart {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) scale(0.5);
+  }
+  20% {
+    opacity: 1;
+    transform: translate(var(--hx, 0px), -10px) scale(1.15);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--hx, 0px), -48px) scale(0.95);
+  }
+}
+
+@keyframes room-ambient-hue {
+  0% {
+    filter: hue-rotate(0deg);
+  }
+  100% {
+    filter: hue-rotate(360deg);
+  }
+}
+
+@keyframes room-cloud {
+  0% {
+    transform: translateX(-25%);
+    opacity: 0;
+  }
+  15%,
+  85% {
+    opacity: 0.55;
+  }
+  100% {
+    transform: translateX(135%);
+    opacity: 0;
+  }
+}
+
+@keyframes room-star {
+  0%,
+  100% {
+    opacity: 0.2;
+    transform: scale(0.8);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+}
+
+@keyframes room-toast {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 8px) scale(0.95);
+  }
+  12%,
+  88% {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -6px) scale(0.97);
+  }
+}
+
+@keyframes room-burst {
+  0% {
+    opacity: 0.9;
+    transform: scale(0.75);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.35);
+  }
+}
+
+@keyframes pipeline-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(77, 255, 136, 0.45);
+  }
+  50% {
+    box-shadow: 0 0 14px 2px rgba(77, 255, 136, 0.65);
+  }
+}
+
+.room-led {
+  animation: room-led 1.4s steps(2, start) infinite;
+}
+.room-steam {
+  animation: room-steam 2.4s steps(8, end) infinite;
+}
+.room-steam-hot {
+  animation: room-steam-hot 1.15s steps(8, end) infinite;
+}
+.room-glow {
+  animation: room-glow 2.8s ease-in-out infinite;
+}
+.room-scan {
+  animation: room-scan 3.8s linear infinite;
+}
+.room-zzz {
+  animation: room-zzz 3.2s steps(6, end) infinite;
+}
+.room-heart {
+  animation: room-heart 1.2s ease-out forwards;
+}
+.room-ambient-hue {
+  animation: room-ambient-hue 7s linear infinite;
+}
+.room-cloud {
+  animation: room-cloud 26s linear infinite;
+}
+.room-star {
+  animation: room-star 2.6s ease-in-out infinite;
+}
+.room-toast {
+  animation: room-toast 3.2s ease-in-out forwards;
+}
+.room-burst {
+  animation: room-burst 0.55s ease-out forwards;
+}
+.pipeline-pulse {
+  animation: pipeline-pulse 1.5s ease-in-out infinite;
+}
+
+.room-anim-paused .room-led,
+.room-anim-paused .room-steam,
+.room-anim-paused .room-steam-hot,
+.room-anim-paused .room-glow,
+.room-anim-paused .room-scan,
+.room-anim-paused .room-zzz,
+.room-anim-paused .room-ambient-hue,
+.room-anim-paused .room-cloud,
+.room-anim-paused .room-star,
+.room-anim-paused .animate-pulse-dot,
+.room-anim-paused .animate-float-bob {
+  animation-play-state: paused !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .room-led,
+  .room-steam,
+  .room-steam-hot,
+  .room-glow,
+  .room-scan,
+  .room-zzz,
+  .room-heart,
+  .room-ambient-hue,
+  .room-cloud,
+  .room-star,
+  .room-burst,
+  .pipeline-pulse {
+    animation: none !important;
+  }
+}
+
+/* ------------------------------------------------------------------------ */
+/* Retro 8-Bit Light Paper OS — bright geek aesthetic below the hero room   */
+/* ------------------------------------------------------------------------ */
+
+.landing-light {
+  --color-ink: #f6f3eb;
+  --color-ink-2: #ece7db;
+  --color-panel: #ffffff;
+  --color-panel-2: #f1ede3;
+  --color-line: #d4cec0;
+  --color-line-2: #141418;
+  --color-fg: #111114;
+  --color-dim: #3d3c38;
+  --color-amber: #111114;
+  --color-amber-soft: #9a4d00;
+  --color-amber-dim: #783c00;
+  --color-phosphor: #141418;
+  --color-sky: #0369a1;
+  --shadow-window-sm: 4px 4px 0 0 #141418;
+  --shadow-window: 6px 6px 0 0 #141418;
+
+  background-color: #f6f3eb;
+  background-image: radial-gradient(rgba(20, 20, 24, 0.1) 1px, transparent 1px);
+  background-size: 20px 20px;
+  color: #111114;
+}
+
+.landing-light h1,
+.landing-light h2,
+.landing-light h3 {
+  color: #111114;
+}
+
+.landing-light .pixel-border {
+  border: 2px solid #18181b;
+  box-shadow: 4px 4px 0 0 #18181b;
+}
+
+.landing-light .pixel-border-amber {
+  border: 2px solid #18181b;
+  box-shadow: 5px 5px 0 0 #ffb000, 5px 5px 0 2px #18181b;
+}
+
+.landing-light .retro-titlebar {
+  background: #ffb000;
+  color: #141418;
+  border-bottom: 2px solid #18181b;
+}
+
+.landing-light .phosphor-glow,
+.landing-light .terminal-glow {
+  text-shadow: none;
+}
+
+.landing-light .bg-amber {
+  background-color: #ffb000;
+  color: #141418;
+}
+
+.landing-light .bg-phosphor {
+  background-color: #16a34a;
+  color: #ffffff;
+}
+
+/* Keep markdown code/prompt blocks looking like crisp dark embedded terminals */
+.landing-light .log-body pre {
+  background: #141418;
+  color: #e8e6df;
+  border: 2px solid #18181b;
+  box-shadow: 4px 4px 0 0 #18181b;
+}
+
+.landing-light .log-body pre code {
+  color: #4dff88;
+}
+
+.landing-light .log-body code {
+  background: #ece7db;
+  border-color: #c8c1b2;
+  color: #0d6e35;
+}
+
+/* Scope the Hero room + its HUD/modals back to dark retro tokens */
+.room-dark,
+.landing-light .room-dark {
+  --color-ink: #0b0b0d;
+  --color-ink-2: #101014;
+  --color-panel: #16161c;
+  --color-panel-2: #1d1d25;
+  --color-line: #2b2b34;
+  --color-line-2: #3f3f4d;
+  --color-fg: #e8e6df;
+  --color-dim: #93908a;
+  --color-amber: #ffb000;
+  --color-amber-soft: #ffd257;
+  --color-amber-dim: #8a5f00;
+  --color-phosphor: #4dff88;
+  --color-sky: #5ec8ff;
+  --shadow-window-sm: 4px 4px 0 0 rgba(0, 0, 0, 0.55);
+  --shadow-window: 6px 6px 0 0 rgba(0, 0, 0, 0.55);
+  background-color: #0b0b0d;
+  background-image: none;
+  color: #e8e6df;
+}
+
+.landing-light .room-dark .pixel-border {
+  border: 2px solid #3f3f4d;
+  box-shadow:
+    inset 0 0 0 2px #101014,
+    4px 4px 0 0 rgba(0, 0, 0, 0.55);
+}
+
+.landing-light .room-dark .pixel-border-amber {
+  border: 2px solid #ffb000;
+  box-shadow:
+    inset 0 0 0 2px rgba(255, 176, 0, 0.14),
+    4px 4px 0 0 rgba(0, 0, 0, 0.55);
+}
+
+.landing-light .room-dark .retro-titlebar {
+  background: #ffb000;
+  color: #0b0b0d;
+  border-bottom: 0;
+}
+
+.landing-light .room-dark .bg-amber {
+  background-color: #ffb000;
+  color: #0b0b0d;
+}
+
+.landing-light .room-dark .bg-phosphor {
+  background-color: #4dff88;
+  color: #0b0b0d;
+}

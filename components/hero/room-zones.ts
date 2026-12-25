@@ -27,6 +27,7 @@ export type Zone = {
   sfx?:
     | "woof"
     | "coffee"
+    | "typing"
     | "nintendo"
     | "xbox"
     | "bulb"
@@ -49,12 +50,12 @@ export type Zone = {
 export const DESKTOP_ZONES: Zone[] = [
   { id: "iot", x: 18, y: 9, w: 8, h: 15, marker: { x: 22, y: 15 } }, // sensor displays
   { id: "server", sfx: "boot", x: 10, y: 41, w: 9, h: 17, marker: { x: 14, y: 49 } },
-  { id: "about", x: 28, y: 15, w: 10, h: 18, marker: { x: 33, y: 24 } },
+  { id: "about", x: 28, y: 15, w: 10, h: 18, marker: { x: 33, y: 31.5 } },
   { id: "me", x: 46, y: 33, w: 15, h: 37, marker: { x: 53, y: 36 }, float: true },
-  { id: "dev", x: 29, y: 40, w: 19, h: 20, marker: { x: 39, y: 50 }, float: true },
+  { id: "dev", sfx: "typing", x: 29, y: 40, w: 19, h: 20, marker: { x: 39, y: 50 }, float: true },
   { id: "fun", sfx: "nintendo", x: 90, y: 10, w: 9, h: 11, marker: { x: 94, y: 15 } },
-  { id: "fun", x: 88, y: 24, w: 12, h: 9 },
-  { id: "contact", x: 62, y: 51, w: 11, h: 14, marker: { x: 67, y: 57 }, float: true }, // laptop
+  { egg: "camera", cta: "iot", x: 88, y: 24, w: 12, h: 9 },
+  { id: "contact", sfx: "typing", x: 62, y: 51, w: 11, h: 14, marker: { x: 67, y: 57 }, float: true }, // laptop
   { id: "logs", x: 9, y: 57, w: 6, h: 8, marker: { x: 12, y: 60 } }, // desk console
 
   // easter eggs — rendered last so they win clicks over main zones
@@ -63,7 +64,7 @@ export const DESKTOP_ZONES: Zone[] = [
   { egg: "linux", x: 10, y: 23, w: 13, h: 12 }, // LINUX book + Tux
   { egg: "hp", x: 13.5, y: 23, w: 4, h: 12 }, // Harry Potter spine
   { egg: "schnauzer", sfx: "woof", x: 33, y: 77, w: 13, h: 19 },
-  { egg: "redsox", x: 58.5, y: 56, w: 5, h: 9 }, // mug on the desk
+  { egg: "redsox", sfx: "coffee", x: 58.5, y: 56, w: 5, h: 9 }, // mug on the desk
   { egg: "machine", sfx: "coffee", x: 83, y: 45, w: 11, h: 21 },
   { egg: "xbox", sfx: "xbox", x: 92, y: 51, w: 8, h: 14 },
 
@@ -75,20 +76,20 @@ export const DESKTOP_ZONES: Zone[] = [
   { egg: "humidity", cta: "iot", x: 73, y: 30, w: 5, h: 9 }, // RH% display
   { egg: "lock", cta: "iot", sfx: "lock", x: 79, y: 37, w: 8, h: 13 },
   { egg: "camera", cta: "iot", x: 81, y: 6, w: 7, h: 11 },
-  { egg: "baul", link: "/proyectos", x: 12, y: 66, w: 19, h: 27 }, // mueble bajo la repisa
-  { egg: "baul", link: "/proyectos", x: 84, y: 64, w: 15, h: 30, float: true, floatIn: true }, // mueble bajo la cafetera
+  { egg: "baul", link: "/proyectos", x: 12, y: 66, w: 19, h: 27, float: true, floatIn: true }, // mueble bajo la repisa
+  { egg: "baul", link: "/proyectos", x: 84, y: 64, w: 15, h: 30 }, // mueble bajo la cafetera
 ];
 
 /** Zones for room-mobile.jpg (576×1024). */
 export const MOBILE_ZONES: Zone[] = [
   { id: "iot", x: 22, y: 25, w: 12, h: 7, marker: { x: 28, y: 28 } },
   { id: "server", sfx: "boot", x: 9, y: 42, w: 16, h: 11, marker: { x: 17, y: 47 } },
-  { id: "about", x: 34, y: 18, w: 15, h: 10, marker: { x: 41, y: 22 } },
+  { id: "about", x: 34, y: 18, w: 15, h: 10, marker: { x: 41, y: 27 } },
   { id: "me", x: 42, y: 45, w: 27, h: 39, marker: { x: 53, y: 48 }, float: true },
-  { id: "dev", x: 16, y: 53, w: 30, h: 10, marker: { x: 30, y: 58 }, float: true },
+  { id: "dev", sfx: "typing", x: 21, y: 53, w: 28, h: 10, marker: { x: 33, y: 58 }, float: true },
   { id: "fun", sfx: "nintendo", x: 82, y: 19, w: 18, h: 6, marker: { x: 91, y: 21 } },
-  { id: "fun", x: 82, y: 28, w: 18, h: 6 },
-  { id: "contact", x: 68, y: 56, w: 16, h: 8, marker: { x: 76, y: 59 }, float: true },
+  { egg: "camera", cta: "iot", x: 82, y: 28, w: 18, h: 6 },
+  { id: "contact", sfx: "typing", x: 68, y: 56, w: 16, h: 8, marker: { x: 76, y: 59 }, float: true },
   { id: "logs", x: 9, y: 50, w: 10, h: 4, marker: { x: 14, y: 51 } },
 
   { egg: "tigre", sfx: "tiger", x: 52, y: 18, w: 15, h: 9 },
@@ -96,7 +97,7 @@ export const MOBILE_ZONES: Zone[] = [
   { egg: "linux", x: 15, y: 28, w: 16, h: 6 },
   { egg: "hp", x: 20, y: 28, w: 6, h: 6 },
   { egg: "schnauzer", sfx: "woof", x: 18, y: 77, w: 25, h: 10 },
-  { egg: "redsox", x: 63, y: 60, w: 7, h: 5 },
+  { egg: "redsox", sfx: "coffee", x: 63, y: 60, w: 7, h: 5 },
   { egg: "machine", sfx: "coffee", x: 75, y: 43, w: 20, h: 10 },
   { egg: "xbox", sfx: "xbox", x: 89, y: 46, w: 9, h: 8 },
 

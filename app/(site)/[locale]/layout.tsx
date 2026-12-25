@@ -245,7 +245,7 @@ export default async function LocaleLayout({
         <NextIntlClientProvider>
           <SiteLoader />
           <Header />
-          <main id="content" className="w-full flex-1">
+          <main id="content" className="landing-light w-full flex-1">
             {children}
           </main>
           <Footer />

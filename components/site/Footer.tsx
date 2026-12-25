@@ -11,18 +11,19 @@ const LEGAL_LINKS = [
 export default function Footer() {
   const t = useTranslations();
   return (
-    <footer className="border-line border-t-2 bg-ink-2">
-      <p className="font-term px-4 pt-3 pb-1 text-center text-sm text-line-2">
-        <span className="text-amber">ENSOR.LOGS</span> — {t("footer.tagline")} ·{" "}
-        {t("footer.built")} · {t("footer.rights", { year: new Date().getFullYear() })}
+    <footer className="border-t-2 border-[#18181b] bg-[#ece7db] text-[#141418]">
+      <p className="font-term px-4 pt-3 pb-1 text-center text-sm text-[#3d3c38]">
+        <span className="font-bold text-[#111114]">ENSOR.LOGS</span> —{" "}
+        {t("footer.tagline")} · {t("footer.built")} ·{" "}
+        {t("footer.rights", { year: new Date().getFullYear() })}
       </p>
       <nav className="font-term px-4 pb-3 text-center text-sm">
         {LEGAL_LINKS.map(({ key, anchor }, i) => (
           <span key={key}>
-            {i > 0 && <span className="text-line-2"> · </span>}
+            {i > 0 && <span className="text-[#8a867c]"> · </span>}
             <Link
               href={`/legal#${anchor}`}
-              className="text-dim hover:text-amber"
+              className="text-[#3d3c38] underline decoration-dotted underline-offset-4 hover:text-[#111114]"
             >
               {t(`legal.${key}.title`)}
             </Link>

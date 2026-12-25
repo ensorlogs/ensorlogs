@@ -18,9 +18,9 @@
     "eventos": "Events"
   },
   "hero": {
-    "hint_desktop": "Explore the room: every glowing dot opens something",
-    "hint_mobile": "Tap the glowing dots in the room",
-    "scroll_hint": "scroll for the logs"
+    "hint_desktop": "Explore the room: every object reacts or opens something",
+    "hint_mobile": "Tap the glowing dots and objects in the room",
+    "scroll_hint": "explore services"
   },
   "hotspots": {
     "about": {
@@ -143,6 +143,7 @@
     "empty": "No logs published yet.",
     "search": "Search the logbook…",
     "allcats": "All",
+    "text_filter": "text",
     "no_results": "Nothing here — try another search.",
     "published": "Published",
     "back": "← Back to logs",
@@ -367,5 +368,230 @@
     "contact": "WRITE ME",
     "me": "WHO AM I?",
     "baul": "MY PROJECTS"
+  },
+  "room_hud": {
+    "status_online": "ENSOR: ONLINE",
+    "status_coding": "ENSOR: CODING",
+    "status_break": "ENSOR: COFFEE BREAK",
+    "status_coffee": "BREWING COFFEE ☕",
+    "status_laptop": "TYPING ON MACBOOK 💻",
+    "status_toffu": "TOFFU: WOOF! 🐾",
+    "status_night": "NIGHT MODE 🌙",
+    "day": "Switch to day mode",
+    "night": "Switch to night mode",
+    "day_short": "DAY",
+    "night_short": "NIGHT",
+    "live_short": "LIVE",
+    "pause_short": "PAUSE",
+    "img_alt_desktop": "Ensor's room: dual-monitor desk, server rack, smart home devices and his Schnauzer",
+    "img_alt_mobile": "Ensor's room in vertical layout",
+    "rgb": "Cycle RGB intensity",
+    "anim_play": "Resume animations",
+    "anim_pause": "Pause animations",
+    "replay_video": "Play video loop",
+    "explore_title": "ZONES",
+    "explore_demo": "↓ View interactive demo",
+    "view_more": "VIEW →",
+    "toast_night": "🌙 Night coding mode on — El Hatillo skyline",
+    "toast_day": "☀️ Day mode on — clear view of El Ávila",
+    "toast_bulbs_night": "💡 Lights switched to night scene + RGB on",
+    "toast_bulbs_day": "💡 Lights switched to day scene",
+    "toast_coffee": "☕ Fresh espresso in the Red Sox mug",
+    "toast_laptop": "💻 Typing a reply on the MacBook…",
+    "toast_toffu": "🐾 Toffu: woof woof! Pets: {count}",
+    "toast_lock": "🔐 Smart lock secured",
+    "toast_unlock": "🔓 Door unlocked — keyless",
+    "toast_camera": "📹 Camera active — motion detection OK",
+    "click_open": "Click to jump ↓",
+    "click_read": "Click to read →",
+    "hover_me": "Ensor — Systems Engineer (10+ yrs in AI, web, apps & domotics)",
+    "hover_about": "The team — my wife Nina Marquina, Toffu & me ❤️",
+    "more_about": "More about me ↓",
+    "click_interact": "Click to interact ⚡",
+    "auto_tag": "AUTO",
+    "manual_tag": "MANUAL",
+    "toast_auto_sync": "🕒 Synced with real Caracas time",
+    "weather": {
+      "clear": "Clear",
+      "partly_cloudy": "Partly cloudy",
+      "cloudy": "Cloudy",
+      "fog": "Fog",
+      "drizzle": "Drizzle",
+      "rain": "Rain",
+      "storm": "Storm"
+    },
+    "tags": {
+      "me": "BIO",
+      "about": "TEAM",
+      "dev": "SERVICE",
+      "server": "INFRA",
+      "iot": "DOMOTICS",
+      "fun": "GAMING",
+      "contact": "CONTACT",
+      "logs": "LOGBOOK",
+      "newsletter": "NEWSLETTER",
+      "projects": "PORTFOLIO",
+      "egg": "EASTER EGG"
+    }
+  },
+  "section_nav": {
+    "aria": "Section navigation",
+    "room": "ROOM",
+    "services": "SERVICES",
+    "projects": "PROJECTS",
+    "experience": "EXPERIENCE",
+    "logs": "LOGS",
+    "about": "ABOUT",
+    "contact": "CONTACT"
+  },
+  "experience_showcase": {
+    "kicker": "> cat ~/experience.log",
+    "title": "10+ YEARS IN SYSTEMS & COMMUNITY",
+    "subtitle": "IT operations in Punta Cana, software dev, university teaching and talks on open source & AI.",
+    "stat_years": "years in tech",
+    "stat_places": "on-site & remote",
+    "stat_events": "talks & workshops",
+    "cta_all": "View full experience",
+    "cta_invite": "Invite me to your event"
+  },
+  "about_section": {
+    "kicker": "> cat ~/ensor.bio",
+    "title": "WHO I AM & MY TEAM",
+    "subtitle": "More than code: my story, my family, my geek side and why everything runs on my own server.",
+    "tabs": {
+      "me": "BIO",
+      "about": "FAMILY",
+      "fun": "GAMER"
+    }
+  },
+  "services_showcase": {
+    "kicker": "> ./services --interactive",
+    "title": "SERVICES & SOLUTIONS",
+    "subtitle": "Try how I approach each area: practical tech, applied AI and systems that actually save time.",
+    "cta": "Request this service →",
+    "tabs": {
+      "ia": {
+        "short": "AI & Agents",
+        "window_title": "AI_AGENTS.EXE",
+        "heading": "Applied AI & real automation",
+        "desc": "Agents that reply to customers, qualify leads and connect your tools without repetitive manual work.",
+        "b1": "AI agents for WhatsApp, Instagram and web",
+        "b2": "Automated n8n workflows & API integrations",
+        "b3": "Rescue & production hardening for AI-built apps",
+        "b4": "Hands-on AI training for teams"
+      },
+      "web": {
+        "short": "Web & Apps",
+        "window_title": "WEB_STUDIO.EXE",
+        "heading": "Custom websites, platforms & apps",
+        "desc": "Fast, bilingual, conversion-focused products — wired to your CRM, quoting engine and analytics.",
+        "b1": "Next.js, React, Angular & pro WordPress",
+        "b2": "CRMs, interactive quoters & B2B portals",
+        "b3": "Real-time SQL / Power BI dashboards",
+        "b4": "Technical SEO, security & performance"
+      },
+      "iot": {
+        "short": "Domotics & IoT",
+        "window_title": "DOMOTICA.SYS",
+        "heading": "100% local smart spaces",
+        "desc": "Everything in my room reports to Home Assistant. I build the same for homes, offices and rentals.",
+        "b1": "Lighting, climate & power scenes",
+        "b2": "Humidity, temperature & smart alerts",
+        "b3": "Smart locks, cameras & networks",
+        "b4": "Local-first: works even offline"
+      },
+      "infra": {
+        "short": "Servers",
+        "window_title": "HOMELAB.SYS",
+        "heading": "Owned servers & self-hosting",
+        "desc": "Full control of your data without endless subscriptions: local servers, NAS, backups and private AI.",
+        "b1": "Ubuntu Server + Docker + Nginx with SSL",
+        "b2": "Automated encrypted backups (local + cloud)",
+        "b3": "TrueNAS storage for teams & creators",
+        "b4": "Local AI models for total privacy"
+      }
+    },
+    "demos": {
+      "ia": {
+        "run": "▶ RUN DEMO",
+        "running": "RUNNING…",
+        "hint": "Click run to simulate a real AI lead-handling pipeline.",
+        "step1": "Incoming message (WhatsApp)",
+        "step1_d": "\"Hi, I need a website + AI agent quote\"",
+        "step2": "AI agent analyzes & qualifies",
+        "step2_d": "Intent: high · Service: Web + AI · Lang: EN",
+        "step3": "n8n logs & notifies",
+        "step3_d": "Lead saved to CRM + alert sent to Ensor",
+        "step4": "Instant customer reply",
+        "step4_d": "\"Got it! Book a call here or share your timeline.\""
+      },
+      "web": {
+        "preview_base": "Modular architecture ready to scale with clean metrics.",
+        "preview_ai": "AI assistant active: answers questions and captures leads 24/7."
+      },
+      "iot": {
+        "lights": "RGB Lights",
+        "ac": "Climate / AC",
+        "lock": "Smart Lock",
+        "plant": "Plant Sensor",
+        "locked": "LOCK",
+        "unlocked": "OPEN",
+        "hint": "Tap any tile — plays SFX and updates live wattage."
+      },
+      "infra": {
+        "hint": "Click any container to inspect its live log tail."
+      }
+    }
+  },
+  "portfolio_showcase": {
+    "kicker": "> ls ~/projects --featured",
+    "title": "PORTFOLIO & CASE STUDIES",
+    "subtitle": "Real-world systems across tourism, construction, architecture and business in VE, DR and remote.",
+    "view_all": "View all ({count})",
+    "quick_view": "DETAILS ↓",
+    "hide_detail": "HIDE ↑",
+    "open_case": "OPEN FULL CASE →",
+    "exp_title": "10+ YEARS IN SYSTEMS & COMMUNITY",
+    "exp_sub": "IT ops in Punta Cana, software dev, university teaching and open-source / AI talks.",
+    "exp_cta": "VIEW EXPERIENCE →",
+    "filters": {
+      "all": "ALL",
+      "proptech": "PROPTECH",
+      "web": "WEB & AI",
+      "infra": "INFRA & IT",
+      "arch": "ARCHITECTURE"
+    }
+  },
+  "home_contact": {
+    "kicker": "> ./contact.sh",
+    "title": "LET'S BUILD TOGETHER",
+    "subtitle": "Keep it simple: message me directly on WhatsApp and tell me about your idea.",
+    "wa_pitch": "I reply directly on WhatsApp for quotes, web & app builds, AI agents, domotics or event invites.",
+    "wa_cta": "MESSAGE ON WHATSAPP",
+    "wa_default_msg": "Hi Ensor, I saw your website and would love to chat about a project.",
+    "wa_quick_label": "1. PICK WHAT YOU NEED & MESSAGE ME DIRECTLY:",
+    "wa_note_label": "Quick note (optional):",
+    "wa_note_placeholder": "e.g. business website, WhatsApp AI agent, timeline…",
+    "wa_topics": {
+      "web": "Web / App",
+      "web_msg": "Hi Ensor, I'd like a quote for a website or app.",
+      "ia": "AI & Agents",
+      "ia_msg": "Hi Ensor, I'm interested in AI agents or automation for my business.",
+      "domotica": "Domotics",
+      "domotica_msg": "Hi Ensor, I want to automate my space with smart home / IoT.",
+      "infra": "Servers",
+      "infra_msg": "Hi Ensor, I'd like to set up a server or self-hosted system.",
+      "eventos": "Talk / Event",
+      "eventos_msg": "Hi Ensor, I'd love to invite you to give a talk or workshop."
+    },
+    "show_form": "Prefer sending an email form? ▾",
+    "hide_form": "Hide form ▴",
+    "role": "Systems Engineer · AI, Web & Domotics",
+    "bio": "From El Tigre to Punta Cana and now El Hatillo. 10+ years building technology that solves real problems.",
+    "family_note": "I live and build projects alongside my wife, architect",
+    "family_tail": "— and Toffu, our Schnauzer watching every deploy.",
+    "link_exp": "EXPERIENCE",
+    "link_events": "TALKS",
+    "link_faq": "FAQ"
   }
 }

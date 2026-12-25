@@ -1,14 +1,26 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
-import { useRouter } from "@/i18n/navigation";
 import { DESKTOP_ZONES, MOBILE_ZONES, type Zone } from "./room-zones";
 import type { HotspotId } from "./hotspots";
+import RoomAmbient from "./RoomAmbient";
+import CaracasClock from "./CaracasClock";
+import type { CaracasWeatherPayload } from "@/app/api/weather/route";
+
+function getCaracasHour(): number {
+  const s = new Intl.DateTimeFormat("en-US", {
+    timeZone: "America/Caracas",
+    hour: "numeric",
+    hourCycle: "h23",
+  }).format(new Date());
+  return Number(s);
+}
 import {
   playWoof,
   playPour,
+  playTyping,
   playNintendo,
   playXbox,
   playBulb,
@@ -20,37 +32,63 @@ import {
 
 type RoomSceneProps = {
   onHotspot: (id: HotspotId) => void;
+  onScrollProjects: () => void;
   labels: Record<HotspotId, string>;
+};
+
+type Pose =
+  | "idle"
+  | "typing"
+  | "coffee"
+  | "laptop"
+  | "toffu"
+  | "espresso"
+  | "switch";
+type ActionPose = "coffee" | "laptop" | "toffu" | "espresso" | "switch" | null;
+
+type ToastState = {
+  key: number;
+  text: string;
+  cta?: HotspotId;
 };
 
 function ZoneButton({
   zone,
   zoneKey,
   label,
+  tagLabel,
   floatLabel,
   ctaHint,
   active,
+  bursting,
   onActivate,
-  onHotspot,
+  onTrigger,
 }: {
   zone: Zone;
   zoneKey: string;
   label?: string;
+  tagLabel?: string;
   floatLabel?: string;
   ctaHint?: string;
   active: boolean;
-  onActivate: (key: string | null) => void;
-  onHotspot: (id: HotspotId) => void;
+  bursting: boolean;
+  onActivate: (key: string | null, tag?: string) => void;
+  onTrigger: (zone: Zone, zoneKey: string) => void;
 }) {
-  const router = useRouter();
   const isEgg = Boolean(zone.egg);
+  const tag = zone.id ?? zone.egg ?? "";
+  const cornerCls = isEgg ? "border-phosphor" : "border-amber";
 
-  // keep the tooltip chip inside the scene: anchor to the nearest side and
-  // drop below zones that sit near the top edge
   const cx = zone.x + zone.w / 2;
   const hPos =
-    cx < 25 ? "left-0" : cx > 75 ? "right-0" : "left-1/2 -translate-x-1/2";
-  const vPos = zone.y < 15 ? "top-full mt-2" : "bottom-full mb-2";
+    cx < 28 ? "left-0" : cx > 72 ? "right-0" : "left-1/2 -translate-x-1/2";
+  const vPos = zone.y < 18 ? "top-full mt-2.5" : "bottom-full mb-2.5";
+  const floatHPos =
+    cx > 80
+      ? "right-6 sm:right-2"
+      : cx < 20
+        ? "left-1 sm:left-2"
+        : "left-1/2 -translate-x-1/2";
 
   return (
     <button
@@ -63,62 +101,78 @@ function ZoneButton({
         width: `${zone.w}%`,
         height: `${zone.h}%`,
       }}
-      onMouseEnter={() => onActivate(zoneKey)}
+      onMouseEnter={() => onActivate(zoneKey, tag)}
       onMouseLeave={() => onActivate(null)}
-      onFocus={() => onActivate(zoneKey)}
+      onFocus={() => onActivate(zoneKey, tag)}
       onBlur={() => onActivate(null)}
-      onClick={() => {
-        if (zone.sfx === "woof") playWoof();
-        if (zone.sfx === "coffee") playPour();
-        if (zone.sfx === "nintendo") playNintendo();
-        if (zone.sfx === "xbox") playXbox();
-        if (zone.sfx === "bulb") playBulb();
-        if (zone.sfx === "plug") playPlug();
-        if (zone.sfx === "boot") playBoot();
-        if (zone.sfx === "tiger") playTiger();
-        if (zone.sfx === "lock") playLock();
-        if (zone.id) onHotspot(zone.id);
-        else if (zone.cta) onHotspot(zone.cta);
-        else if (zone.link) router.push(zone.link);
-        else onActivate(active ? null : zoneKey);
-      }}
+      onClick={() => onTrigger(zone, zoneKey)}
     >
-      {/* centered dot highlight — same language as the pulsing markers */}
+      {/* minimal 4-corner pixel reticle on hover/focus (keeps artwork 100% clear) */}
       <span
-        className={`absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 transition-all duration-150 ${
-          active ? "opacity-100" : "opacity-0"
+        aria-hidden
+        className={`pointer-events-none absolute inset-0 transition-opacity duration-150 ${
+          active ? "opacity-90" : "opacity-0"
         }`}
       >
+        <span className={`absolute top-0 left-0 h-2 w-2 border-t-2 border-l-2 ${cornerCls}`} />
+        <span className={`absolute top-0 right-0 h-2 w-2 border-t-2 border-r-2 ${cornerCls}`} />
+        <span className={`absolute bottom-0 left-0 h-2 w-2 border-b-2 border-l-2 ${cornerCls}`} />
+        <span className={`absolute bottom-0 right-0 h-2 w-2 border-b-2 border-r-2 ${cornerCls}`} />
         <span
-          className={`block h-4 w-4 rounded-full border-2 ${
-            isEgg
-              ? "border-phosphor bg-phosphor/60 shadow-[0_0_14px_3px_rgba(51,255,51,0.5)]"
-              : "border-amber bg-amber/60 shadow-[0_0_14px_3px_rgba(255,176,0,0.5)]"
+          className={`absolute inset-0 rounded-[2px] ${
+            isEgg ? "bg-phosphor/[0.06]" : "bg-amber/[0.06]"
           }`}
         />
       </span>
-      {/* floating CTA chip — always visible, gently bobbing */}
+
+      {/* soft glow burst on click */}
+      {bursting && (
+        <span
+          className={`room-burst pointer-events-none absolute inset-0 rounded-[2px] ${
+            isEgg ? "bg-phosphor/20 shadow-[0_0_16px_rgba(77,255,136,0.4)]" : "bg-amber/20 shadow-[0_0_16px_rgba(255,176,0,0.4)]"
+          }`}
+        />
+      )}
+
+      {/* refined frosted glass floating pill — fades out on hover so it never collides with Inspector Card */}
       {floatLabel && (
         <span
-          className={`font-pixel animate-float-bob pointer-events-none absolute left-1/2 z-10 w-max -translate-x-1/2 whitespace-nowrap border-2 border-amber bg-ink px-2 py-1 text-[0.45rem] text-amber shadow-[0_0_10px_1px_rgba(255,176,0,0.35)] sm:text-[0.5rem] ${
-            zone.floatIn ? "top-1" : "bottom-full mb-1"
+          className={`font-pixel pointer-events-none absolute z-10 flex w-max items-center gap-1.5 whitespace-nowrap border border-amber/55 bg-ink/80 px-2.5 py-1 text-[0.4rem] text-fg shadow-[0_4px_14px_rgba(0,0,0,0.55)] backdrop-blur-md transition-opacity duration-150 sm:text-[0.44rem] ${floatHPos} ${
+            cx <= 80 && cx >= 20 ? "animate-float-bob" : ""
+          } ${zone.floatIn ? "top-1.5" : "bottom-full mb-1.5"} ${
+            active ? "opacity-0" : "opacity-100"
           }`}
         >
-          {floatLabel}
+          <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-amber shadow-[0_0_6px_rgba(255,176,0,0.85)]" />
+          <span>{floatLabel}</span>
         </span>
       )}
-      {/* label / tooltip chip — anchored so it never clips the scene edge */}
+
+      {/* compact frosted Inspector Card tooltip */}
       {label && (
         <span
-          className={`font-term pointer-events-none absolute z-10 w-max max-w-[85vw] whitespace-normal border-2 px-2 py-0.5 text-base transition-all duration-150 ${hPos} ${vPos} ${
-            isEgg
-              ? "border-phosphor bg-ink text-phosphor"
-              : "border-amber bg-ink text-amber"
-          } ${active ? "opacity-100" : "opacity-0"}`}
+          className={`pointer-events-none absolute z-30 w-max max-w-[245px] whitespace-normal border border-line-2 border-l-[3px] bg-ink/92 px-3 py-2 text-left shadow-[0_10px_28px_rgba(0,0,0,0.75)] backdrop-blur-md transition-all duration-150 ${hPos} ${vPos} ${
+            isEgg ? "border-l-phosphor" : "border-l-amber"
+          } ${active ? "translate-y-0 opacity-100" : "translate-y-1 opacity-0"}`}
         >
-          {label}
+          {tagLabel && (
+            <span
+              className={`font-pixel mb-1 block text-[0.38rem] tracking-wider uppercase ${
+                isEgg ? "text-phosphor" : "text-amber"
+              }`}
+            >
+              ▸ {tagLabel}
+            </span>
+          )}
+          <span className="font-term block text-base leading-snug text-fg">
+            {label}
+          </span>
           {ctaHint && (
-            <span className="font-term block text-sm text-amber">
+            <span
+              className={`font-term mt-1 block text-xs ${
+                isEgg && !zone.link && !zone.cta ? "text-phosphor" : "text-amber"
+              }`}
+            >
               {ctaHint}
             </span>
           )}
@@ -128,50 +182,381 @@ function ZoneButton({
   );
 }
 
-function Markers({ zones }: { zones: Zone[] }) {
+function Markers({
+  zones,
+  prefix,
+  activeZone,
+}: {
+  zones: Zone[];
+  prefix: string;
+  activeZone: string | null;
+}) {
   return (
     <>
-      {zones
-        .filter((z) => z.marker)
-        .map((z, i) => (
+      {zones.map((z, i) => {
+        if (!z.marker) return null;
+        const isHovered = activeZone === `${prefix}-${i}`;
+        return (
           <div
             key={i}
-            className="pointer-events-none absolute"
-            style={{ left: `${z.marker!.x}%`, top: `${z.marker!.y}%` }}
+            className={`pointer-events-none absolute transition-opacity duration-150 ${
+              isHovered ? "opacity-0" : "opacity-100"
+            }`}
+            style={{ left: `${z.marker.x}%`, top: `${z.marker.y}%` }}
           >
-            <span className="animate-pulse-dot block h-3 w-3 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-amber bg-amber/60 shadow-[0_0_12px_2px_rgba(255,176,0,0.6)]" />
+            <span className="relative flex h-2 w-2 -translate-x-1/2 -translate-y-1/2 items-center justify-center">
+              <span className="animate-pulse-dot absolute h-4 w-4 rounded-full bg-amber/25" />
+              <span className="relative h-2 w-2 rounded-full border border-amber-soft bg-amber shadow-[0_0_8px_rgba(255,176,0,0.75)]" />
+            </span>
           </div>
-        ))}
+        );
+      })}
     </>
   );
 }
 
-export default function RoomScene({ onHotspot, labels }: RoomSceneProps) {
+export default function RoomScene({
+  onHotspot,
+  onScrollProjects,
+  labels,
+}: RoomSceneProps) {
   const t = useTranslations();
   const [activeZone, setActiveZone] = useState<string | null>(null);
-  // viewport shape: null = SSR/unknown (both videos allowed), true = wide
-  const [wide, setWide] = useState<boolean | null>(null);
-  // ambient video plays once on load, then the static art takes over;
-  // a localStorage flag keeps it from replaying on later visits
-  const [videoDone, setVideoDone] = useState(
-    () =>
-      typeof window !== "undefined" &&
-      Boolean(localStorage.getItem("ensor:hero-seen"))
-  );
-  const markVideoDone = () => {
-    localStorage.setItem("ensor:hero-seen", "1");
-    setVideoDone(true);
-  };
+  const [hotTag, setHotTag] = useState<string | null>(null);
+  const [burstKey, setBurstKey] = useState<string | null>(null);
+
+  // Interactive living room state
+  const [night, setNight] = useState(false);
+  const [manualLight, setManualLight] = useState(false);
+  const [weather, setWeather] = useState<CaracasWeatherPayload | null>(null);
+  const [animPaused, setAnimPaused] = useState(false);
+  const [pose, setPose] = useState<Pose>("typing");
+  const [actionPose, setActionPose] = useState<ActionPose>(null);
+  const [coffeeBurst, setCoffeeBurst] = useState(false);
+  const [heartBurst, setHeartBurst] = useState(0);
+  const [, setPetCount] = useState(0);
+  const [lockUnlocked, setLockUnlocked] = useState(false);
+  const [cameraFlash, setCameraFlash] = useState(false);
+  const [toast, setToast] = useState<ToastState | null>(null);
+  const [parallax, setParallax] = useState({ x: 0, y: 0 });
+
+  const actionTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const scrollTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const toastTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const cameraTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  // Restore saved animation preference & detect reduced motion
   useEffect(() => {
-    const mq = window.matchMedia("(min-aspect-ratio: 4/3)");
-    const update = () => setWide(mq.matches);
-    update();
-    mq.addEventListener("change", update);
-    return () => mq.removeEventListener("change", update);
+    const saved = localStorage.getItem("ensor:anim-paused");
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (saved === "1" || (saved === null && reduce)) {
+      requestAnimationFrame(() => setAnimPaused(true));
+    }
   }, []);
 
-  const zoneLabel = (z: Zone) =>
-    z.egg ? t(`eggs.${z.egg}`) : z.id ? labels[z.id] : undefined;
+  // Auto-sync Day/Night with real Caracas time & fetch live El Hatillo weather
+  useEffect(() => {
+    const syncClock = () => {
+      if (manualLight) return;
+      const h = getCaracasHour();
+      setNight(h < 6 || h >= 18);
+    };
+    const raf = requestAnimationFrame(syncClock);
+    const id = setInterval(syncClock, 60_000);
+    return () => {
+      cancelAnimationFrame(raf);
+      clearInterval(id);
+    };
+  }, [manualLight]);
+
+  useEffect(() => {
+    let active = true;
+    const load = () => {
+      fetch("/api/weather")
+        .then((r) => (r.ok ? r.json() : null))
+        .then((data: CaracasWeatherPayload | null) => {
+          if (!active || !data) return;
+          setWeather(data);
+          if (!manualLight) {
+            setNight(!data.isDay);
+          }
+        })
+        .catch(() => {});
+    };
+    load();
+    const id = setInterval(load, 15 * 60_000);
+    return () => {
+      active = false;
+      clearInterval(id);
+    };
+  }, [manualLight]);
+
+  // Rich living room activity cycle (typing ↔ coffee ↔ laptop ↔ espresso ↔ switch ↔ Toffu)
+  useEffect(() => {
+    if (animPaused || actionPose) return;
+    let step = 0;
+    const sequence: { pose: Pose; ms: number }[] = [
+      { pose: "typing", ms: 4200 },
+      { pose: "coffee", ms: 3400 },
+      { pose: "laptop", ms: 3600 },
+      { pose: "espresso", ms: 3800 },
+      { pose: "typing", ms: 4000 },
+      { pose: "switch", ms: 3800 },
+      { pose: "toffu", ms: 3400 },
+      { pose: "idle", ms: 2600 },
+    ];
+    let timer: ReturnType<typeof setTimeout>;
+    const advance = () => {
+      const next = sequence[step % sequence.length];
+      step += 1;
+      setPose(next.pose);
+      timer = setTimeout(advance, next.ms);
+    };
+    timer = setTimeout(advance, 3800);
+    return () => clearTimeout(timer);
+  }, [animPaused, actionPose]);
+
+  useEffect(() => {
+    return () => {
+      if (actionTimerRef.current) clearTimeout(actionTimerRef.current);
+      if (scrollTimerRef.current) clearTimeout(scrollTimerRef.current);
+      if (toastTimerRef.current) clearTimeout(toastTimerRef.current);
+      if (cameraTimerRef.current) clearTimeout(cameraTimerRef.current);
+    };
+  }, []);
+
+  const pushToast = useCallback((text: string, cta?: HotspotId) => {
+    if (toastTimerRef.current) clearTimeout(toastTimerRef.current);
+    setToast({ key: Date.now(), text, cta });
+    toastTimerRef.current = setTimeout(() => setToast(null), 3200);
+  }, []);
+
+  const toggleNight = useCallback(() => {
+    setManualLight(true);
+    setNight((prev) => {
+      const next = !prev;
+      const tempPart =
+        weather?.ok && weather.tempC !== null ? ` · ${weather.tempC}°C` : "";
+      pushToast(
+        `${next ? t("room_hud.toast_night") : t("room_hud.toast_day")}${tempPart}`
+      );
+      return next;
+    });
+  }, [pushToast, t, weather]);
+
+  const handleClockClick = useCallback(() => {
+    if (manualLight) {
+      setManualLight(false);
+      const isDayNow =
+        weather?.ok ? weather.isDay : getCaracasHour() >= 6 && getCaracasHour() < 18;
+      setNight(!isDayNow);
+      pushToast(t("room_hud.toast_auto_sync"));
+    } else {
+      toggleNight();
+    }
+  }, [manualLight, weather, pushToast, t, toggleNight]);
+
+  const startActionPose = useCallback((nextPose: Exclude<ActionPose, null>, ms: number) => {
+    setActionPose(nextPose);
+    setPose(nextPose);
+    if (actionTimerRef.current) clearTimeout(actionTimerRef.current);
+    actionTimerRef.current = setTimeout(() => {
+      setActionPose(null);
+      setCoffeeBurst(false);
+      setPose("typing");
+    }, ms);
+  }, []);
+
+  const triggerCoffee = useCallback(
+    (kind: "coffee" | "espresso") => {
+      setCoffeeBurst(true);
+      startActionPose(kind, 4000);
+      pushToast(t("room_hud.toast_coffee"));
+    },
+    [pushToast, startActionPose, t]
+  );
+
+  const handleActivate = (key: string | null, tag?: string) => {
+    setActiveZone(key);
+    setHotTag(tag ?? null);
+  };
+
+  const handleTrigger = (zone: Zone, zoneKey: string) => {
+    setBurstKey(zoneKey);
+    setTimeout(() => setBurstKey((cur) => (cur === zoneKey ? null : cur)), 580);
+
+    // Sound effects
+    if (zone.sfx === "woof") playWoof();
+    if (zone.sfx === "coffee") playPour();
+    if (zone.sfx === "typing") playTyping();
+    if (zone.sfx === "nintendo") playNintendo();
+    if (zone.sfx === "xbox") playXbox();
+    if (zone.sfx === "bulb") playBulb();
+    if (zone.sfx === "plug") playPlug();
+    if (zone.sfx === "boot") playBoot();
+    if (zone.sfx === "tiger") playTiger();
+    if (zone.sfx === "lock") playLock();
+
+    // Stateful living reactions on eggs/devices
+    if (zone.egg === "bulbs") {
+      setManualLight(true);
+      setNight((prev) => {
+        const next = !prev;
+        pushToast(
+          next ? t("room_hud.toast_bulbs_night") : t("room_hud.toast_bulbs_day"),
+          "iot"
+        );
+        return next;
+      });
+      return;
+    }
+
+    if (zone.egg === "window") {
+      toggleNight();
+      return;
+    }
+
+    if (zone.egg === "machine") {
+      triggerCoffee("espresso");
+      return;
+    }
+
+    if (zone.egg === "redsox") {
+      triggerCoffee("coffee");
+      return;
+    }
+
+    if (zone.id === "fun") {
+      startActionPose("switch", 3800);
+      onHotspot("fun");
+      return;
+    }
+
+    if (zone.egg === "schnauzer") {
+      startActionPose("toffu", 3800);
+      setHeartBurst((n) => n + 1);
+      setPetCount((n) => {
+        const next = n + 1;
+        pushToast(t("room_hud.toast_toffu", { count: next }));
+        return next;
+      });
+      setTimeout(() => setHeartBurst(0), 1600);
+      return;
+    }
+
+    if (zone.id === "contact") {
+      startActionPose("laptop", 2600);
+      pushToast(t("room_hud.toast_laptop"));
+      if (scrollTimerRef.current) clearTimeout(scrollTimerRef.current);
+      scrollTimerRef.current = setTimeout(() => onHotspot("contact"), 1150);
+      return;
+    }
+
+    if (zone.id === "dev" || zone.id === "server") {
+      if (zone.id === "dev") setPose("typing");
+      pushToast(`${labels[zone.id]} ↓`);
+      if (scrollTimerRef.current) clearTimeout(scrollTimerRef.current);
+      const targetId = zone.id;
+      scrollTimerRef.current = setTimeout(() => onHotspot(targetId), 420);
+      return;
+    }
+
+    if (zone.egg === "lock") {
+      setLockUnlocked((prev) => {
+        const next = !prev;
+        pushToast(
+          next ? t("room_hud.toast_unlock") : t("room_hud.toast_lock"),
+          "iot"
+        );
+        return next;
+      });
+      return;
+    }
+
+    if (zone.egg === "camera") {
+      setCameraFlash(true);
+      pushToast(t("room_hud.toast_camera"), "iot");
+      if (cameraTimerRef.current) clearTimeout(cameraTimerRef.current);
+      cameraTimerRef.current = setTimeout(() => setCameraFlash(false), 2400);
+      return;
+    }
+
+    if (zone.egg === "plugs" || zone.egg === "humidity") {
+      pushToast(t(`eggs.${zone.egg}`), "iot");
+      return;
+    }
+
+    if (
+      zone.egg === "tigre" ||
+      zone.egg === "linux" ||
+      zone.egg === "hp" ||
+      zone.egg === "xbox"
+    ) {
+      pushToast(t(`eggs.${zone.egg}`));
+      return;
+    }
+
+    if (zone.id) {
+      if (zone.id !== "about" && zone.id !== "me") {
+        pushToast(`${labels[zone.id]} ↓`);
+      }
+      onHotspot(zone.id);
+    } else if (zone.cta) {
+      onHotspot(zone.cta);
+    } else if (zone.link === "/proyectos") {
+      pushToast(`${t("eggs.baul")} ↓`);
+      onScrollProjects();
+    } else {
+      setActiveZone(zoneKey);
+    }
+  };
+
+  // Subtle mouse parallax on desktop fine pointers
+  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (animPaused) return;
+    if (!window.matchMedia("(pointer: fine)").matches) return;
+    const nx = e.clientX / window.innerWidth - 0.5;
+    const ny = e.clientY / window.innerHeight - 0.5;
+    setParallax({ x: -nx * 10, y: -ny * 7 });
+  };
+
+  const handleMouseLeave = () => {
+    setParallax({ x: 0, y: 0 });
+  };
+
+  const zoneLabel = (z: Zone) => {
+    if (z.egg) return t(`eggs.${z.egg}`);
+    if (z.id === "me") return t("room_hud.hover_me");
+    if (z.id === "about") return t("room_hud.hover_about");
+    return z.id ? labels[z.id] : undefined;
+  };
+
+  const zoneTag = (z: Zone): string => {
+    if (z.link === "/proyectos") return t("room_hud.tags.projects");
+    if (z.cta === "iot") return t("room_hud.tags.iot");
+    if (z.id) return t(`room_hud.tags.${z.id}`);
+    return t("room_hud.tags.egg");
+  };
+
+  const zoneCta = (z: Zone): string | undefined => {
+    if (z.link) return t("eggs.go_projects");
+    if (z.cta) return t("eggs.cta");
+    if (z.id === "me" || z.id === "about" || z.id === "fun")
+      return t("room_hud.click_read");
+    if (z.id) return t("room_hud.click_open");
+    if (
+      z.egg === "bulbs" ||
+      z.egg === "window" ||
+      z.egg === "machine" ||
+      z.egg === "redsox" ||
+      z.egg === "schnauzer" ||
+      z.egg === "lock" ||
+      z.egg === "camera"
+    ) {
+      return t("room_hud.click_interact");
+    }
+    return undefined;
+  };
 
   const renderZones = (zones: Zone[], prefix: string) =>
     zones.map((z, i) => {
@@ -182,78 +567,201 @@ export default function RoomScene({ onHotspot, labels }: RoomSceneProps) {
           zone={z}
           zoneKey={key}
           label={zoneLabel(z)}
+          tagLabel={zoneTag(z)}
           floatLabel={
             z.float && (z.id ?? z.egg) ? t(`float.${z.id ?? z.egg}`) : undefined
           }
-          ctaHint={z.link ? t("eggs.go_projects") : z.cta ? t("eggs.cta") : undefined}
+          ctaHint={zoneCta(z)}
           active={activeZone === key}
-          onActivate={setActiveZone}
-          onHotspot={onHotspot}
+          bursting={burstKey === key}
+          onActivate={handleActivate}
+          onTrigger={handleTrigger}
         />
       );
     });
 
+  const parallaxStyle = animPaused
+    ? undefined
+    : {
+        transform: `translate3d(${parallax.x}px, ${parallax.y}px, 0) scale(1.022)`,
+        transition: "transform 260ms ease-out",
+      };
+
   return (
-    <div className="relative h-dvh w-full overflow-hidden">
-      {/* desktop scene — shown on landscape-ish viewports; the inner box
-          covers the screen at the image's aspect ratio (crops, never
-          stretches) so %-positioned zones stay aligned */}
-      <div className="absolute top-1/2 left-1/2 hidden aspect-[16/9] w-[max(100vw,177.78dvh)] -translate-x-1/2 -translate-y-1/2 [@media(min-aspect-ratio:4/3)]:block">
-        <Image
-          src="/room-desktop-4x.jpg"
-          alt="La habitación de Ensor: escritorio con doble monitor, rack de servidor, dispositivos de domótica y su Schnauzer"
-          fill
-          priority
-          unoptimized
-          className="object-cover"
-        />
-        {/* ambient video plays once over the still image, then unmounts —
-            the last frame ≈ the artwork so the handoff is invisible.
-            object-fill keeps %-based hotspot zones aligned; hidden for
-            reduced-motion users. Only mounted on wide viewports */}
-        {wide === true && !videoDone && (
-          <video
-            autoPlay
-            muted
-            playsInline
-            disablePictureInPicture
-            onEnded={markVideoDone}
-            onError={markVideoDone}
-            className="absolute inset-0 h-full w-full object-fill motion-reduce:hidden"
-          >
-            <source src="/room-loop.mp4" type="video/mp4" />
-          </video>
-        )}
-        {renderZones(DESKTOP_ZONES, "d")}
-        <Markers zones={DESKTOP_ZONES} />
+    <div
+      className={`relative h-dvh w-full overflow-hidden bg-ink ${
+        animPaused ? "room-anim-paused" : ""
+      }`}
+      onMouseMove={handleMouseMove}
+      onMouseLeave={handleMouseLeave}
+    >
+      {/* Subtle top/bottom vignette so HUD and header always stay super legible */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-x-0 top-0 z-10 h-28 bg-gradient-to-b from-ink/65 to-transparent"
+      />
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-28 bg-gradient-to-t from-ink/80 to-transparent"
+      />
+
+      {/* DESKTOP LIVING SCENE */}
+      <div
+        className="absolute top-1/2 left-1/2 hidden aspect-[16/9] w-[max(100vw,177.78dvh)] -translate-x-1/2 -translate-y-1/2 [@media(min-aspect-ratio:4/3)]:block"
+      >
+        <div className="relative h-full w-full" style={parallaxStyle}>
+          {/* Base idle pose */}
+          <Image
+            src="/room-desktop-4x.jpg"
+            alt={t("room_hud.img_alt_desktop")}
+            fill
+            priority
+            unoptimized
+            className="object-cover"
+          />
+
+          {/* Living activity layers (smooth 550ms crossfade across all 7 scenes) */}
+          {(
+            [
+              ["typing", "/room-desktop-typing.jpg"],
+              ["coffee", "/room-desktop-coffee.jpg"],
+              ["laptop", "/room-desktop-laptop.jpg"],
+              ["espresso", "/room-desktop-espresso.jpg"],
+              ["switch", "/room-desktop-switch.jpg"],
+              ["toffu", "/room-desktop-toffu.jpg"],
+            ] as const
+          ).map(([key, src]) => {
+            const isAction = actionPose === key;
+            const isCycle = !night && !actionPose && pose === key;
+            const show = isAction || isCycle;
+            return (
+              <Image
+                key={key}
+                src={src}
+                alt=""
+                aria-hidden
+                fill
+                unoptimized
+                className={`object-cover transition-opacity duration-500 ${
+                  show
+                    ? night && isAction
+                      ? "z-[2] opacity-100 brightness-[0.76] contrast-[1.06] saturate-[0.95]"
+                      : "opacity-100"
+                    : "opacity-0"
+                }`}
+              />
+            );
+          })}
+
+          {/* Night coding mode full scene crossfade */}
+          <Image
+            src="/room-desktop-night.jpg"
+            alt=""
+            aria-hidden
+            fill
+            unoptimized
+            className={`object-cover transition-opacity duration-700 ${
+              night && !actionPose ? "z-[1] opacity-100" : "opacity-0"
+            }`}
+          />
+
+          {/* Ambient pixel lights, steam, clouds, stars, RGB wash & Toffu hearts */}
+          <RoomAmbient
+            variant="desktop"
+            night={night}
+            rgbMode="subtle"
+            hotZone={hotTag}
+            coffeeBurst={coffeeBurst}
+            heartBurst={heartBurst}
+            lockUnlocked={lockUnlocked}
+            cameraFlash={cameraFlash}
+          />
+
+          {renderZones(DESKTOP_ZONES, "d")}
+          <Markers zones={DESKTOP_ZONES} prefix="d" activeZone={activeZone} />
+        </div>
       </div>
 
-      {/* mobile scene — portrait-ish viewports */}
+      {/* MOBILE / NARROW LIVING SCENE */}
       <div className="absolute top-1/2 left-1/2 aspect-[9/16] w-[max(100vw,56.25dvh)] -translate-x-1/2 -translate-y-1/2 [@media(min-aspect-ratio:4/3)]:hidden">
         <Image
           src="/room-mobile-4x.jpg"
-          alt="La habitación de Ensor en versión vertical"
+          alt={t("room_hud.img_alt_mobile")}
           fill
           priority
           unoptimized
           className="object-cover"
         />
-        {wide === false && !videoDone && (
-          <video
-            autoPlay
-            muted
-            playsInline
-            disablePictureInPicture
-            onEnded={markVideoDone}
-            onError={markVideoDone}
-            className="absolute inset-0 h-full w-full object-fill motion-reduce:hidden"
-          >
-            <source src="/room-loop-mobile.mp4" type="video/mp4" />
-          </video>
-        )}
+        <Image
+          src="/room-mobile-typing.jpg"
+          alt=""
+          aria-hidden
+          fill
+          unoptimized
+          className={`object-cover transition-opacity duration-300 ${
+            !night && (pose === "typing" || pose === "coffee")
+              ? "opacity-100"
+              : "opacity-0"
+          }`}
+        />
+        <Image
+          src="/room-mobile-night.jpg"
+          alt=""
+          aria-hidden
+          fill
+          unoptimized
+          className={`object-cover transition-opacity duration-700 ${
+            night ? "opacity-100" : "opacity-0"
+          }`}
+        />
+
+        <RoomAmbient
+          variant="mobile"
+          night={night}
+          rgbMode="subtle"
+          hotZone={hotTag}
+          coffeeBurst={coffeeBurst}
+          heartBurst={heartBurst}
+          lockUnlocked={lockUnlocked}
+          cameraFlash={cameraFlash}
+        />
+
         {renderZones(MOBILE_ZONES, "m")}
-        <Markers zones={MOBILE_ZONES} />
+        <Markers zones={MOBILE_ZONES} prefix="m" activeZone={activeZone} />
       </div>
+
+      {/* Live Caracas clock + weather + AUTO/MANUAL sync pill */}
+      <CaracasClock
+        weather={weather}
+        night={night}
+        manualLight={manualLight}
+        onClick={handleClockClick}
+      />
+
+      {/* Live interaction toast */}
+      {toast && (
+        <div
+          key={toast.key}
+          role="status"
+          className="room-toast pixel-border-amber absolute top-20 left-1/2 z-30 flex max-w-[90vw] items-center gap-3 bg-ink/95 px-4 py-2 backdrop-blur-sm"
+        >
+          <span className="font-term text-base text-fg sm:text-lg">
+            {toast.text}
+          </span>
+          {toast.cta && (
+            <button
+              type="button"
+              onClick={() => {
+                setToast(null);
+                onHotspot(toast.cta!);
+              }}
+              className="font-pixel shrink-0 bg-amber px-2 py-1 text-[0.42rem] text-ink hover:opacity-90"
+            >
+              {t("room_hud.view_more")}
+            </button>
+          )}
+        </div>
+      )}
     </div>
   );
 }

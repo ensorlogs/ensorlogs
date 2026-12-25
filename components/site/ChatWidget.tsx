@@ -102,20 +102,20 @@ export default function ChatWidget() {
   }
 
   const inputCls =
-    "font-term w-full border-2 border-line bg-ink-2 px-2.5 py-1.5 text-base text-fg outline-none focus:border-amber placeholder:text-dim/60";
+    "font-term w-full border-2 border-[#18181b] bg-[#ece7db] px-2.5 py-1.5 text-base text-[#111114] outline-none focus:border-[#b45309] placeholder:text-[#5c5952]";
 
   return (
     <>
       <button
         onClick={() => setOpen((v) => !v)}
         aria-label={open ? t("close") : t("open")}
-        className="pixel-border font-pixel fixed bottom-16 right-4 z-50 flex items-center gap-2 bg-ink/90 py-1.5 pl-1.5 pr-3 text-[0.6rem] leading-tight text-amber backdrop-blur-sm transition-colors hover:bg-panel"
+        className="font-pixel fixed right-4 bottom-16 z-50 flex cursor-pointer items-center gap-2 border-2 border-[#18181b] bg-[#ffffff] py-1.5 pr-3 pl-1.5 text-[0.6rem] leading-tight text-[#111114] shadow-[4px_4px_0_0_#18181b] transition-colors hover:bg-[#ffb000]"
       >
         {open ? (
           <span className="px-2 py-1.5">×</span>
         ) : (
           <>
-            <span className="relative block h-8 w-8 overflow-hidden">
+            <span className="relative block h-8 w-8 overflow-hidden border border-[#18181b]">
               <Image
                 src="/ensor-avatar.webp"
                 alt=""
@@ -131,8 +131,8 @@ export default function ChatWidget() {
                 <br />
                 {t("open_b")}
               </span>
-              <span className="flex items-center gap-1 text-[0.45rem] text-phosphor">
-                <span className="animate-blink inline-block h-1.5 w-1.5 bg-phosphor" />
+              <span className="flex items-center gap-1 text-[0.45rem] text-[#0d8a42]">
+                <span className="animate-blink inline-block h-1.5 w-1.5 bg-[#16a34a]" />
                 {t("online")}
               </span>
             </span>
@@ -141,22 +141,22 @@ export default function ChatWidget() {
       </button>
 
       {open && (
-        <div className="pixel-border fixed bottom-32 right-4 z-50 flex h-[28rem] w-[min(23rem,calc(100vw-2rem))] flex-col bg-ink/95 backdrop-blur-md">
-          <div className="font-pixel border-line flex items-center justify-between border-b-2 bg-amber px-3 py-2 text-[0.55rem] text-ink">
+        <div className="landing-light pixel-border fixed right-4 bottom-32 z-50 flex h-[28rem] w-[min(23rem,calc(100vw-2rem))] flex-col bg-[#f6f3eb]">
+          <div className="font-pixel flex items-center justify-between border-b-2 border-[#18181b] bg-[#ffb000] px-3 py-2 text-[0.55rem] text-[#111114]">
             <span>ENSOR.AI</span>
             <span className="flex items-center gap-1.5">
-              <span className="inline-block h-1.5 w-1.5 animate-pulse rounded-full bg-phosphor" />
+              <span className="inline-block h-1.5 w-1.5 animate-pulse rounded-full bg-[#16a34a]" />
               {t("online")}
             </span>
           </div>
 
           {!showLead && (
-            <div className="border-line flex flex-wrap gap-1.5 border-b-2 px-2 py-2">
+            <div className="flex flex-wrap gap-1.5 border-b-2 border-[#d4cec0] bg-[#ffffff] px-2 py-2">
               {QUICK_LINKS.map((l) => (
                 <Link
                   key={l.key}
                   href={l.href}
-                  className="font-term border-line bg-ink-2 text-dim hover:border-amber hover:text-amber border px-2 py-0.5 text-sm transition-colors"
+                  className="font-term border border-[#18181b] bg-[#ece7db] px-2 py-0.5 text-sm text-[#111114] transition-colors hover:bg-[#ffb000]"
                 >
                   {t(`quick.${l.key}`)}
                 </Link>
@@ -226,14 +226,14 @@ export default function ChatWidget() {
                 {msgs.map((m, i) => (
                   <div
                     key={i}
-                    className={`font-term max-w-[85%] px-3 py-2 text-base leading-snug ${
+                    className={`font-term max-w-[85%] border-2 px-3 py-2 text-base leading-snug text-[#111114] ${
                       m.role === "user"
-                        ? "border-line ml-auto border-2 bg-panel-2 text-fg"
-                        : "border-phosphor/40 bg-panel mr-auto border-2 text-fg"
+                        ? "ml-auto border-[#18181b] bg-[#ffb000]/25"
+                        : "mr-auto border-[#18181b] bg-[#ffffff] shadow-[3px_3px_0_0_#18181b]"
                     }`}
                   >
                     {m.role === "assistant" && (
-                      <span className="font-pixel mb-1 block text-[0.45rem] text-phosphor">
+                      <span className="font-pixel mb-1 block text-[0.45rem] text-[#111114]">
                         ENSOR.AI
                       </span>
                     )}
@@ -241,8 +241,8 @@ export default function ChatWidget() {
                   </div>
                 ))}
                 {busy && (
-                  <div className="font-term border-phosphor/40 bg-panel mr-auto max-w-[85%] border-2 px-3 py-2 text-base text-dim">
-                    <span className="font-pixel mb-1 block text-[0.45rem] text-phosphor">
+                  <div className="font-term mr-auto max-w-[85%] border-2 border-[#18181b] bg-[#ffffff] px-3 py-2 text-base text-[#4c4a45]">
+                    <span className="font-pixel mb-1 block text-[0.45rem] text-[#111114]">
                       ENSOR.AI
                     </span>
                     {t("typing")}
@@ -251,7 +251,7 @@ export default function ChatWidget() {
                 {!leadDone && (
                   <button
                     onClick={() => setShowLead(true)}
-                    className="font-pixel pixel-border mx-auto block border-amber bg-ink-2 px-4 py-2 text-[0.5rem] text-amber transition-colors hover:bg-amber hover:text-ink"
+                    className="font-pixel mx-auto block cursor-pointer border-2 border-[#18181b] bg-[#ffb000] px-4 py-2 text-[0.5rem] text-[#111114] shadow-[3px_3px_0_0_#18181b] transition-transform hover:-translate-y-0.5"
                   >
                     📋 {t("lead_cta")}
                   </button>
@@ -260,19 +260,19 @@ export default function ChatWidget() {
 
               <form
                 onSubmit={send}
-                className="border-line flex gap-2 border-t-2 p-2"
+                className="flex gap-2 border-t-2 border-[#18181b] bg-[#ffffff] p-2"
               >
                 <input
                   value={input}
                   onChange={(e) => setInput(e.target.value)}
                   placeholder={t("placeholder")}
                   maxLength={500}
-                  className="font-term border-line bg-ink-2 min-w-0 flex-1 border-2 px-3 py-2 text-lg text-fg outline-none placeholder:text-dim/60 focus:border-amber"
+                  className="font-term min-w-0 flex-1 border-2 border-[#18181b] bg-[#ece7db] px-3 py-2 text-lg text-[#111114] outline-none placeholder:text-[#5c5952] focus:bg-[#ffffff]"
                 />
                 <button
                   type="submit"
                   disabled={busy || !input.trim()}
-                  className="font-pixel pixel-border-amber bg-amber px-3 text-[0.55rem] text-ink disabled:opacity-50"
+                  className="font-pixel cursor-pointer border-2 border-[#18181b] bg-[#ffb000] px-3 text-[0.55rem] text-[#111114] shadow-[2px_2px_0_0_#18181b] disabled:opacity-50"
                 >
                   →
                 </button>

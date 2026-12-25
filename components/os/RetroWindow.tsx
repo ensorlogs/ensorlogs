@@ -45,7 +45,7 @@ export default function RetroWindow({
           transition={{ duration: 0.15 }}
         >
           <div
-            className="absolute inset-0 bg-ink/80 backdrop-blur-[2px]"
+            className="absolute inset-0 bg-[#141418]/55 backdrop-blur-[2px]"
             onClick={onClose}
             aria-hidden
           />
@@ -55,23 +55,25 @@ export default function RetroWindow({
             aria-modal="true"
             aria-label={title}
             tabIndex={-1}
-            className="pixel-border-amber relative w-full max-w-lg bg-panel outline-none"
-            initial={{ scale: 0.9, y: 24, opacity: 0 }}
+            className="landing-light relative w-full max-w-lg border-2 border-[#18181b] bg-[#ffffff] text-[#111114] shadow-[6px_6px_0_0_#18181b] outline-none"
+            initial={{ scale: 0.92, y: 20, opacity: 0 }}
             animate={{ scale: 1, y: 0, opacity: 1 }}
-            exit={{ scale: 0.94, y: 12, opacity: 0 }}
+            exit={{ scale: 0.95, y: 10, opacity: 0 }}
             transition={{ type: "spring", stiffness: 400, damping: 30 }}
           >
-            <div className="retro-titlebar flex items-center justify-between px-3 py-2">
+            <div className="font-pixel flex items-center justify-between border-b-2 border-[#18181b] bg-[#ffb000] px-3 py-2 text-[0.6rem] tracking-wider text-[#111114] uppercase">
               <span className="truncate">{title}</span>
               <button
                 onClick={onClose}
                 aria-label={t("close")}
-                className="ml-3 flex h-5 w-5 shrink-0 items-center justify-center border-2 border-ink bg-ink text-amber transition-colors hover:bg-panel-2"
+                className="ml-3 flex h-5 w-5 shrink-0 cursor-pointer items-center justify-center border-2 border-[#18181b] bg-[#ffffff] text-[#111114] transition-colors hover:bg-[#ece7db]"
               >
                 ×
               </button>
             </div>
-            <div className="max-h-[70vh] overflow-y-auto p-5">{children}</div>
+            <div className="max-h-[70vh] overflow-y-auto bg-[#ffffff] p-5 text-[#111114]">
+              {children}
+            </div>
           </motion.div>
         </motion.div>
       )}

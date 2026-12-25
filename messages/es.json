@@ -18,9 +18,9 @@
     "eventos": "Eventos"
   },
   "hero": {
-    "hint_desktop": "Explora la habitación: cada punto brillante abre algo",
-    "hint_mobile": "Toca los puntos brillantes de la habitación",
-    "scroll_hint": "baja para ver los logs"
+    "hint_desktop": "Explora la habitación: cada objeto reacciona o abre algo",
+    "hint_mobile": "Toca los puntos y objetos de la habitación",
+    "scroll_hint": "explorar servicios"
   },
   "hotspots": {
     "about": {
@@ -143,6 +143,7 @@
     "empty": "No hay logs publicados todavía.",
     "search": "Buscar en la bitácora…",
     "allcats": "Todos",
+    "text_filter": "texto",
     "no_results": "Nada por aquí — prueba otra búsqueda.",
     "published": "Publicado",
     "back": "← Volver a logs",
@@ -367,5 +368,230 @@
     "contact": "ESCRÍBEME",
     "me": "¿QUIÉN SOY?",
     "baul": "MIS PROYECTOS"
+  },
+  "room_hud": {
+    "status_online": "ENSOR: ONLINE",
+    "status_coding": "ENSOR: CODIFICANDO",
+    "status_break": "ENSOR: PAUSA CAFÉ",
+    "status_coffee": "PREPARANDO CAFÉ ☕",
+    "status_laptop": "ESCRIBIENDO EN MACBOOK 💻",
+    "status_toffu": "TOFFU: WOOF! 🐾",
+    "status_night": "MODO NOCHE 🌙",
+    "day": "Cambiar a modo día",
+    "night": "Cambiar a modo noche",
+    "day_short": "DÍA",
+    "night_short": "NOCHE",
+    "live_short": "VIVO",
+    "pause_short": "PAUSA",
+    "img_alt_desktop": "La habitación de Ensor: escritorio con doble monitor, rack de servidor, dispositivos de domótica y su Schnauzer",
+    "img_alt_mobile": "La habitación de Ensor en versión vertical",
+    "rgb": "Cambiar intensidad RGB",
+    "anim_play": "Reanudar animaciones",
+    "anim_pause": "Pausar animaciones",
+    "replay_video": "Ver video loop",
+    "explore_title": "ZONAS",
+    "explore_demo": "↓ Ver demo interactiva",
+    "view_more": "VER →",
+    "toast_night": "🌙 Modo coding nocturno activado — vista desde El Hatillo",
+    "toast_day": "☀️ Modo día activado — El Ávila despejado",
+    "toast_bulbs_night": "💡 Luces en escena nocturna + RGB encendido",
+    "toast_bulbs_day": "💡 Luces en escena de día",
+    "toast_coffee": "☕ Café recién colado en la taza de los Red Sox",
+    "toast_laptop": "💻 Escribiendo respuesta en la MacBook…",
+    "toast_toffu": "🐾 Toffu: ¡woof woof! Caricias: {count}",
+    "toast_lock": "🔐 Cerradura inteligente asegurada",
+    "toast_unlock": "🔓 Cerradura abierta — sin llaves",
+    "toast_camera": "📹 Cámara activa — detección de movimiento OK",
+    "click_open": "Clic para ir ↓",
+    "click_read": "Clic para leer →",
+    "hover_me": "Ensor — Ing. de Sistemas (+10 años en IA, web, apps y domótica)",
+    "hover_about": "El equipo — mi esposa Nina Marquina, Toffu y yo ❤️",
+    "more_about": "Ver más sobre mí ↓",
+    "click_interact": "Clic para interactuar ⚡",
+    "auto_tag": "AUTO",
+    "manual_tag": "MANUAL",
+    "toast_auto_sync": "🕒 Sincronizado con el horario real de Caracas",
+    "weather": {
+      "clear": "Despejado",
+      "partly_cloudy": "Parcialmente nublado",
+      "cloudy": "Nublado",
+      "fog": "Neblina",
+      "drizzle": "Llovizna",
+      "rain": "Lluvia",
+      "storm": "Tormenta"
+    },
+    "tags": {
+      "me": "BIO",
+      "about": "EQUIPO",
+      "dev": "SERVICIO",
+      "server": "INFRA",
+      "iot": "DOMÓTICA",
+      "fun": "GAMING",
+      "contact": "CONTACTO",
+      "logs": "BITÁCORA",
+      "newsletter": "BOLETÍN",
+      "projects": "PORTAFOLIO",
+      "egg": "EASTER EGG"
+    }
+  },
+  "section_nav": {
+    "aria": "Navegación de secciones",
+    "room": "HABITACIÓN",
+    "services": "SERVICIOS",
+    "projects": "PROYECTOS",
+    "experience": "EXPERIENCIA",
+    "logs": "LOGS",
+    "about": "SOBRE MÍ",
+    "contact": "CONTACTO"
+  },
+  "experience_showcase": {
+    "kicker": "> cat ~/trayectoria.log",
+    "title": "10+ AÑOS EN SISTEMAS & COMUNIDAD",
+    "subtitle": "Operaciones IT en Punta Cana, desarrollo, docencia universitaria y charlas compartiendo software libre e IA.",
+    "stat_years": "años en tecnología",
+    "stat_places": "presencial y remoto",
+    "stat_events": "eventos y talleres",
+    "cta_all": "Ver experiencia completa",
+    "cta_invite": "Invítame a tu evento"
+  },
+  "about_section": {
+    "kicker": "> cat ~/ensor.bio",
+    "title": "QUIÉN SOY & MI EQUIPO",
+    "subtitle": "Más que código: mi historia, mi familia, mis gustos geek y por qué todo corre en mi propio servidor.",
+    "tabs": {
+      "me": "BIO",
+      "about": "FAMILIA",
+      "fun": "GAMER"
+    }
+  },
+  "services_showcase": {
+    "kicker": "> ./servicios --interactivo",
+    "title": "SERVICIOS & SOLUCIONES",
+    "subtitle": "Prueba cómo trabajo cada área: tecnología práctica, IA aplicada y sistemas que realmente ahorran tiempo.",
+    "cta": "Solicitar este servicio →",
+    "tabs": {
+      "ia": {
+        "short": "IA & Agentes",
+        "window_title": "AI_AGENTS.EXE",
+        "heading": "IA aplicada y automatización real",
+        "desc": "Agentes que atienden clientes, califican leads y conectan tus herramientas sin depender de trabajo manual.",
+        "b1": "Agentes IA para WhatsApp, Instagram y web",
+        "b2": "Flujos automatizados con n8n e integraciones API",
+        "b3": "Rescate y pase a producción de apps hechas con IA",
+        "b4": "Formación práctica de IA para equipos"
+      },
+      "web": {
+        "short": "Web & Apps",
+        "window_title": "WEB_STUDIO.EXE",
+        "heading": "Webs, plataformas y apps a medida",
+        "desc": "Sitios rápidos, bilingües y orientados a conversión — conectados a tu CRM, cotizador y analítica.",
+        "b1": "Next.js, React, Angular y WordPress profesional",
+        "b2": "CRMs, cotizadores interactivos y portales B2B",
+        "b3": "Dashboards SQL / Power BI en tiempo real",
+        "b4": "SEO técnico, seguridad y rendimiento"
+      },
+      "iot": {
+        "short": "Domótica & IoT",
+        "window_title": "DOMOTICA.SYS",
+        "heading": "Espacios inteligentes 100% locales",
+        "desc": "Todo lo que ves en mi habitación funciona con Home Assistant. Así lo configuro para casas, oficinas y alquileres.",
+        "b1": "Escenas de iluminación, clima y consumo",
+        "b2": "Sensores de humedad, temperatura y alertas",
+        "b3": "Cerraduras inteligentes, cámaras y redes",
+        "b4": "Local-first: funciona aunque se caiga internet"
+      },
+      "infra": {
+        "short": "Servidores",
+        "window_title": "HOMELAB.SYS",
+        "heading": "Servidores propios y self-hosting",
+        "desc": "Control total de tus datos sin suscripciones eternas: servidores locales, NAS, backups y modelos de IA privados.",
+        "b1": "Ubuntu Server + Docker + Nginx con SSL",
+        "b2": "Backups automáticos encriptados (local + nube)",
+        "b3": "NAS con TrueNAS para empresas y creativos",
+        "b4": "Modelos de IA local para privacidad total"
+      }
+    },
+    "demos": {
+      "ia": {
+        "run": "▶ EJECUTAR DEMO",
+        "running": "EJECUTANDO…",
+        "hint": "Pulsa ejecutar para simular un flujo real de atención con IA.",
+        "step1": "Mensaje entrante (WhatsApp)",
+        "step1_d": "\"Hola, busco cotizar una web + agente IA\"",
+        "step2": "Agente IA analiza y califica",
+        "step2_d": "Intención: alta · Servicio: Web + IA · Idioma: ES",
+        "step3": "n8n registra y notifica",
+        "step3_d": "Lead guardado en CRM + alerta enviada a Ensor",
+        "step4": "Respuesta instantánea al cliente",
+        "step4_d": "\"¡Listo! Agenda tu llamada aquí o dime tu plazo.\""
+      },
+      "web": {
+        "preview_base": "Arquitectura modular lista para escalar con métricas limpias.",
+        "preview_ai": "Asistente IA activo: atiende dudas y captura leads 24/7."
+      },
+      "iot": {
+        "lights": "Luces RGB",
+        "ac": "Clima / AC",
+        "lock": "Cerradura",
+        "plant": "Sensor planta",
+        "locked": "LOCK",
+        "unlocked": "OPEN",
+        "hint": "Toca cualquier tarjeta — reproduce sonido y actualiza consumo en vivo."
+      },
+      "infra": {
+        "hint": "Haz clic en un contenedor para inspeccionar su log en tiempo real."
+      }
+    }
+  },
+  "portfolio_showcase": {
+    "kicker": "> ls ~/proyectos --featured",
+    "title": "PORTAFOLIO & CASOS REALES",
+    "subtitle": "Proyectos desplegados en turismo, construcción, arquitectura y negocios en Venezuela, RD y remoto.",
+    "view_all": "Ver todos ({count})",
+    "quick_view": "VER DETALLE ↓",
+    "hide_detail": "OCULTAR ↑",
+    "open_case": "ABRIR CASO COMPLETO →",
+    "exp_title": "10+ AÑOS EN SISTEMAS & COMUNIDAD",
+    "exp_sub": "Operaciones IT en Punta Cana, desarrollo, docencia y charlas en software libre e IA.",
+    "exp_cta": "VER EXPERIENCIA →",
+    "filters": {
+      "all": "TODOS",
+      "proptech": "PROPTECH",
+      "web": "WEB & IA",
+      "infra": "INFRA & IT",
+      "arch": "ARQUITECTURA"
+    }
+  },
+  "home_contact": {
+    "kicker": "> ./contactar.sh",
+    "title": "TRABAJEMOS JUNTOS",
+    "subtitle": "Sin vueltas: escríbeme directo por WhatsApp y cuéntame tu idea o proyecto.",
+    "wa_pitch": "Respondo directo por WhatsApp para cotizaciones, proyectos web, IA, domótica o invitaciones a eventos.",
+    "wa_cta": "ESCRIBIR POR WHATSAPP",
+    "wa_default_msg": "Hola Ensor, vi tu web y me gustaría conversar sobre un proyecto.",
+    "wa_quick_label": "1. ELIGE QUÉ NECESITAS Y ESCRÍBEME DIRECTO:",
+    "wa_note_label": "Detalle breve (opcional):",
+    "wa_note_placeholder": "Ej. web para mi negocio, agente de WhatsApp, fecha…",
+    "wa_topics": {
+      "web": "Web / App",
+      "web_msg": "Hola Ensor, quiero cotizar una web o aplicación.",
+      "ia": "IA & Agentes",
+      "ia_msg": "Hola Ensor, me interesa implementar IA o agentes en mi negocio.",
+      "domotica": "Domótica",
+      "domotica_msg": "Hola Ensor, quiero automatizar mi espacio con domótica.",
+      "infra": "Servidores",
+      "infra_msg": "Hola Ensor, me interesa montar un servidor o self-hosting.",
+      "eventos": "Charla / Taller",
+      "eventos_msg": "Hola Ensor, me gustaría invitarte a dar una charla o taller."
+    },
+    "show_form": "¿Prefieres enviar un formulario por correo? ▾",
+    "hide_form": "Ocultar formulario ▴",
+    "role": "Ing. de Sistemas · IA, Web & Domótica",
+    "bio": "De El Tigre a Punta Cana y hoy en El Hatillo. Más de 10 años construyendo tecnología que resuelve problemas reales.",
+    "family_note": "Vivo y construyo proyectos junto a mi esposa, la arquitecta",
+    "family_tail": "— y Toffu, nuestro Schnauzer guardián del deploy.",
+    "link_exp": "EXPERIENCIA",
+    "link_events": "CHARLAS",
+    "link_faq": "PREGUNTAS"
   }
 }

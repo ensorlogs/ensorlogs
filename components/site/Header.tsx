@@ -39,8 +39,9 @@ export default function Header() {
   }
 
   return (
-    <header className="fixed inset-x-0 top-0 z-40">
+    <header className="pointer-events-none fixed inset-x-0 top-0 z-40">
       <div className="flex items-center justify-end gap-2 px-4 py-3">
+        <div className="pointer-events-auto flex items-center gap-2">
         <Link
           href="/"
           className="pixel-border bg-ink/80 px-3 py-2 backdrop-blur-sm"
@@ -102,6 +103,7 @@ export default function Header() {
               </ul>
             </nav>
           )}
+        </div>
         </div>
       </div>
     </header>

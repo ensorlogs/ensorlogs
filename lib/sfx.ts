@@ -60,31 +60,32 @@ function bark(when: number, base: number) {
   noise.stop(when + dur);
 }
 
-let woofAudio: HTMLAudioElement | null = null;
-
 /**
- * Real schnauzer-style bark (CC0 sample) — falls back to the
- * synthesized woof if the file can't be loaded/played.
+ * Miniature Schnauzer double-bark ("arf-arf!"): snappy, alert, higher-pitched
+ * double yip using the CC0 sample with a crisp Schnauzer synth fallback.
  */
 export function playWoof() {
   try {
-    woofAudio ??= new Audio("/sfx/woof.mp3");
-    woofAudio.currentTime = 0;
-    woofAudio.playbackRate = 1.45; // pitched up — smaller, cuter schnauzer yip
-    woofAudio.volume = MASTER;
-    const p = woofAudio.play();
-    if (p) p.catch(() => synthWoof());
+    const playOne = (rate: number, vol: number) => {
+      const a = new Audio("/sfx/woof.mp3");
+      a.playbackRate = rate;
+      a.volume = vol;
+      const p = a.play();
+      if (p) p.catch(() => synthWoof());
+    };
+    playOne(1.85, MASTER * 0.95);
+    setTimeout(() => playOne(1.72, MASTER * 0.85), 210);
   } catch {
     synthWoof();
   }
 }
 
-/** Two quick synthesized "woof woof" barks (fallback). */
+/** Two quick, bright miniature-Schnauzer "arf! arf!" barks (fallback). */
 function synthWoof() {
   sfxCtx ??= new AudioContext();
   const now = sfxCtx.currentTime;
-  bark(now, 210);
-  bark(now + 0.22, 175);
+  bark(now, 310);
+  bark(now + 0.19, 275);
 }
 
 /** Coffee pouring — filtered noise with a couple of "glug" dips. */
@@ -199,6 +200,18 @@ export function playBoot() {
     // G4 B4 D5 G5 — warm swell, slow release
     blip(now + i * 0.1, f, 1.1 - i * 0.15, "sine", 0.07);
   }
+}
+
+/** Mechanical keyboard typing — 5 crisp, whisper-quiet tactile key clacks. */
+export function playTyping() {
+  sfxCtx ??= new AudioContext();
+  const now = sfxCtx.currentTime;
+  const offsets = [0, 0.075, 0.145, 0.23, 0.305];
+  offsets.forEach((off, i) => {
+    const pitch = 2100 + (i % 3) * 320;
+    noiseClick(now + off, pitch, 0.022, 0.28);
+    blip(now + off, 240 + (i % 2) * 35, 0.018, "triangle", 0.07);
+  });
 }
 
 let lockAudio: HTMLAudioElement | null = null;

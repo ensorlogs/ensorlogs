@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Script from "next/script";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
@@ -38,14 +38,31 @@ async function waitForTurnstileToken(form: HTMLFormElement) {
 export default function ContactForm() {
   const t = useTranslations("contact");
   const [status, setStatus] = useState<Status>("idle");
+  const [selectedType, setSelectedType] = useState<string>("web");
   const formRef = useRef<HTMLFormElement>(null);
-  // render timestamp for the time-trap (bots submit instantly)
-  const [t0] = useState(() => Date.now().toString());
-  // mini captcha — server validates a + b === answer
-  const [cap] = useState(() => ({
-    a: 2 + Math.floor(Math.random() * 8),
-    b: 2 + Math.floor(Math.random() * 8),
-  }));
+
+  useEffect(() => {
+    const handler = (e: Event) => {
+      const value = (e as CustomEvent<string>).detail;
+      if ((SERVICES as readonly string[]).includes(value)) {
+        setSelectedType(value);
+      }
+    };
+    window.addEventListener("ensor:select-service", handler);
+    return () => window.removeEventListener("ensor:select-service", handler);
+  }, []);
+  // render timestamp & mini captcha initialized after mount to avoid SSR hydration mismatch
+  const [t0, setT0] = useState("");
+  const [cap, setCap] = useState({ a: 3, b: 4 });
+  useEffect(() => {
+    requestAnimationFrame(() => {
+      setT0(Date.now().toString());
+      setCap({
+        a: 2 + Math.floor(Math.random() * 8),
+        b: 2 + Math.floor(Math.random() * 8),
+      });
+    });
+  }, []);
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -99,7 +116,8 @@ export default function ContactForm() {
                 type="radio"
                 name="type"
                 value={key}
-                defaultChecked={key === "web"}
+                checked={selectedType === key}
+                onChange={() => setSelectedType(key)}
                 className="peer sr-only"
               />
               <span className="font-term peer-checked:border-amber peer-checked:bg-panel peer-checked:text-amber block border-2 border-line bg-ink-2 px-3 py-2.5 text-center text-lg text-fg transition-colors hover:border-line-2">
@@ -223,12 +241,12 @@ export default function ContactForm() {
       <p className="font-term text-base text-dim sm:col-span-2">
         {t("whatsapp")}:{" "}
         <a
-          href="https://wa.me/34687227314"
+          href="https://wa.me/584146702915"
           target="_blank"
           rel="noopener noreferrer"
           className="text-phosphor underline decoration-dotted underline-offset-4"
         >
-          +34 687 227 314 →
+          WhatsApp →
         </a>
       </p>
     </form>
