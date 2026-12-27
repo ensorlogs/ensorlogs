@@ -397,10 +397,10 @@ export default function SpatialOverlay({
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 8 }}
             transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-            className={`pointer-events-auto fixed inset-x-0 bottom-0 top-[28dvh] flex flex-col overflow-y-auto px-5 pt-5 pb-20 text-[#f5f3ec] md:top-0 md:bottom-0 md:w-[56%] md:max-w-[780px] md:px-10 md:pt-16 ${
+            className={`pointer-events-auto fixed inset-x-0 bottom-0 top-[28dvh] flex flex-col overflow-y-auto px-5 pt-5 pb-20 text-[#f5f3ec] md:top-0 md:bottom-0 md:w-[56%] md:max-w-[780px] md:px-10 ${
               alignRight
-                ? "md:right-0 md:left-auto md:pb-28"
-                : "md:right-auto md:left-0 md:pb-12"
+                ? "md:right-0 md:left-auto md:pt-20 md:pb-28"
+                : "md:right-auto md:left-0 md:pt-16 md:pb-12"
             }`}
           >
             {/* Top Navigation Row inside Chapter (lalban.com style) */}

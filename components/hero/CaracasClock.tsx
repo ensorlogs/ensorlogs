@@ -68,7 +68,7 @@ export default function CaracasClock({
       type="button"
       onClick={onClick}
       title={manualLight ? t("toast_auto_sync") : t("night")}
-      className="pixel-border absolute top-3 left-3 z-20 flex cursor-pointer items-center gap-2 bg-ink/90 px-2.5 py-1.5 text-left backdrop-blur-md transition-colors hover:border-amber sm:top-auto sm:right-4 sm:bottom-3 sm:left-auto"
+      className="pixel-border absolute top-[4.15rem] right-4 z-20 flex cursor-pointer items-center gap-2 bg-ink/90 px-2.5 py-1.5 text-left backdrop-blur-md transition-colors hover:border-amber lg:top-auto lg:right-4 lg:bottom-3"
     >
       <span
         className={`h-1.5 w-1.5 shrink-0 rounded-full ${

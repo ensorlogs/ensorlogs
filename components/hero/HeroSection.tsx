@@ -194,18 +194,20 @@ export default function HeroSection({
         zoomView={zoomView}
       />
 
-      {/* Bottom Spatial Dock — 1-click access to every zoomed object without scrolling */}
+      {/* Spatial Navigation Dock:
+          - Desktop (lg+): top-left opposite ENSOR.LOGS header -> 100% clear of Toffu, clock & chat!
+          - Mobile/Tablet (<lg): ultra-compact single row on the open wooden floor below Toffu */}
       {!zoomView && (
         <nav
           aria-label={t("section_nav.aria")}
-          className="fixed bottom-3 left-1/2 z-30 flex max-w-[calc(100vw-1rem)] -translate-x-1/2 items-center gap-1.5 border-2 border-[#ffb000]/75 bg-[#111114]/92 px-2 py-1.5 shadow-[4px_4px_0_0_#000] backdrop-blur-md sm:gap-2 sm:px-3 sm:py-2"
+          className="fixed bottom-2 left-1/2 z-30 flex max-w-[calc(100vw-0.75rem)] -translate-x-1/2 items-center gap-1 border-2 border-[#ffb000]/75 bg-[#111114]/92 px-1.5 py-1 shadow-[4px_4px_0_0_#000] backdrop-blur-md sm:gap-1.5 sm:px-2 sm:py-1.5 lg:top-3 lg:bottom-auto lg:left-4 lg:translate-x-0"
         >
           {dockItems.map((item) => (
             <button
               key={item.id}
               type="button"
               onClick={() => openSpatial(item.id)}
-              className={`font-pixel flex shrink-0 cursor-pointer items-center gap-1.5 border-2 px-2.5 py-2 text-[0.38rem] tracking-wider transition-all sm:px-3 sm:text-[0.44rem] ${
+              className={`font-pixel flex shrink-0 cursor-pointer items-center gap-1.5 border-2 px-2 py-1.5 text-[0.35rem] tracking-wider transition-all sm:px-2.5 sm:py-2 sm:text-[0.42rem] ${
                 item.accent
                   ? "border-[#18181b] bg-[#ffb000] text-[#111114] shadow-[2px_2px_0_0_#000] hover:-translate-y-0.5 hover:bg-[#ffc436]"
                   : "border-[#2e2f38] bg-[#1a1b22] text-[#f5f3ec] hover:-translate-y-0.5 hover:border-[#ffb000] hover:text-[#ffb000]"
@@ -213,7 +215,7 @@ export default function HeroSection({
             >
               <PixelIcon
                 name={item.icon}
-                className="hidden h-3.5 w-3.5 shrink-0 sm:block"
+                className="hidden h-3.5 w-3.5 shrink-0 xl:block"
               />
               <span>{item.label}</span>
             </button>
