@@ -243,6 +243,7 @@ export default function RoomScene({
   const [manualLight, setManualLight] = useState(false);
   const [holiday, setHoliday] = useState(false);
   const [tourDone, setTourDone] = useState(false);
+  const [tourPausedByClick, setTourPausedByClick] = useState(false);
   const [weather, setWeather] = useState<CaracasWeatherPayload | null>(null);
   const [animPaused, setAnimPaused] = useState(false);
   const [pose, setPose] = useState<Pose>("idle");
@@ -259,6 +260,8 @@ export default function RoomScene({
   const scrollTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const toastTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const cameraTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const resumeTourTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const tourIdxRef = useRef(0);
 
   // Restore saved animation preference & detect reduced motion
   useEffect(() => {
@@ -308,12 +311,13 @@ export default function RoomScene({
 
   // Single-run showcase tour on entry:
   // 1. Opens calmly in real Caracas Day or Night for 5.5s so ambient details shine.
-  // 2. Plays every facet ONCE (Christmas if in season, coffee, MacBook, espresso, Switch, Toffu)
+  // 2. Plays every facet ONCE (Christmas if in season, typing, coffee, MacBook, espresso, Switch, Toffu)
   //    plus a brief peek at the opposite Day/Night mood.
-  // 3. Settles back on the real Caracas Day/Night mode and stops auto-cycling so the user
-  //    can explore and click objects without the room constantly changing on its own.
+  // 3. If the user clicks anything, pauses immediately so they never have to wait for the tour,
+  //    and resumes from the next step if they stop clicking for a few seconds.
+  // 4. Settles back on the real Caracas Day (native 4K idle) or Night mode and stops auto-cycling.
   useEffect(() => {
-    if (animPaused || actionPose || tourDone) return;
+    if (animPaused || actionPose || tourPausedByClick || tourDone) return;
 
     const realCaracasNight = weather?.ok
       ? !weather.isDay
@@ -337,26 +341,27 @@ export default function RoomScene({
         : []),
     ];
 
-    let idx = 0;
     let timer: ReturnType<typeof setTimeout>;
 
     const runStep = () => {
-      idx += 1;
-      if (idx >= steps.length) {
+      tourIdxRef.current += 1;
+      if (tourIdxRef.current >= steps.length) {
         if (!manualLight) setNight(realCaracasNight);
         setPose("idle");
         setTourDone(true);
         return;
       }
-      const next = steps[idx];
+      const next = steps[tourIdxRef.current];
       if (!manualLight) setNight(next.night);
       setPose(next.pose);
       timer = setTimeout(runStep, next.ms);
     };
 
-    timer = setTimeout(runStep, steps[0].ms);
+    const current = steps[Math.min(tourIdxRef.current, steps.length - 1)];
+    const initialDelay = tourIdxRef.current === 0 ? current.ms : 1800;
+    timer = setTimeout(runStep, initialDelay);
     return () => clearTimeout(timer);
-  }, [animPaused, actionPose, holiday, manualLight, tourDone, weather]);
+  }, [animPaused, actionPose, tourPausedByClick, holiday, manualLight, tourDone, weather]);
 
   useEffect(() => {
     return () => {
@@ -364,8 +369,21 @@ export default function RoomScene({
       if (scrollTimerRef.current) clearTimeout(scrollTimerRef.current);
       if (toastTimerRef.current) clearTimeout(toastTimerRef.current);
       if (cameraTimerRef.current) clearTimeout(cameraTimerRef.current);
+      if (resumeTourTimerRef.current) clearTimeout(resumeTourTimerRef.current);
     };
   }, []);
+
+  const pauseTourTemporarily = useCallback(
+    (resumeAfterMs = 7000) => {
+      if (tourDone) return;
+      setTourPausedByClick(true);
+      if (resumeTourTimerRef.current) clearTimeout(resumeTourTimerRef.current);
+      resumeTourTimerRef.current = setTimeout(() => {
+        setTourPausedByClick(false);
+      }, resumeAfterMs);
+    },
+    [tourDone]
+  );
 
   const pushToast = useCallback((text: string, cta?: HotspotId) => {
     if (toastTimerRef.current) clearTimeout(toastTimerRef.current);
@@ -387,6 +405,7 @@ export default function RoomScene({
   }, [pushToast, t, weather]);
 
   const handleClockClick = useCallback(() => {
+    pauseTourTemporarily(7000);
     if (manualLight) {
       setManualLight(false);
       const isDayNow =
@@ -396,18 +415,22 @@ export default function RoomScene({
     } else {
       toggleNight();
     }
-  }, [manualLight, weather, pushToast, t, toggleNight]);
+  }, [manualLight, weather, pushToast, t, toggleNight, pauseTourTemporarily]);
 
-  const startActionPose = useCallback((nextPose: Exclude<ActionPose, null>, ms: number) => {
-    setActionPose(nextPose);
-    setPose(nextPose);
-    if (actionTimerRef.current) clearTimeout(actionTimerRef.current);
-    actionTimerRef.current = setTimeout(() => {
-      setActionPose(null);
-      setCoffeeBurst(false);
-      setPose("typing");
-    }, ms);
-  }, []);
+  const startActionPose = useCallback(
+    (nextPose: Exclude<ActionPose, null>, ms: number) => {
+      pauseTourTemporarily(ms + 5000);
+      setActionPose(nextPose);
+      setPose(nextPose);
+      if (actionTimerRef.current) clearTimeout(actionTimerRef.current);
+      actionTimerRef.current = setTimeout(() => {
+        setActionPose(null);
+        setCoffeeBurst(false);
+        setPose("idle");
+      }, ms);
+    },
+    [pauseTourTemporarily]
+  );
 
   const triggerCoffee = useCallback(
     (kind: "coffee" | "espresso") => {
@@ -424,6 +447,7 @@ export default function RoomScene({
   };
 
   const handleTrigger = (zone: Zone, zoneKey: string) => {
+    pauseTourTemporarily(7000);
     setBurstKey(zoneKey);
     setTimeout(() => setBurstKey((cur) => (cur === zoneKey ? null : cur)), 580);
 
