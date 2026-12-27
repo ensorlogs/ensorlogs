@@ -245,7 +245,7 @@ export default function RoomScene({
   const [tourDone, setTourDone] = useState(false);
   const [weather, setWeather] = useState<CaracasWeatherPayload | null>(null);
   const [animPaused, setAnimPaused] = useState(false);
-  const [pose, setPose] = useState<Pose>("typing");
+  const [pose, setPose] = useState<Pose>("idle");
   const [actionPose, setActionPose] = useState<ActionPose>(null);
   const [coffeeBurst, setCoffeeBurst] = useState(false);
   const [heartBurst, setHeartBurst] = useState(0);
@@ -321,10 +321,11 @@ export default function RoomScene({
 
     type TourStep = { pose: Pose; night: boolean; ms: number };
     const steps: TourStep[] = [
-      // Start in real Caracas Day/Night
-      { pose: "typing", night: realCaracasNight, ms: 5500 },
+      // Start in real Caracas Day (native 4K idle) or Night
+      { pose: "idle", night: realCaracasNight, ms: 5500 },
       // Show all Day facets once
       ...(holiday ? [{ pose: "christmas" as const, night: false, ms: 3400 }] : []),
+      { pose: "typing", night: false, ms: 2600 },
       { pose: "coffee", night: false, ms: 2800 },
       { pose: "laptop", night: false, ms: 3000 },
       { pose: "espresso", night: false, ms: 3200 },
@@ -343,7 +344,7 @@ export default function RoomScene({
       idx += 1;
       if (idx >= steps.length) {
         if (!manualLight) setNight(realCaracasNight);
-        setPose("typing");
+        setPose("idle");
         setTourDone(true);
         return;
       }
@@ -732,30 +733,39 @@ export default function RoomScene({
           unoptimized
           className="object-cover"
         />
-        <Image
-          src="/room-mobile-typing.jpg"
-          alt=""
-          aria-hidden
-          fill
-          loading="eager"
-          unoptimized
-          className={`object-cover transition-opacity duration-200 ${
-            !night && pose !== "idle" && pose !== "christmas"
-              ? "z-[1] opacity-100"
-              : "opacity-0"
-          }`}
-        />
-        <Image
-          src="/room-mobile-christmas.jpg"
-          alt=""
-          aria-hidden
-          fill
-          loading="eager"
-          unoptimized
-          className={`object-cover transition-opacity duration-200 ${
-            !night && pose === "christmas" ? "z-[1] opacity-100" : "opacity-0"
-          }`}
-        />
+
+        {/* Living Day activity layers on mobile — same full showcase & click reactions as desktop */}
+        {(
+          [
+            ["christmas", "/room-mobile-christmas.jpg"],
+            ["typing", "/room-mobile-typing.jpg"],
+            ["coffee", "/room-mobile-coffee.jpg"],
+            ["laptop", "/room-mobile-laptop.jpg"],
+            ["espresso", "/room-mobile-espresso.jpg"],
+            ["switch", "/room-mobile-switch.jpg"],
+            ["toffu", "/room-mobile-toffu.jpg"],
+          ] as const
+        ).map(([key, src]) => {
+          const isAction = actionPose === key;
+          const isCycle = !night && !actionPose && pose === key;
+          const show = isAction || isCycle;
+          return (
+            <Image
+              key={key}
+              src={src}
+              alt=""
+              aria-hidden
+              fill
+              loading="eager"
+              unoptimized
+              className={`object-cover transition-opacity duration-200 ${
+                show ? (isAction ? "z-[3] opacity-100" : "z-[1] opacity-100") : "opacity-0"
+              }`}
+            />
+          );
+        })}
+
+        {/* Real illustrated Night room on mobile */}
         <Image
           src="/room-mobile-night.jpg"
           alt=""
@@ -764,7 +774,7 @@ export default function RoomScene({
           loading="eager"
           unoptimized
           className={`object-cover transition-opacity duration-500 ${
-            night ? "z-[2] opacity-100" : "opacity-0"
+            night && !actionPose ? "z-[2] opacity-100" : "opacity-0"
           }`}
         />
 
