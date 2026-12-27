@@ -43,7 +43,15 @@ export default function Header() {
         <div className="pointer-events-auto flex items-center gap-2">
         <Link
           href="/"
-          className="pixel-border bg-ink/80 px-3 py-2 backdrop-blur-sm"
+          onClick={(e) => {
+            setOpen(false);
+            if (pathname === "/") {
+              e.preventDefault();
+              window.dispatchEvent(new CustomEvent("ensor:go-home"));
+            }
+          }}
+          title={t("nav.home")}
+          className="pixel-border bg-ink/80 px-3 py-2 backdrop-blur-sm transition-colors hover:border-amber"
         >
           <span className="font-pixel logo-cycle text-sm sm:text-base">
             ENSOR<span className="text-fg">.LOGS</span>

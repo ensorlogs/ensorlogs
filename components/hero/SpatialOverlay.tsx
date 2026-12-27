@@ -360,23 +360,23 @@ export default function SpatialOverlay({
               </motion.div>
             )}
           </AnimatePresence>
-          {/* Directional Gradient Scrim (exact lalban.com technique — zero blur, keeps Ensor 100% sharp on the open side!) */}
+          {/* Enhanced Directional Gradient Scrim — crisp content focus while keeping Ensor & living room animations alive */}
           <div
             aria-hidden
             className="pointer-events-none fixed inset-0 hidden md:block"
             style={{
               background: alignRight
-                ? "linear-gradient(270deg, rgba(10,11,16,0.96) 0%, rgba(10,11,16,0.93) 44%, rgba(10,11,16,0.68) 58%, rgba(10,11,16,0.12) 74%, transparent 100%)"
-                : "linear-gradient(90deg, rgba(10,11,16,0.96) 0%, rgba(10,11,16,0.93) 46%, rgba(10,11,16,0.68) 60%, rgba(10,11,16,0.12) 76%, transparent 100%)",
+                ? "linear-gradient(270deg, rgba(8,9,14,0.98) 0%, rgba(8,9,14,0.96) 46%, rgba(8,9,14,0.78) 60%, rgba(8,9,14,0.34) 76%, rgba(8,9,14,0.22) 100%)"
+                : "linear-gradient(90deg, rgba(8,9,14,0.98) 0%, rgba(8,9,14,0.96) 48%, rgba(8,9,14,0.78) 62%, rgba(8,9,14,0.34) 78%, rgba(8,9,14,0.22) 100%)",
             }}
           />
-          {/* Mobile vertical scrim: top 30% stays clear for Ensor, bottom 70% darkens cleanly */}
+          {/* Mobile vertical scrim: top 28% keeps Ensor clear & softly dimmed, bottom 72% rich contrast for reading */}
           <div
             aria-hidden
             className="pointer-events-none fixed inset-0 md:hidden"
             style={{
               background:
-                "linear-gradient(180deg, rgba(10,11,16,0.12) 0%, rgba(10,11,16,0.35) 24%, rgba(10,11,16,0.94) 36%, rgba(10,11,16,0.97) 100%)",
+                "linear-gradient(180deg, rgba(8,9,14,0.26) 0%, rgba(8,9,14,0.52) 24%, rgba(8,9,14,0.96) 35%, rgba(8,9,14,0.98) 100%)",
             }}
           />
 
@@ -403,20 +403,16 @@ export default function SpatialOverlay({
                 : "md:right-auto md:left-0 md:pt-16 md:pb-12"
             }`}
           >
-            {/* Top Navigation Row inside Chapter (lalban.com style) */}
-            <div className="mb-5 flex flex-wrap items-center justify-between gap-3 border-b border-white/12 pb-3.5">
+            {/* Top Navigation Row inside Chapter — Prominent Persistent Home Button + Direct Section Nav */}
+            <div className="mb-5 flex flex-wrap items-center justify-between gap-3 border-b border-white/15 pb-3.5">
               <button
                 type="button"
                 onClick={onClose}
-                className="font-term flex cursor-pointer items-center gap-2 text-lg text-[#d6d2c8] transition-colors hover:text-[#ffb000]"
+                className="font-pixel flex cursor-pointer items-center gap-2 border-2 border-[#ffb000] bg-[#111114] px-3 py-1.5 text-[0.44rem] text-[#ffb000] shadow-[3px_3px_0_0_#000] transition-colors hover:bg-[#ffb000] hover:text-[#111114]"
               >
-                <span className="text-[#ffb000]">←</span>
-                <span>
-                  {locale === "en" ? "Back to room" : "Volver a la habitación"}
-                </span>
-                <span className="font-pixel hidden text-[0.36rem] text-[#7c7970] sm:inline">
-                  [ESC]
-                </span>
+                <span aria-hidden>⌂</span>
+                <span>{locale === "en" ? "HOME · ROOM" : "INICIO · HABITACIÓN"}</span>
+                <span className="hidden opacity-65 sm:inline">[ESC]</span>
               </button>
 
               <nav className="flex flex-wrap items-center gap-3">

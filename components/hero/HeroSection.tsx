@@ -113,7 +113,7 @@ export default function HeroSection({
     [openSpatial]
   );
 
-  // Header menu or deep links (/?z=...) trigger the exact spatial camera zoom
+  // Header menu, ENSOR.LOGS Home logo, or deep links (/?z=...) control the spatial room
   useEffect(() => {
     const handler = (e: Event) => {
       const id = (e as CustomEvent<string>).detail;
@@ -125,7 +125,12 @@ export default function HeroSection({
         navigateToZone(id as HotspotId);
       }
     };
+    const goHome = () => {
+      closeSpatial();
+      setFunModal(false);
+    };
     window.addEventListener("ensor:open-zone", handler);
+    window.addEventListener("ensor:go-home", goHome);
 
     const z = new URLSearchParams(window.location.search).get("z");
     if (z === "projects") {
@@ -136,8 +141,11 @@ export default function HeroSection({
       setTimeout(() => navigateToZone(z as HotspotId), 240);
     }
 
-    return () => window.removeEventListener("ensor:open-zone", handler);
-  }, [navigateToZone, openSpatial]);
+    return () => {
+      window.removeEventListener("ensor:open-zone", handler);
+      window.removeEventListener("ensor:go-home", goHome);
+    };
+  }, [navigateToZone, openSpatial, closeSpatial]);
 
   const labels = Object.fromEntries(
     HOTSPOT_IDS.map((id) => [id, t(`hotspots.${id}.label`)])
@@ -193,6 +201,20 @@ export default function HeroSection({
         labels={labels}
         zoomView={zoomView}
       />
+
+      {/* First-impression value proposition badge (clear in 1 second, zero overlap with Toffu/chat/dock) */}
+      {!zoomView && (
+        <div className="pointer-events-none fixed bottom-14 left-3 z-20 max-w-[215px] border-l-[3px] border-[#ffb000] bg-[#111114]/88 px-3 py-2 shadow-[0_6px_20px_rgba(0,0,0,0.55)] backdrop-blur-sm sm:max-w-[320px] lg:bottom-3 lg:left-4 lg:max-w-[390px]">
+          <p className="font-pixel text-[0.42rem] tracking-wider text-[#ffb000] sm:text-[0.46rem]">
+            {locale === "en" ? "ENSOR · SYSTEMS ENGINEER" : "ENSOR · ING. DE SISTEMAS"}
+          </p>
+          <p className="font-term mt-0.5 text-sm leading-tight text-[#f5f3ec] sm:text-base lg:text-lg">
+            {locale === "en"
+              ? "Web & Apps · Applied AI · Domotics & Servers"
+              : "Web & Apps · IA aplicada · Domótica y Servidores"}
+          </p>
+        </div>
+      )}
 
       {/* Spatial Navigation Dock:
           - Desktop (lg+): top-left opposite ENSOR.LOGS header -> 100% clear of Toffu, clock & chat!

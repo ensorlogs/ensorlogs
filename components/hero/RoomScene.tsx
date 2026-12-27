@@ -214,14 +214,27 @@ function ZoneButton({
         />
       )}
 
-      {/* clean floating pill */}
+      {/* unified clickable pill + integrated glowing beacon (clicking the label OR the object triggers the action!) */}
       {floatLabel && (
         <span
-          className={`font-pixel pointer-events-none absolute z-10 flex w-max items-center gap-1.5 whitespace-nowrap border border-amber/55 bg-ink/85 px-2.5 py-1 text-[0.4rem] text-fg shadow-[0_4px_14px_rgba(0,0,0,0.55)] transition-opacity duration-150 sm:text-[0.44rem] ${floatHPos} ${
+          className={`font-pixel pointer-events-auto absolute z-10 flex w-max cursor-pointer items-center gap-1.5 whitespace-nowrap border px-2.5 py-1.5 text-[0.4rem] shadow-[0_4px_14px_rgba(0,0,0,0.6)] transition-all duration-150 sm:text-[0.44rem] ${floatHPos} ${
             zone.floatIn ? "top-1.5" : "bottom-full mb-1.5"
-          } ${active ? "opacity-0" : "opacity-100"}`}
+          } ${
+            active
+              ? "-translate-y-0.5 border-amber bg-amber text-ink shadow-[0_0_16px_rgba(255,176,0,0.55)]"
+              : "border-amber/70 bg-ink/90 text-fg hover:border-amber hover:bg-amber hover:text-ink"
+          }`}
         >
-          <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-amber" />
+          <span className="relative flex h-2 w-2 shrink-0 items-center justify-center">
+            {!active && (
+              <span className="animate-pulse-dot absolute h-3.5 w-3.5 rounded-full bg-amber/35" />
+            )}
+            <span
+              className={`relative h-1.5 w-1.5 rounded-full ${
+                active ? "bg-ink" : "bg-amber shadow-[0_0_6px_rgba(255,176,0,0.9)]"
+              }`}
+            />
+          </span>
           <span>{floatLabel}</span>
         </span>
       )}
