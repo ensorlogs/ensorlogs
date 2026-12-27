@@ -6,17 +6,18 @@ import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import ContactForm from "@/components/contact/ContactForm";
 import NewsletterForm from "@/components/newsletter/NewsletterForm";
+import PixelIcon, { type PixelIconName } from "@/components/os/PixelIcons";
 
 const WA_NUMBER = "584146702915";
 
 type TopicKey = "web" | "ia" | "domotica" | "infra" | "eventos";
 
-const QUICK_TOPICS: { key: TopicKey; icon: string }[] = [
-  { key: "web", icon: "💻" },
-  { key: "ia", icon: "🤖" },
-  { key: "domotica", icon: "🏠" },
-  { key: "infra", icon: "🖥️" },
-  { key: "eventos", icon: "🎤" },
+const QUICK_TOPICS: { key: TopicKey; icon: PixelIconName }[] = [
+  { key: "web", icon: "web" },
+  { key: "ia", icon: "ia" },
+  { key: "domotica", icon: "iot" },
+  { key: "infra", icon: "infra" },
+  { key: "eventos", icon: "eventos" },
 ];
 
 export default function HomeContactSection() {
@@ -90,7 +91,7 @@ export default function HomeContactSection() {
                         : "border-line bg-ink-2 text-fg hover:border-line-2"
                     }`}
                   >
-                    <span aria-hidden>{item.icon}</span>
+                    <PixelIcon name={item.icon} className="h-4 w-4 shrink-0" />
                     <span>{t(`wa_topics.${item.key}`)}</span>
                   </button>
                 );

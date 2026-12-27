@@ -722,21 +722,46 @@ body {
 }
 
 /* Keep markdown code/prompt blocks looking like crisp dark embedded terminals */
+.landing-light .log-body code {
+  background: #ece7db;
+  border: 1px solid #c8c1b2;
+  color: #141418;
+  padding: 0.05em 0.35em;
+}
+
 .landing-light .log-body pre {
   background: #141418;
-  color: #e8e6df;
+  color: #f5f3ec;
   border: 2px solid #18181b;
   box-shadow: 4px 4px 0 0 #18181b;
 }
 
 .landing-light .log-body pre code {
-  color: #4dff88;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  color: #f5f3ec;
 }
 
-.landing-light .log-body code {
-  background: #ece7db;
-  border-color: #c8c1b2;
-  color: #0d6e35;
+.landing-light .log-codeblock:has(.language-prompt) pre,
+.landing-light .log-codeblock:has(.language-ia) pre {
+  border-color: #18181b;
+  box-shadow: 4px 4px 0 0 #ffb000, 4px 4px 0 2px #18181b;
+}
+
+.landing-light .log-codeblock:has(.language-prompt)::after,
+.landing-light .log-codeblock:has(.language-ia)::after {
+  background: #ffb000;
+  color: #111114;
+  border: 2px solid #18181b;
+}
+
+.landing-light .log-codeblock:has(.language-bash)::after,
+.landing-light .log-codeblock:has(.language-sh)::after,
+.landing-light .log-codeblock:has(.language-shell)::after {
+  background: #16a34a;
+  color: #ffffff;
+  border: 2px solid #18181b;
 }
 
 /* Scope the Hero room + its HUD/modals back to dark retro tokens */

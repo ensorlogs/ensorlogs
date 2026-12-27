@@ -57,7 +57,7 @@ export default async function ExperiencePage({
                   alt={ev.name}
                   fill
                   unoptimized
-                  className="object-cover"
+                  className="object-cover object-top"
                 />
               </div>
             )}

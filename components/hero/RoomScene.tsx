@@ -242,6 +242,7 @@ export default function RoomScene({
   const [night, setNight] = useState(false);
   const [manualLight, setManualLight] = useState(false);
   const [holiday, setHoliday] = useState(false);
+  const [tourDone, setTourDone] = useState(false);
   const [weather, setWeather] = useState<CaracasWeatherPayload | null>(null);
   const [animPaused, setAnimPaused] = useState(false);
   const [pose, setPose] = useState<Pose>("typing");
@@ -305,53 +306,56 @@ export default function RoomScene({
     };
   }, [manualLight]);
 
-  // Clean, zero-ghost living cycle:
-  // - Opens calmly for 6.5s on the real Caracas Day or Night room so visitors first
-  //   enjoy all the ambient details (LEDs, steam, clouds/stars, Toffu zZz),
-  // - Then smoothly starts the living activity scenes (Ensor moving around: Christmas,
-  //   coffee, MacBook, espresso machine, Switch, playing with Toffu),
-  // - And transitions smoothly between Day ↔ Night after completing each loop.
+  // Single-run showcase tour on entry:
+  // 1. Opens calmly in real Caracas Day or Night for 5.5s so ambient details shine.
+  // 2. Plays every facet ONCE (Christmas if in season, coffee, MacBook, espresso, Switch, Toffu)
+  //    plus a brief peek at the opposite Day/Night mood.
+  // 3. Settles back on the real Caracas Day/Night mode and stops auto-cycling so the user
+  //    can explore and click objects without the room constantly changing on its own.
   useEffect(() => {
-    if (animPaused || actionPose) return;
+    if (animPaused || actionPose || tourDone) return;
 
-    if (night) {
-      if (manualLight) return;
-      const timer = setTimeout(() => {
-        setPose("typing");
-        setNight(false);
-      }, 6500);
-      return () => clearTimeout(timer);
-    }
+    const realCaracasNight = weather?.ok
+      ? !weather.isDay
+      : getCaracasHour() < 6 || getCaracasHour() >= 18;
 
-    let step = 0;
-    const sequence: { pose: Pose; ms: number }[] = [
-      { pose: "typing", ms: 6500 },
-      ...(holiday ? [{ pose: "christmas" as const, ms: 4400 }] : []),
-      { pose: "coffee", ms: 3800 },
-      { pose: "laptop", ms: 3800 },
-      { pose: "espresso", ms: 4200 },
-      { pose: "switch", ms: 4200 },
-      { pose: "toffu", ms: 3800 },
-      { pose: "idle", ms: 3200 },
+    type TourStep = { pose: Pose; night: boolean; ms: number };
+    const steps: TourStep[] = [
+      // Start in real Caracas Day/Night
+      { pose: "typing", night: realCaracasNight, ms: 5500 },
+      // Show all Day facets once
+      ...(holiday ? [{ pose: "christmas" as const, night: false, ms: 3400 }] : []),
+      { pose: "coffee", night: false, ms: 2800 },
+      { pose: "laptop", night: false, ms: 3000 },
+      { pose: "espresso", night: false, ms: 3200 },
+      { pose: "switch", night: false, ms: 3200 },
+      { pose: "toffu", night: false, ms: 3000 },
+      // If Caracas is currently Day, also showcase Night once before settling
+      ...(!realCaracasNight
+        ? [{ pose: "typing" as const, night: true, ms: 4200 }]
+        : []),
     ];
+
+    let idx = 0;
     let timer: ReturnType<typeof setTimeout>;
-    const advance = () => {
-      step += 1;
-      if (step >= sequence.length) {
-        if (!manualLight) {
-          setPose("typing");
-          setNight(true);
-          return;
-        }
-        step = 0;
+
+    const runStep = () => {
+      idx += 1;
+      if (idx >= steps.length) {
+        if (!manualLight) setNight(realCaracasNight);
+        setPose("typing");
+        setTourDone(true);
+        return;
       }
-      const next = sequence[step];
+      const next = steps[idx];
+      if (!manualLight) setNight(next.night);
       setPose(next.pose);
-      timer = setTimeout(advance, next.ms);
+      timer = setTimeout(runStep, next.ms);
     };
-    timer = setTimeout(advance, sequence[0].ms);
+
+    timer = setTimeout(runStep, steps[0].ms);
     return () => clearTimeout(timer);
-  }, [animPaused, actionPose, holiday, manualLight, night]);
+  }, [animPaused, actionPose, holiday, manualLight, tourDone, weather]);
 
   useEffect(() => {
     return () => {

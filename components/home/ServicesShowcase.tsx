@@ -3,18 +3,17 @@
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useTranslations } from "next-intl";
+import PixelIcon from "@/components/os/PixelIcons";
 
 type TabId = "web" | "ia" | "iot" | "infra";
 
 const TABS: {
   id: TabId;
-  icon: string;
   contactType: string;
   stack: { icon: string; name: string }[];
 }[] = [
   {
     id: "web",
-    icon: "💻",
     contactType: "web",
     stack: [
       { icon: "nextdotjs", name: "Next.js" },
@@ -27,7 +26,6 @@ const TABS: {
   },
   {
     id: "ia",
-    icon: "🤖",
     contactType: "ia",
     stack: [
       { icon: "python", name: "Python" },
@@ -39,7 +37,6 @@ const TABS: {
   },
   {
     id: "iot",
-    icon: "🏠",
     contactType: "domotica",
     stack: [
       { icon: "homeassistant", name: "Home Assistant" },
@@ -52,7 +49,6 @@ const TABS: {
   },
   {
     id: "infra",
-    icon: "🖥️",
     contactType: "apps",
     stack: [
       { icon: "ubuntu", name: "Ubuntu" },
@@ -123,9 +119,9 @@ export default function ServicesShowcase() {
         <div
           role="tablist"
           aria-label={t("title")}
-          className="mt-8 grid grid-cols-2 gap-2.5 sm:grid-cols-4"
+          className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4"
         >
-          {TABS.map((tab) => {
+          {TABS.map((tab, idx) => {
             const isActive = tab.id === active;
             return (
               <button
@@ -134,17 +130,24 @@ export default function ServicesShowcase() {
                 type="button"
                 aria-selected={isActive}
                 onClick={() => setActive(tab.id)}
-                className={`flex cursor-pointer items-center justify-center gap-2 border-2 px-3 py-3 text-left transition-all ${
+                className={`group flex cursor-pointer flex-col items-center justify-center gap-2 border-2 border-[#18181b] px-4 py-4 text-center transition-all sm:flex-row sm:gap-2.5 sm:px-4 sm:py-4 ${
                   isActive
-                    ? "pixel-border-amber bg-panel text-amber"
-                    : "border-line bg-ink-2 text-fg hover:border-line-2 hover:text-amber"
+                    ? "-translate-y-0.5 bg-[#ffb000] text-[#111114] shadow-[4px_4px_0_0_#18181b]"
+                    : "bg-[#ffffff] text-[#111114] shadow-[2px_2px_0_0_#18181b] hover:-translate-y-0.5 hover:bg-[#f6f3eb] hover:shadow-[4px_4px_0_0_#18181b]"
                 }`}
               >
-                <span aria-hidden className="text-base">
-                  {tab.icon}
-                </span>
-                <span className="font-pixel text-[0.46rem] leading-snug sm:text-[0.5rem]">
-                  {t(`tabs.${tab.id}.short`)}
+                <PixelIcon name={tab.id} className="h-6 w-6 shrink-0" />
+                <span className="flex flex-col items-center sm:items-start">
+                  <span
+                    className={`font-term text-xs leading-none ${
+                      isActive ? "text-[#111114]/75" : "text-[#6b6860]"
+                    }`}
+                  >
+                    0{idx + 1}
+                  </span>
+                  <span className="font-pixel mt-1 text-[0.58rem] leading-snug sm:text-[0.64rem]">
+                    {t(`tabs.${tab.id}.short`)}
+                  </span>
                 </span>
               </button>
             );

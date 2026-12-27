@@ -84,7 +84,7 @@ export default function ExperienceShowcase({ locale }: { locale: Locale }) {
                     alt={ev.name}
                     fill
                     unoptimized
-                    className="object-cover transition-transform duration-300 group-hover:scale-105"
+                    className="object-cover object-top transition-transform duration-300 group-hover:scale-105"
                   />
                 </div>
               )}
