@@ -172,36 +172,18 @@ export default function RoomAmbient({
 
   return (
     <div className="pointer-events-none absolute inset-0 overflow-hidden">
-      {/* Soft diffuse RGB atmospheric edge wash (zero misaligned hard lines) */}
-      <div
-        aria-hidden
-        className={`absolute inset-0 mix-blend-screen transition-opacity duration-700 ${
-          rgbMode === "party" ? "room-ambient-hue" : ""
-        }`}
-        style={{ opacity: washOpacity }}
-      >
+      {/* Lightweight atmospheric edge tint (pure radial gradient, zero CSS blur filter cost) */}
+      {washOpacity > 0 && (
         <div
-          className="absolute -top-[10%] -left-[8%] h-[42%] w-[38%] rounded-full blur-2xl"
+          aria-hidden
+          className="absolute inset-0 transition-opacity duration-500"
           style={{
+            opacity: washOpacity,
             background:
-              "radial-gradient(circle, rgba(0,245,255,0.65) 0%, rgba(192,132,252,0.28) 45%, transparent 72%)",
+              "radial-gradient(circle at 12% 8%, rgba(0,245,255,0.28), transparent 36%), radial-gradient(circle at 88% 8%, rgba(77,255,136,0.22), transparent 36%)",
           }}
         />
-        <div
-          className="absolute -top-[10%] -right-[8%] h-[42%] w-[38%] rounded-full blur-2xl"
-          style={{
-            background:
-              "radial-gradient(circle, rgba(77,255,136,0.52) 0%, rgba(0,245,255,0.24) 45%, transparent 72%)",
-          }}
-        />
-        <div
-          className="absolute top-[12%] right-[14%] h-[32%] w-[24%] rounded-full blur-2xl"
-          style={{
-            background:
-              "radial-gradient(circle, rgba(255,60,172,0.42) 0%, transparent 72%)",
-          }}
-        />
-      </div>
+      )}
 
       {items.map((el, i) => {
         const isHot = Boolean(hotZone && el.zone && hotZone.includes(el.zone));
@@ -313,16 +295,16 @@ export default function RoomAmbient({
 
         if (el.kind === "glow") {
           const baseColor = GLOW_COLOR[el.tone ?? "amber"];
-          const opacityMult = night ? 0.95 : isHot ? 0.78 : 0.32;
+          const opacityMult = night ? 0.9 : isHot ? 0.72 : 0.28;
           return (
             <div
               key={i}
-              className="room-glow absolute rounded-full blur-md transition-opacity duration-500"
+              className="room-glow absolute rounded-full transition-opacity duration-300"
               style={{
                 ...styleBase,
                 width: `${el.w}%`,
                 height: `${el.h}%`,
-                background: `radial-gradient(ellipse at center, ${baseColor} 0%, transparent 72%)`,
+                background: `radial-gradient(ellipse at center, ${baseColor} 0%, transparent 70%)`,
                 opacity: opacityMult,
                 animationDelay: `${el.delay ?? 0}s`,
                 animationDuration: isHot ? "1.1s" : "2.8s",

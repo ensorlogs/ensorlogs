@@ -816,3 +816,21 @@ body {
   background-color: #4dff88;
   color: #0b0b0d;
 }
+
+/* Restore crisp bright headings inside the dark spatial split-stage */
+.landing-light .room-dark h1,
+.landing-light .room-dark h2,
+.landing-light .room-dark h3 {
+  color: #f5f3ec;
+}
+
+.landing-light .room-dark h2.spatial-accent,
+.landing-light .room-dark h3.spatial-accent {
+  color: #ffb000;
+}
+
+.landing-light .room-dark .book-paper h1,
+.landing-light .room-dark .book-paper h2,
+.landing-light .room-dark .book-paper h3 {
+  color: #111114;
+}

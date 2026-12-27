@@ -8,17 +8,16 @@ import MusicToggle from "./MusicToggle";
 import PushOptIn from "./PushOptIn";
 import SocialLinks from "./SocialLinks";
 
-// zone entries open the matching hotspot modal on the home room;
+// zone entries open the matching spatial zoom on the home room;
 // href entries navigate to a page
 const MENU_ITEMS = [
   { key: "services", zone: "dev" },
+  { key: "projects", zone: "projects" },
   { key: "logs", zone: "logs" },
-  { key: "projects", href: "/proyectos" },
-  { key: "experience", href: "/experiencia" },
+  { key: "experience", zone: "experience" },
   { key: "faq", href: "/preguntas" },
   { key: "eventos", href: "/eventos" },
   { key: "contact", zone: "contact" },
-  { key: "newsletter", zone: "newsletter" },
 ] as const;
 
 export default function Header() {

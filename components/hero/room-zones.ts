@@ -55,14 +55,13 @@ export const DESKTOP_ZONES: Zone[] = [
   { id: "dev", sfx: "typing", x: 29, y: 40, w: 19, h: 20, marker: { x: 39, y: 50 }, float: true },
   { id: "fun", sfx: "nintendo", x: 90, y: 10, w: 9, h: 11, marker: { x: 94, y: 15 } },
   { egg: "camera", cta: "iot", x: 88, y: 24, w: 12, h: 9 },
-  { id: "contact", sfx: "typing", x: 62, y: 51, w: 11, h: 14, marker: { x: 67, y: 57 }, float: true }, // laptop
-  { id: "logs", x: 9, y: 57, w: 6, h: 8, marker: { x: 12, y: 60 } }, // desk console
+  { egg: "baul", link: "/proyectos", sfx: "typing", x: 62, y: 51, w: 11, h: 14, marker: { x: 67, y: 57 }, float: true }, // MacBook -> Projects
+  { id: "logs", x: 9, y: 22, w: 14, h: 13, marker: { x: 15, y: 26 }, float: true }, // Bookshelf (Linux & HP) -> Open Book Logs
+  { id: "contact", sfx: "typing", x: 88, y: 34, w: 8, h: 9, marker: { x: 92, y: 38 } }, // wall smart panel -> Contact phone
 
   // easter eggs — rendered last so they win clicks over main zones
   { egg: "tigre", sfx: "tiger", x: 41, y: 15, w: 9, h: 18 },
   { egg: "window", x: 52, y: 11, w: 22, h: 33 },
-  { egg: "linux", x: 10, y: 23, w: 13, h: 12 }, // LINUX book + Tux
-  { egg: "hp", x: 13.5, y: 23, w: 4, h: 12 }, // Harry Potter spine
   { egg: "schnauzer", sfx: "woof", x: 33, y: 77, w: 13, h: 19 },
   { egg: "redsox", sfx: "coffee", x: 58.5, y: 56, w: 5, h: 9 }, // mug on the desk
   { egg: "machine", sfx: "coffee", x: 83, y: 45, w: 11, h: 21 },
@@ -76,7 +75,7 @@ export const DESKTOP_ZONES: Zone[] = [
   { egg: "humidity", cta: "iot", x: 73, y: 30, w: 5, h: 9 }, // RH% display
   { egg: "lock", cta: "iot", sfx: "lock", x: 79, y: 37, w: 8, h: 13 },
   { egg: "camera", cta: "iot", x: 81, y: 6, w: 7, h: 11 },
-  { egg: "baul", link: "/proyectos", x: 12, y: 66, w: 19, h: 27, float: true, floatIn: true }, // mueble bajo la repisa
+  { egg: "baul", link: "/proyectos", x: 12, y: 66, w: 19, h: 27 }, // mueble bajo la repisa
   { egg: "baul", link: "/proyectos", x: 84, y: 64, w: 15, h: 30 }, // mueble bajo la cafetera
 ];
 
@@ -89,13 +88,12 @@ export const MOBILE_ZONES: Zone[] = [
   { id: "dev", sfx: "typing", x: 21, y: 53, w: 28, h: 10, marker: { x: 33, y: 58 }, float: true },
   { id: "fun", sfx: "nintendo", x: 82, y: 19, w: 18, h: 6, marker: { x: 91, y: 21 } },
   { egg: "camera", cta: "iot", x: 82, y: 28, w: 18, h: 6 },
-  { id: "contact", sfx: "typing", x: 68, y: 56, w: 16, h: 8, marker: { x: 76, y: 59 }, float: true },
-  { id: "logs", x: 9, y: 50, w: 10, h: 4, marker: { x: 14, y: 51 } },
+  { egg: "baul", link: "/proyectos", sfx: "typing", x: 68, y: 56, w: 16, h: 8, marker: { x: 76, y: 59 }, float: true }, // MacBook -> Projects
+  { id: "logs", x: 12, y: 27, w: 19, h: 7, marker: { x: 20, y: 30 }, float: true }, // Bookshelf -> Open Book Logs
+  { id: "contact", sfx: "typing", x: 83, y: 36, w: 12, h: 6, marker: { x: 89, y: 39 } },
 
   { egg: "tigre", sfx: "tiger", x: 52, y: 18, w: 15, h: 9 },
   { egg: "window", x: 33, y: 28, w: 35, h: 16 },
-  { egg: "linux", x: 15, y: 28, w: 16, h: 6 },
-  { egg: "hp", x: 20, y: 28, w: 6, h: 6 },
   { egg: "schnauzer", sfx: "woof", x: 18, y: 77, w: 25, h: 10 },
   { egg: "redsox", sfx: "coffee", x: 63, y: 60, w: 7, h: 5 },
   { egg: "machine", sfx: "coffee", x: 75, y: 43, w: 20, h: 10 },
@@ -109,5 +107,5 @@ export const MOBILE_ZONES: Zone[] = [
   { egg: "lock", cta: "iot", sfx: "lock", x: 74, y: 42, w: 7, h: 7 },
   { egg: "camera", cta: "iot", x: 74, y: 15, w: 9, h: 6 },
   { egg: "baul", link: "/proyectos", x: 7, y: 51, w: 20, h: 12 }, // mueble bajo la repisa
-  { egg: "baul", link: "/proyectos", x: 79, y: 56, w: 20, h: 17, float: true, floatIn: true }, // mueble bajo la cafetera
+  { egg: "baul", link: "/proyectos", x: 79, y: 56, w: 20, h: 17 }, // mueble bajo la cafetera
 ];

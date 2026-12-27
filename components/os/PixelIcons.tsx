@@ -1,4 +1,11 @@
-export type PixelIconName = "web" | "ia" | "iot" | "infra" | "eventos";
+export type PixelIconName =
+  | "web"
+  | "ia"
+  | "iot"
+  | "infra"
+  | "eventos"
+  | "book"
+  | "phone";
 
 export default function PixelIcon({
   name,
@@ -115,6 +122,42 @@ export default function PixelIcon({
           <path d="M4 6h1v3h6V6h1v4H4V6z" />
           <rect x="7.5" y="10" width="1" height="3" />
           <rect x="5" y="13" width="6" height="1.5" />
+        </svg>
+      );
+
+    case "book":
+      // 8-bit open logbook
+      return (
+        <svg
+          viewBox="0 0 16 16"
+          fill="currentColor"
+          shapeRendering="crispEdges"
+          aria-hidden="true"
+          className={className}
+        >
+          <path d="M1 3h6v10H1V3zm1 1v8h4V4H2zM9 3h6v10H9V3zm1 1v8h4V4h-4z" />
+          <rect x="7" y="4" width="2" height="9" />
+          <rect x="3" y="6" width="2" height="1" />
+          <rect x="3" y="8" width="2" height="1" />
+          <rect x="11" y="6" width="2" height="1" />
+          <rect x="11" y="8" width="2" height="1" />
+        </svg>
+      );
+
+    case "phone":
+      // 8-bit smartphone
+      return (
+        <svg
+          viewBox="0 0 16 16"
+          fill="currentColor"
+          shapeRendering="crispEdges"
+          aria-hidden="true"
+          className={className}
+        >
+          <path d="M4 1h8v14H4V1zm1 2v9h6V3H5z" />
+          <rect x="7" y="13" width="2" height="1" />
+          <rect x="6" y="5" width="4" height="1" />
+          <rect x="6" y="7" width="3" height="1" />
         </svg>
       );
   }

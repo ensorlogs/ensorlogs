@@ -1,5 +1,7 @@
+"use client";
+
 import { useTranslations } from "next-intl";
-import { Link } from "@/i18n/navigation";
+import { Link, usePathname } from "@/i18n/navigation";
 
 const LEGAL_LINKS = [
   { key: "aviso", anchor: "aviso" },
@@ -10,6 +12,11 @@ const LEGAL_LINKS = [
 
 export default function Footer() {
   const t = useTranslations();
+  const pathname = usePathname();
+
+  // Keep the spatial home room 100% full-viewport with zero scroll
+  if (pathname === "/") return null;
+
   return (
     <footer className="border-t-2 border-[#18181b] bg-[#ece7db] text-[#141418]">
       <p className="font-term px-4 pt-3 pb-1 text-center text-sm text-[#3d3c38]">

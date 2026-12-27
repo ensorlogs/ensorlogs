@@ -367,7 +367,8 @@
     "dev": "MIS SERVICIOS",
     "contact": "ESCRÍBEME",
     "me": "¿QUIÉN SOY?",
-    "baul": "MIS PROYECTOS"
+    "baul": "MIS PROYECTOS",
+    "logs": "MIS LOGS"
   },
   "room_hud": {
     "status_online": "ENSOR: ONLINE",
@@ -397,12 +398,14 @@
     "toast_bulbs_night": "💡 Luces en escena nocturna + RGB encendido",
     "toast_bulbs_day": "💡 Luces en escena de día",
     "toast_coffee": "☕ Café recién colado en la taza de los Red Sox",
-    "toast_laptop": "💻 Escribiendo respuesta en la MacBook…",
+    "toast_laptop": "💻 Abriendo proyectos en la MacBook…",
+    "toast_phone": "📱 Abriendo chat en el celular…",
+    "toast_books": "📖 Abriendo mi libro de logs…",
     "toast_toffu": "🐾 Toffu: ¡woof woof! Caricias: {count}",
     "toast_lock": "🔐 Cerradura inteligente asegurada",
     "toast_unlock": "🔓 Cerradura abierta — sin llaves",
     "toast_camera": "📹 Cámara activa — detección de movimiento OK",
-    "click_open": "Clic para ir ↓",
+    "click_open": "Clic para acercar ⚡",
     "click_read": "Clic para leer →",
     "hover_me": "Ensor — Ing. de Sistemas (+10 años en IA, web, apps y domótica)",
     "hover_about": "El equipo — mi esposa Nina Marquina, Toffu y yo ❤️",
