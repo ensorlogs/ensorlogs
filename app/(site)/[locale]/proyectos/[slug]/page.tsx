@@ -78,7 +78,7 @@ function ProjectView({
       />
       <Breadcrumbs
         items={[
-          { label: "proyectos", href: "/proyectos" },
+          { label: locale === "en" ? "projects" : "proyectos", href: "/proyectos" },
           { label: project.slug },
         ]}
       />

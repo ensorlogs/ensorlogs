@@ -380,7 +380,7 @@ export default function SpatialOverlay({
             }}
           />
 
-          {/* Clickable open side of the room -> returns to full room */}
+          {/* Clickable open side of the room -> returns to full room (Desktop right/left + Mobile top room window) */}
           <button
             type="button"
             aria-label={locale === "en" ? "Back to room" : "Volver a la habitación"}
@@ -389,22 +389,28 @@ export default function SpatialOverlay({
               alignRight ? "left-0 w-[42%]" : "right-0 w-[40%]"
             }`}
           />
+          <button
+            type="button"
+            aria-label={locale === "en" ? "Back to room" : "Volver a la habitación"}
+            onClick={onClose}
+            className="pointer-events-auto fixed inset-x-0 top-14 h-[calc(28dvh-3.5rem)] cursor-zoom-out md:hidden"
+          />
 
-          {/* Borderless Editorial Chapter Column (left on desktop, right for logs, bottom 68% on mobile) */}
+          {/* Borderless Editorial Chapter Column (left on desktop, right for logs, bottom 72% on mobile) */}
           <motion.section
             key={view}
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 8 }}
             transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-            className={`pointer-events-auto fixed inset-x-0 bottom-0 top-[28dvh] flex flex-col overflow-y-auto px-5 pt-5 pb-20 text-[#f5f3ec] md:top-0 md:bottom-0 md:w-[56%] md:max-w-[780px] md:px-10 ${
+            className={`pointer-events-auto fixed inset-x-0 bottom-0 top-[28dvh] flex flex-col overflow-y-auto px-5 pt-0 pb-20 text-[#f5f3ec] md:top-0 md:bottom-0 md:w-[56%] md:max-w-[780px] md:px-10 ${
               alignRight
-                ? "md:right-0 md:left-auto md:pt-20 md:pb-28"
-                : "md:right-auto md:left-0 md:pt-16 md:pb-12"
+                ? "md:right-0 md:left-auto md:pt-16 md:pb-28"
+                : "md:right-auto md:left-0 md:pt-12 md:pb-12"
             }`}
           >
-            {/* Top Navigation Row inside Chapter — Prominent Persistent Home Button + Direct Section Nav */}
-            <div className="mb-5 flex flex-wrap items-center justify-between gap-3 border-b border-white/15 pb-3.5">
+            {/* Sticky Top Navigation Row inside Chapter — Persistent Home Button always reachable even when scrolled */}
+            <div className="sticky top-0 z-20 -mx-5 mb-5 flex flex-wrap items-center justify-between gap-3 border-b border-white/15 bg-[#08090e]/95 px-5 pt-4 pb-3.5 backdrop-blur-sm md:-mx-10 md:px-10">
               <button
                 type="button"
                 onClick={onClose}
@@ -931,7 +937,7 @@ export default function SpatialOverlay({
                 <div className="flex flex-wrap items-end justify-between gap-2">
                   <div>
                     <p className="font-term text-base text-[#4dff88]">
-                      &gt; tail -f ~/logs/bitacora.md
+                      &gt; tail -f ~/logs/{locale === "en" ? "logbook.md" : "bitacora.md"}
                     </p>
                     <h2 className="font-pixel mt-1 text-base text-[#f5f3ec] sm:text-xl">
                       {tl("title")}

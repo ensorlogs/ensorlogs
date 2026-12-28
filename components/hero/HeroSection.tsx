@@ -33,6 +33,8 @@ export default function HeroSection({
   const [funModal, setFunModal] = useState(false);
 
   const openTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const zoomViewRef = useRef<SpatialViewId | null>(null);
+  const deepLinkHandledRef = useRef(false);
 
   const openSpatial = useCallback(
     (
@@ -49,26 +51,31 @@ export default function HeroSection({
 
       if (openTimerRef.current) clearTimeout(openTimerRef.current);
 
-      // If switching directly between two open spatial views, briefly hide overlay
-      // so the visitor sees Ensor switch pose + camera pan to the new object!
-      const switching = zoomView !== null && zoomView !== next;
+      const switching = zoomViewRef.current !== null && zoomViewRef.current !== next;
       if (switching) {
         setOverlayVisible(false);
       }
 
+      zoomViewRef.current = next;
       setZoomView(next);
       openTimerRef.current = setTimeout(
         () => setOverlayVisible(true),
         switching ? 360 : 320
       );
     },
-    [zoomView]
+    []
   );
 
   const closeSpatial = useCallback(() => {
     if (openTimerRef.current) clearTimeout(openTimerRef.current);
+    zoomViewRef.current = null;
     setOverlayVisible(false);
     setZoomView(null);
+    setFunModal(false);
+    // Clear any ?z=... query param so deep links never re-open after returning Home
+    if (typeof window !== "undefined" && window.location.search.includes("z=")) {
+      window.history.replaceState(null, "", window.location.pathname);
+    }
   }, []);
 
   useEffect(() => {
@@ -132,13 +139,16 @@ export default function HeroSection({
     window.addEventListener("ensor:open-zone", handler);
     window.addEventListener("ensor:go-home", goHome);
 
-    const z = new URLSearchParams(window.location.search).get("z");
-    if (z === "projects") {
-      setTimeout(() => navigateToZone("projects"), 240);
-    } else if (z === "experience") {
-      setTimeout(() => openSpatial("about", { aboutTab: "talks" }), 240);
-    } else if (z && (HOTSPOT_IDS as readonly string[]).includes(z)) {
-      setTimeout(() => navigateToZone(z as HotspotId), 240);
+    if (!deepLinkHandledRef.current) {
+      deepLinkHandledRef.current = true;
+      const z = new URLSearchParams(window.location.search).get("z");
+      if (z === "projects") {
+        setTimeout(() => navigateToZone("projects"), 240);
+      } else if (z === "experience") {
+        setTimeout(() => openSpatial("about", { aboutTab: "talks" }), 240);
+      } else if (z && (HOTSPOT_IDS as readonly string[]).includes(z)) {
+        setTimeout(() => navigateToZone(z as HotspotId), 240);
+      }
     }
 
     return () => {

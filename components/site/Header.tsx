@@ -45,7 +45,7 @@ export default function Header() {
           href="/"
           onClick={(e) => {
             setOpen(false);
-            if (pathname === "/") {
+            if (pathname === "/" || pathname === "/en" || pathname === "/es") {
               e.preventDefault();
               window.dispatchEvent(new CustomEvent("ensor:go-home"));
             }
@@ -58,6 +58,7 @@ export default function Header() {
           </span>
         </Link>
 
+        <LocaleSwitcher compact />
         <MusicToggle />
         <PushOptIn />
 
