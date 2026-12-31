@@ -17,6 +17,7 @@ const MENU_ITEMS = [
   { key: "experience", zone: "experience" },
   { key: "faq", href: "/preguntas" },
   { key: "eventos", href: "/eventos" },
+  { key: "referrals", href: "/referidos" },
   { key: "contact", zone: "contact" },
 ] as const;
 

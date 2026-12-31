@@ -63,6 +63,38 @@ export type ContactRow = {
   created_at: string;
 };
 
+/** Row shape in Supabase `referral_partners`. */
+export type ReferralPartnerRow = {
+  id: string;
+  code: string;
+  name: string;
+  phone: string | null;
+  email: string | null;
+  payout_method: string | null;
+  commission_pct: number;
+  clicks: number;
+  active: boolean;
+  created_at: string;
+};
+
+/** Row shape in Supabase `referral_leads`. */
+export type ReferralLeadRow = {
+  id: string;
+  partner_id: string;
+  partner_code: string;
+  client_name: string;
+  client_contact: string;
+  service: string;
+  notes: string | null;
+  source: "landing" | "direct_intro";
+  status: "new" | "contacted" | "quoted" | "closed" | "paid" | "lost";
+  deal_amount_usd: number | null;
+  commission_pct: number | null;
+  commission_amount_usd: number | null;
+  created_at: string;
+  updated_at: string;
+};
+
 /** Localized view used by the UI. */
 export type Log = {
   id: string;

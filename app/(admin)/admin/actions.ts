@@ -348,3 +348,95 @@ export async function deleteLead(formData: FormData) {
   revalidatePath("/admin/leads");
   redirect("/admin/leads");
 }
+
+const VALID_REF_STATUSES = [
+  "new",
+  "contacted",
+  "quoted",
+  "closed",
+  "paid",
+  "lost",
+] as const;
+
+export async function updateReferralLead(formData: FormData) {
+  const supabase = await requireAdmin();
+  const id = String(formData.get("id") ?? "");
+  const rawStatus = String(formData.get("status") ?? "new");
+  const status = (VALID_REF_STATUSES as readonly string[]).includes(rawStatus)
+    ? rawStatus
+    : "new";
+
+  const rawDeal = String(formData.get("deal_amount_usd") ?? "").trim();
+  const rawPct = String(formData.get("commission_pct") ?? "").trim();
+  const dealAmount =
+    rawDeal !== "" && Number.isFinite(Number(rawDeal))
+      ? Math.max(0, Number(rawDeal))
+      : null;
+  const commissionPct =
+    rawPct !== "" && Number.isFinite(Number(rawPct))
+      ? Math.min(50, Math.max(0, Number(rawPct)))
+      : 10;
+  const commissionAmount =
+    dealAmount !== null
+      ? Math.round(dealAmount * (commissionPct / 100) * 100) / 100
+      : null;
+
+  await supabase
+    .from("referral_leads")
+    .update({
+      status,
+      deal_amount_usd: dealAmount,
+      commission_pct: commissionPct,
+      commission_amount_usd: commissionAmount,
+      updated_at: new Date().toISOString(),
+    })
+    .eq("id", id);
+
+  revalidatePath("/admin/referidos");
+  revalidatePath("/admin");
+  redirect("/admin/referidos");
+}
+
+export async function deleteReferralLead(formData: FormData) {
+  const supabase = await requireAdmin();
+  await supabase
+    .from("referral_leads")
+    .delete()
+    .eq("id", String(formData.get("id")));
+  revalidatePath("/admin/referidos");
+  revalidatePath("/admin");
+  redirect("/admin/referidos");
+}
+
+export async function updateReferralPartner(formData: FormData) {
+  const supabase = await requireAdmin();
+  const id = String(formData.get("id") ?? "");
+  const rawPct = String(formData.get("commission_pct") ?? "10").trim();
+  const commissionPct = Number.isFinite(Number(rawPct))
+    ? Math.min(50, Math.max(0, Number(rawPct)))
+    : 10;
+  const active = formData.get("active") === "on";
+
+  await supabase
+    .from("referral_partners")
+    .update({
+      commission_pct: commissionPct,
+      active,
+    })
+    .eq("id", id);
+
+  revalidatePath("/admin/referidos");
+  revalidatePath("/admin");
+  redirect("/admin/referidos");
+}
+
+export async function deleteReferralPartner(formData: FormData) {
+  const supabase = await requireAdmin();
+  await supabase
+    .from("referral_partners")
+    .delete()
+    .eq("id", String(formData.get("id")));
+  revalidatePath("/admin/referidos");
+  revalidatePath("/admin");
+  redirect("/admin/referidos");
+}

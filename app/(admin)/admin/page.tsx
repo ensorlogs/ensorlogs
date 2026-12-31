@@ -9,7 +9,12 @@ export default async function AdminPage() {
   if (!isSupabaseConfigured()) return <SupabaseNotice />;
 
   const supabase = await requireAdmin();
-  const [{ count: logs }, { count: videos }] = await Promise.all([
+  const [
+    { count: logs },
+    { count: videos },
+    { count: refPartners },
+    { count: refLeads },
+  ] = await Promise.all([
     supabase
       .from("logs")
       .select("*", { count: "exact", head: true })
@@ -18,6 +23,12 @@ export default async function AdminPage() {
       .from("logs")
       .select("*", { count: "exact", head: true })
       .eq("type", "story"),
+    supabase
+      .from("referral_partners")
+      .select("*", { count: "exact", head: true }),
+    supabase
+      .from("referral_leads")
+      .select("*", { count: "exact", head: true }),
   ]);
 
   return (
@@ -40,6 +51,23 @@ export default async function AdminPage() {
           <Link
             href="/admin/logs"
             className="font-term mt-3 inline-block text-lg text-phosphor underline decoration-dotted"
+          >
+            Gestionar →
+          </Link>
+        </WindowFrame>
+        <WindowFrame title="REFERIDOS.DB">
+          <p className="font-term text-4xl text-fg">
+            {refPartners ?? 0}{" "}
+            <span className="text-xl text-phosphor">
+              · {refLeads ?? 0} leads
+            </span>
+          </p>
+          <p className="font-term text-lg text-dim">
+            socios y clientes referidos
+          </p>
+          <Link
+            href="/admin/referidos"
+            className="font-term mt-3 inline-block text-lg text-amber underline decoration-dotted"
           >
             Gestionar →
           </Link>
